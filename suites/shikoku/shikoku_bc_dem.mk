@@ -12,11 +12,8 @@ LEFT := 132.0
 RIGHT := 134.846
 BOTTOM := 32.702
 TOP := 34.428
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/shikoku_hgtmix.zip
-MAPID := $(shell printf %d 0x100f)
+MAPID_HEX := 100f
 TARGETS := gmapsupp_zip gmap nsis
 endif

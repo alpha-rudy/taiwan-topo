@@ -11,10 +11,7 @@ LEFT := 37.24
 RIGHT := 38.02
 BOTTOM := 55.46
 TOP := 56.01
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp
-MAPID := $(shell printf %d 0x100d)
+MAPID_HEX := 100d
 TARGETS := gmapsupp_zip gmap nsis
 endif

@@ -48,7 +48,9 @@ import click
 def scan_used_mapids(suites_dir="suites"):
     """Return the set of all MAPID values already declared in existing .mk files."""
     used = set()
-    pattern = re.compile(r'\s*MAPID\s*:=\s*\$\(shell printf %d (0x[0-9a-fA-F]+)\)')
+    # MAPID_HEX := 1004, with any spacing around := and either case; a comment
+    # may follow
+    pattern = re.compile(r'\s*MAPID_HEX\s*:=\s*([0-9a-fA-F]+)\s*(#.*)?$')
     for mk_file in glob.glob(f'{suites_dir}/**/*.mk', recursive=True):
         with open(mk_file) as f:
             for line in f:
@@ -167,7 +169,7 @@ def create_garmin_dem_suite_mk(region, region_lower, dem_name, lang, code_page, 
     DEM_NAME are omitted (contour append skipped, Garmin falls back to the
     map_nodem_* path) and the plain "camp" style name is used.
     """
-    mapid_hex = f"0x{mapid:04x}"
+    mapid_hex = f"{mapid:04x}"
     suite = f"{region_lower}_bc" if no_elevation else f"{region_lower}_bc_dem"
     desc = "basecamp style, no DEM" if no_elevation else "basecamp style with DEM"
     elevation_line = "" if no_elevation else f"ELEVATION_FILE = ele_{region_lower}_10_100_500.pbf\n"
@@ -186,11 +188,8 @@ LEFT := {left}
 RIGHT := {right}
 BOTTOM := {bottom}
 TOP := {top}
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := {style_name}
-{gmapdem_line}MAPID := $(shell printf %d {mapid_hex})
+{gmapdem_line}MAPID_HEX := {mapid_hex}
 TARGETS := gmapsupp_zip gmap nsis
 endif
 """
@@ -199,7 +198,7 @@ endif
 def create_garmin_dem_english_suite_mk(region, region_lower, dem_name, lang, extract_file,
                                        left, right, bottom, top, mapid, no_elevation=False):
     """Create a Garmin basecamp English suite .mk file."""
-    mapid_hex = f"0x{mapid:04x}"
+    mapid_hex = f"{mapid:04x}"
     suite = f"{region_lower}_bc_en" if no_elevation else f"{region_lower}_bc_dem_en"
     desc = "basecamp style, no DEM (English)" if no_elevation else "basecamp style with DEM (English)"
     elevation_line = "" if no_elevation else f"ELEVATION_FILE = ele_{region_lower}_10_100_500.pbf\n"
@@ -218,11 +217,8 @@ LEFT := {left}
 RIGHT := {right}
 BOTTOM := {bottom}
 TOP := {top}
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := {style_name}
-{gmapdem_line}MAPID := $(shell printf %d {mapid_hex})
+{gmapdem_line}MAPID_HEX := {mapid_hex}
 TARGETS := gmapsupp_zip gmap nsis
 endif
 """

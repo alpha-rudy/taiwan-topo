@@ -37,3 +37,41 @@ endif
 endif
 
 READING_LANG ?= $(MAP_LANG)
+
+# Garmin styles. A Garmin suite's STYLE_NAME (the name in its map files) picks
+# its TYP file and the mkgmap styles of its PC (HR) and handheld (LR) maps,
+# unless the suite sets them itself. "3D" names are the variants with DEM.
+#                     TYP      HR_STYLE LR_STYLE
+GARMIN_STYLE_camp   := basecamp basecamp swisspopo
+GARMIN_STYLE_camp3D := basecamp basecamp swisspopo
+GARMIN_STYLE_bw     := bw       basecamp swisspopo
+GARMIN_STYLE_bw3D   := bw       basecamp swisspopo
+GARMIN_STYLE_odc    := outdoorc basecamp swisspopo
+GARMIN_STYLE_odc3D  := outdoorc basecamp swisspopo
+GARMIN_STYLE_jing   := jing     jing     jing
+# Each of the three is taken from the preset unless the suite or the command
+# line sets it. A variable of the same name in the environment is ignored, as it
+# was when every suite set all three with :=.
+ifeq ($(filter file command override,$(firstword $(origin TYP))),)
+TYP := $(word 1,$(GARMIN_STYLE_$(STYLE_NAME)))
+endif
+ifeq ($(filter file command override,$(firstword $(origin HR_STYLE))),)
+HR_STYLE := $(word 2,$(GARMIN_STYLE_$(STYLE_NAME)))
+endif
+ifeq ($(filter file command override,$(firstword $(origin LR_STYLE))),)
+LR_STYLE := $(word 3,$(GARMIN_STYLE_$(STYLE_NAME)))
+endif
+ifneq ($(STYLE_NAME),)
+ifeq ($(and $(strip $(TYP)),$(strip $(HR_STYLE)),$(strip $(LR_STYLE))),)
+$(error SUITE=$(SUITE): no Garmin style $(STYLE_NAME); add GARMIN_STYLE_$(STYLE_NAME) in mk/suite.mk or set TYP, HR_STYLE and LR_STYLE)
+endif
+endif
+
+# A Garmin suite gives its MAPID in hex (MAPID_HEX := 1004); see mk/garmin.mk.
+# One that sets MAPID itself keeps it.
+ifneq ($(MAPID_HEX),)
+MAPID := $(shell printf %d 0x$(MAPID_HEX))
+ifneq ($(.SHELLSTATUS),0)
+$(error SUITE=$(SUITE): MAPID_HEX := $(MAPID_HEX) is not a hex number (write 101e, not 0x101e))
+endif
+endif

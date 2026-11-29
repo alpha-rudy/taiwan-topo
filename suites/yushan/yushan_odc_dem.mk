@@ -7,11 +7,8 @@ CODE_PAGE := 950
 ELEVATION_FILE = ele_taiwan_10_100_500-2026.pbf
 EXTRACT_FILE := taiwan-latest
 POLY_FILE := YushanNationalPark.poly
-TYP := outdoorc
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := odc
 GMAPDEM := $(ROOT_DIR)/hgt/hgtmix.zip
-MAPID := $(shell printf %d 0x1414)
+MAPID_HEX := 1414
 TARGETS := gmap
 endif

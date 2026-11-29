@@ -12,11 +12,8 @@ LEFT := 126.138
 RIGHT := 126.978
 BOTTOM := 33.108
 TOP := 34.018
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/jeju_hgtmix.zip
-MAPID := $(shell printf %d 0x201d)
+MAPID_HEX := 201d
 TARGETS := gmapsupp_zip gmap nsis
 endif

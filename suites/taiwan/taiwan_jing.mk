@@ -12,10 +12,7 @@ LEFT := 118.0000
 RIGHT := 123.0348
 BOTTOM := 20.62439
 TOP := 26.70665
-TYP := jing
-HR_STYLE := jing
-LR_STYLE := jing
 STYLE_NAME := jing
-MAPID := $(shell printf %d 0x2010)
+MAPID_HEX := 2010
 TARGETS := gmap
 endif
