@@ -30,7 +30,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 $1: $$($1_VAR)
 $$($1_VAR):
 	$$(LOG_STEP)
-	[ -n "$$(BUILD_DIR)" ]
+	$$(call require,BUILD_DIR)
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$4
 	mkdir -p $$(BUILD_DIR)
@@ -55,7 +55,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 $1: $$($1_VAR)
 $$($1_VAR):
 	$$(LOG_STEP)
-	[ -n "$$(BUILD_DIR)" ]
+	$$(call require,BUILD_DIR)
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$4
 	mkdir -p $$(BUILD_DIR)
@@ -82,7 +82,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 $1: $$($1_VAR)
 $$($1_VAR):
 	$$(LOG_STEP)
-	[ -n "$$(BUILD_DIR)" ]
+	$$(call require,BUILD_DIR)
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$4
 	mkdir -p $$(BUILD_DIR)
@@ -110,7 +110,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 $1: $$($1_VAR)
 $$($1_VAR):
 	$$(LOG_STEP)
-	[ -n "$$(BUILD_DIR)" ]
+	$$(call require,BUILD_DIR)
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$3
 	mkdir -p $$(BUILD_DIR)/$3
@@ -153,7 +153,7 @@ LITE_STYLE := $(BUILD_DIR)/MOI_OSM_Taiwan_TOPO_Lite_style.zip
 lite_style: $(LITE_STYLE)
 $(LITE_STYLE):
 	$(LOG_STEP)
-	[ -n "$(BUILD_DIR)" ]
+	$(call require,BUILD_DIR)
 	-rm -f $@
 	-rm -rf $(BUILD_DIR)/mapsforge_lite
 	mkdir -p $(BUILD_DIR)/mapsforge_lite
@@ -196,7 +196,7 @@ TN_STYLE := $(BUILD_DIR)/MOI_OSM_tn_style.zip
 tn_style: $(TN_STYLE)
 $(TN_STYLE):
 	$(LOG_STEP)
-	[ -n "$(BUILD_DIR)" ]
+	$(call require,BUILD_DIR)
 	-rm -f $@
 	-rm -rf $(BUILD_DIR)/mapsforge_tn
 	mkdir -p $(BUILD_DIR)/mapsforge_tn

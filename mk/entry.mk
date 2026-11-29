@@ -40,16 +40,14 @@ print_has_gmapsupp_zip:
 
 clean:
 	$(LOG_STEP)
-	[ -n "$(SUITE)" ]
-	[ -n "$(BUILD_DIR)" ]
-	[ -n "$(INSTALL_DIR)" ]
+	$(call require,SUITE BUILD_DIR INSTALL_DIR)
 	-rm -rf $(INSTALL_DIR)-$(SUITE)
 	-rm -rf $(BUILD_DIR)-$(SUITE)
 
 .PHONY: distclean-elevations
 distclean-elevations:
 	$(LOG_STEP)
-	[ -n "$(BUILD_DIR)" ]
+	$(call require,BUILD_DIR INSTALL_DIR)
 	-rm -rf $(INSTALL_DIR)*
 	-rm -rf $(BUILD_DIR)*
 	-rm -rf $(ELEVATIONS_DIR)
@@ -57,7 +55,7 @@ distclean-elevations:
 .PHONY: distclean-extracts
 distclean-extracts:
 	$(LOG_STEP)
-	[ -n "$(BUILD_DIR)" ]
+	$(call require,BUILD_DIR INSTALL_DIR)
 	-rm -rf $(INSTALL_DIR)*
 	-rm -rf $(BUILD_DIR)*
 	-rm -rf $(EXTRACT_DIR)
@@ -65,7 +63,7 @@ distclean-extracts:
 .PHONY: distclean
 distclean:
 	$(LOG_STEP)
-	[ -n "$(BUILD_DIR)" ]
+	$(call require,BUILD_DIR INSTALL_DIR)
 	-rm -rf $(INSTALL_DIR)*
 	-rm -rf $(BUILD_DIR)*
 	-rm -rf $(DOWNLOAD_DIR)

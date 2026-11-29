@@ -76,7 +76,7 @@ PMTILES_ATTRIBUTION_STAMP := $(call stamp,$(BUILD_DIR)/.stamps/pmtiles-attributi
 $(PMTILES): $(MAPSFORGE_PBF) $(PMTILES_CONFIG) $(PMTILES_PROCESS) $(TAG_MAPPING) $(TOOLS_DIR)/route-labels.py $(TOOLS_DIR)/split-long-ways.py $(TOOLS_DIR)/pbf_utils.py $(TOOLS_DIR)/pmtiles-merge-buildings.py $(PMTILES_DEM) \
 		$(PMTILES_SCHEMA_STAMP) $(PMTILES_ATTRIBUTION_STAMP)
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(BUILD_DIR)
 	GOPMTILES_CMD="$(GOPMTILES_CMD)" PMTILES_DEM="$(PMTILES_DEM)" \
 	PMTILES_ATTRIBUTION='$(PMTILES_ATTRIBUTION)' PMTILES_SCHEMA='$(PMTILES_SCHEMA)' \
@@ -178,8 +178,7 @@ $(SPRITE_PAPER): $(PMTILES_PAPER_STYLE) $(wildcard $(ROOT_DIR)/styles/twmap_styl
 dem: $(DEM_PMTILES)
 $(DEM_PMTILES): $(HGT) $(TOOLS_DIR)/dem-build.sh $(TOOLS_DIR)/dem-terrarium.py
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
-	[ -n "$(HGT)" ]
+	$(call require,REGION HGT)
 	key=$$( { sha256sum "$(HGT)" $(TOOLS_DIR)/dem-build.sh $(TOOLS_DIR)/dem-terrarium.py | cut -d' ' -f1; \
 		echo "$(DEM_MIN_ZOOM) $(DEM_MAX_ZOOM)"; } | sha256sum | cut -c1-16 ) && \
 	cached="$(DEM_CACHE_DIR)/$(basename $(notdir $@))-$$key.pmtiles" && \

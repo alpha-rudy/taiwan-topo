@@ -13,7 +13,7 @@ MAPSFORGE_EXTRA_OPTS = polylabel=false simplification-factor=2.5 simplification-
 landsea: $(LANDSEA_FILE)
 $(LANDSEA_FILE): $(LAND_POLYGONS_SHP)
 	$(LOG_STEP)
-	[ -n "$(LANDSEA)" ]
+	$(call require,LANDSEA)
 	-rm -f $@
 	DATA_PATH="$(LAND_POLYGONS_DIR)" OSMOSIS_HOME="$(TOOLS_DIR)/osmosis-0.49.2" \
 		$(TOOLS_DIR)/sealand-creator.sh \
@@ -23,7 +23,7 @@ $(LANDSEA_FILE): $(LAND_POLYGONS_SHP)
 
 $(MAPSFORGE_PBF): $(REGION_EXTRACT)-sed.osm.pbf $(META) $(MAPSFORGE_MIX) $(ADS_OSM)
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	-rm -rf $@
 	$(TOOLS_DIR)/mapsforge-input-build.sh "$<" "$(META)" "$(MAPSFORGE_MIX)" "$(OSMCONVERT_CMD)" "$(OSMCONVERT_BOUNDING)" "$(BUILD_DIR)" "$@" "$(MAP_FRAME)"
 
@@ -44,8 +44,7 @@ MAPSFORGE_OSM_MAP := $(BUILD_DIR)/$(REGION)_osm_$(MAPSFORGE_OSM_HASH).map
 
 $(MAPSFORGE_MIX_MAP): $(MAPSFORGE_MIX) $(TAG_MAPPING) $(TOOLS_DIR)/mapsforge-layer-pbf.sh $(TOOLS_DIR)/mapsforge-build.sh $(TOOLS_DIR)/frame-landsea.py
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
-	[ -n "$(OSMOSIS_BOUNDING)" ]
+	$(call require,REGION OSMOSIS_BOUNDING)
 	mkdir -p $(MAPSFORGE_MIX_CACHE_DIR) $(BUILD_DIR)
 	set -e; \
 	mix_pbf=$(BUILD_DIR)/$(REGION)_mix.$$$$.osm.pbf; \
@@ -71,15 +70,14 @@ $(MAPSFORGE_MIX_MAP): $(MAPSFORGE_MIX) $(TAG_MAPPING) $(TOOLS_DIR)/mapsforge-lay
 
 $(MAPSFORGE_OSM_PBF): $(REGION_EXTRACT)-sed.osm.pbf $(META) $(TOOLS_DIR)/mapsforge-layer-pbf.sh $(TOOLS_DIR)/pbf-insert-nodes.py $(TOOLS_DIR)/pbf_utils.py
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(BUILD_DIR)
 	$(TOOLS_DIR)/mapsforge-layer-pbf.sh osm \
 		"$<" "$(META)" "$(OSMCONVERT_CMD)" "$(OSMCONVERT_BOUNDING)" "$@" "$(MAP_FRAME)"
 
 $(MAPSFORGE_OSM_MAP): $(MAPSFORGE_OSM_PBF) $(TAG_MAPPING) $(TOOLS_DIR)/mapsforge-build.sh
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
-	[ -n "$(OSMOSIS_BOUNDING)" ]
+	$(call require,REGION OSMOSIS_BOUNDING)
 	mkdir -p $(BUILD_DIR)
 	export JAVACMD_OPTIONS="$(JAVACMD_OPTIONS)" && \
 		$(TOOLS_DIR)/mapsforge-build.sh \
@@ -104,8 +102,7 @@ $(MAPSFORGE): $(MAPSFORGE_OSM_MAP) $(MAPSFORGE_MIX_MAP)
 else
 $(MAPSFORGE): $(MAPSFORGE_PBF) $(TAG_MAPPING)
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
-	[ -n "$(OSMOSIS_BOUNDING)" ]
+	$(call require,REGION OSMOSIS_BOUNDING)
 	mkdir -p $(BUILD_DIR)
 	export JAVACMD_OPTIONS="$(JAVACMD_OPTIONS)" && \
 		$(TOOLS_DIR)/mapsforge-build.sh \

@@ -73,7 +73,7 @@ $(POI_V2_ZIP): $(POI_V2) $(POI)
 gts_all: $(GTS_ALL).zip
 $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 	$(LOG_STEP)
-	[ -n "$(NAME_MAPSFORGE)" ]
+	$(call require,NAME_MAPSFORGE)
 	rm -f $@
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \
 		--copy-zip "$(HGT)" "hgt/" "*" \
@@ -86,7 +86,7 @@ $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 carto_all: $(CARTO_ALL).zip
 $(CARTO_ALL).zip: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 	$(LOG_STEP)
-	[ -n "$(CARTO_ALL)" ]
+	$(call require,NAME_CARTO REGION)
 	set -e; \
 	carto_dir="$(ROOT_DIR)/auto-install/carto/$(REGION)"; \
 	c_map="$(BUILD_DIR)/$(NAME_CARTO)_map.cpkg"; \
@@ -121,7 +121,7 @@ $(CARTO_ALL).zip: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/
 locus_map: $(LOCUS_MAP).zip
 $(LOCUS_MAP).zip: $(MAPSFORGE) $(LOCUS_POI) $(TOOLS_DIR)/zip-pack.py
 	$(LOG_STEP)
-	[ -n "$(NAME_MAPSFORGE)" ]
+	$(call require,NAME_MAPSFORGE)
 	@rm -f $@
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \
 		--reuse-file "$(LOCUS_POI)" "$(notdir $(LOCUS_POI:%.db=%.osm.db))" "$(LOCUS_POI_ZIP)" "$(notdir $(LOCUS_POI))" \

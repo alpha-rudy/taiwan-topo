@@ -48,7 +48,7 @@ endef
 .PHONY: topo.md
 topo.md:
 	$(LOG_STEP)
-	[ -n "$(BUILD_DIR)" ] && [ -n "$(REGION)" ] && [ -n "$(SUITE)" ] && [ -n "$(VERSION)" ]
+	$(call require,BUILD_DIR REGION SUITE VERSION)
 	mkdir -p $(BUILD_DIR)
 	$(call RENDER_TOPO_PAGES,$(BUILD_DIR))
 	cp -a docs/images $(BUILD_DIR)/

@@ -8,7 +8,7 @@ GPX_BASE_EXT = $(notdir $(GPX_OSM))
 gpx: $(GPX_BASE).map
 $(GPX_BASE).map: $(GPX_BASE_EXT)
 	[ -f $(GPX_BASE_EXT) ]
-	[ -n "$(OSMOSIS_BOUNDING)" ]
+	$(call require,OSMOSIS_BOUNDING)
 	rm -f $(GPX_BASE)-sed.pbf $(GPX_BASE)-ren.pbf
 	python3 osm_scripts/gpx_handler.py $(GPX_BASE_EXT) $(GPX_BASE)-sed.pbf
 	osmium renumber \
@@ -34,9 +34,9 @@ WITH_GPX = $(dir $(GPX_OSM))MOI_OSM_$(basename $(notdir $(GPX_OSM)))
 with_gpx: $(WITH_GPX).map
 $(WITH_GPX).map: $(MAPSFORGE_PBF) $(TAG_MAPPING) $(GPX_BASE_EXT)
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	[ -f $(GPX_BASE_EXT) ]
-	[ -n "$(OSMOSIS_BOUNDING)" ]
+	$(call require,OSMOSIS_BOUNDING)
 	mkdir -p $(BUILD_DIR)
 	rm -rf $(GPX_BASE)-sed.pbf $(WITH_GPX)-add.pbf
 	python3 osm_scripts/gpx_handler.py $(GPX_BASE_EXT) $(GPX_BASE)-sed.pbf
@@ -61,7 +61,7 @@ GPX_MAPSFORGE ?= $(BUILD_DIR)/Happyman-wptgpx.map
 .PHONY: gpx-2
 gpx-2: $(GPX_MAPSFORGE)
 $(GPX_MAPSFORGE): $(BUILD_DIR)/track.pbf $(BUILD_DIR)/waypoint.pbf
-	[ -n "$(OSMOSIS_BOUNDING)" ]
+	$(call require,OSMOSIS_BOUNDING)
 	rm -f $(BUILD_DIR)/track-sed.pbf $(BUILD_DIR)/waypoint-sed.pbf
 	python3 osm_scripts/gpx_handler.py $(BUILD_DIR)/track.pbf $(BUILD_DIR)/track-sed.pbf
 	python3 osm_scripts/gpx_handler.py $(BUILD_DIR)/waypoint.pbf $(BUILD_DIR)/waypoint-sed.pbf

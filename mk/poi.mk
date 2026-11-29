@@ -8,8 +8,7 @@ ADDR_MAPPING := $(ROOT_DIR)/osm_scripts/poi-addr-mapping.xml
 poi_extract: $(POI_EXTRACT).osm.pbf
 $(POI_EXTRACT).osm.pbf: $(REGION_EXTRACT)-sed.osm.pbf
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
-	[ -n "$(OSMIUM_BOUNDING)" ]
+	$(call require,REGION OSMIUM_BOUNDING)
 	mkdir -p $(dir $@)
 	-rm -rf $@
 	osmium extract $(OSMIUM_BOUNDING) --strategy=smart \

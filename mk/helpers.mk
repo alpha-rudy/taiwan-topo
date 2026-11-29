@@ -26,3 +26,8 @@ stamp = $1/$(call hash,'$(subst ','\'',$2)').stamp
 	mkdir -p $(@D)
 	rm -f $(@D)/*.stamp
 	touch $@
+
+# $(call require,<VAR ...>) as a recipe line: stop with "<target>: VAR is not
+# set" before the recipe runs, when a variable it needs is empty. It expands to
+# nothing otherwise, and make skips the empty line.
+require = $(foreach v,$1,$(if $(strip $($v)),,$(error $@: $v is not set (SUITE=$(SUITE)))))

@@ -24,7 +24,8 @@ MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 # the style zip); there a list that cannot be written fails the release.
 install:
 	$(LOG_STEP)
-	[ -n "$(INSTALL_DIR)" ] && [ -d "$(BUILD_DIR)" ] && [ -n "$(REGION)" ] && [ -n "$(SUITE)" ] && [ -n "$(VERSION)" ]
+	$(call require,INSTALL_DIR REGION SUITE VERSION)
+	[ -d "$(BUILD_DIR)" ]
 	rm -rf $(INSTALL_DIR)
 	mkdir -p $(INSTALL_DIR)
 	cp -r docs/images auto-install/locus/$(REGION)/*.xml $(INSTALL_DIR)
