@@ -12,7 +12,7 @@
         mapsforge
 
     $ make SUITE=bbox REGION=kumano_kodo \
-        DEM_NAME=AW3D30 LANG=ja CODE_PAGE=65001 \
+        DEM_NAME=AW3D30 READING_LANG=ja CODE_PAGE=65001 \
         ELEVATION_FILE=ele_kumano_kodo_10_100_500.pbf \
         ELEVATION_MIX_FILE=ele_kumano_kodo_10_100_500_mix.pbf \
         EXTRACT_FILE=japan-latest \
@@ -21,7 +21,7 @@
         mapsforge_zip poi_v2
 
     $ make SUITE=bbox_bc_dem REGION=kumano \
-        DEM_NAME=AW3D LANG=ja CODE_PAGE=65001 \
+        DEM_NAME=AW3D READING_LANG=ja CODE_PAGE=65001 \
         ELEVATION_FILE=ele_kumano_kodo_10_100_500.pbf \
         EXTRACT_FILE=japan-latest \
         GMAPDEM=/home/rudychung/Works/taiwan-topo/hgt/kumano_hgtmix.zip \
@@ -30,7 +30,7 @@
         gmap nsis
 
     $ make SUITE=bbox_odc_dem REGION=kumano \
-        DEM_NAME=AW3D LANG=ja CODE_PAGE=65001 \
+        DEM_NAME=AW3D READING_LANG=ja CODE_PAGE=65001 \
         ELEVATION_FILE=ele_kumano_kodo_10_100_500.pbf \
         EXTRACT_FILE=japan-latest \
         GMAPDEM=/home/rudychung/Works/taiwan-topo/hgt/kumano_hgtmix.zip \

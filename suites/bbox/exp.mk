@@ -1,4 +1,5 @@
-# Suite: exp - Experimental (empty, no settings)
+# Suite: exp - Experimental (no settings but the map language, like the other
+# bbox suites; the command line may override it)
 ifeq ($(SUITE),exp)
-# none
+MAP_LANG := zh
 endif

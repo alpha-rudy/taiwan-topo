@@ -36,11 +36,11 @@ A region is a geographic area for which we generate offline maps. Each region pr
 
 ### What is a "Suite"?
 A suite is a specific build configuration for a region. Each region typically has multiple suites:
-- **Base suite** (`region`): Mapsforge build with `LANG=zh` (Chinese display names)
-- **Garmin DEM native** (`region_bc_dem`): Garmin map with `LANG=zh` and DEM
-- **Garmin DEM English** (`region_bc_dem_en`): Garmin map with `LANG=en` and DEM
+- **Base suite** (`region`): Mapsforge build with `MAP_LANG := zh` (Chinese display names)
+- **Garmin DEM native** (`region_bc_dem`): Garmin map with `MAP_LANG := zh` and DEM
+- **Garmin DEM English** (`region_bc_dem_en`): Garmin map with `MAP_LANG := en` and DEM
 
-`NATIVE_LANG` is set in all suites to indicate the script language of the region's OSM `name` tags (e.g., `ja`, `ne`, `hi`, `ru`). `complete_name.py` uses it to romanize names into `name:en` and `name:zh`.
+`READING_LANG` (default: `MAP_LANG`) is set in all generated suites to indicate the script language of the region's OSM `name` tags (e.g., `ja`, `ne`, `hi`, `ru`). `complete_name.py` uses it to romanize names into `name:en` and `name:zh`.
 
 ### Build Pipeline
 1. **Extract**: Download and extract OSM data for the bounding box
@@ -309,7 +309,7 @@ Run the suite generator to create Makefile definitions:
 | `--region-lower` | Lowercase identifier | `nikko_oze` |
 | `--name-zh` / `--name-en` | Names in the regions list (`rudymap_regions.json`); a suite without them is left out of the list | `日光尾瀨` / `Nikko-Oze` |
 | `--dem-name` | DEM source | `AW3D30` |
-| `--lang` | Native script language (becomes `NATIVE_LANG`) | `ja` (Japanese) |
+| `--lang` | Native script language (becomes `READING_LANG`) | `ja` (Japanese) |
 | `--extract-file` | OSM country extract | `japan-latest` |
 | `--left/right/top/bottom` | Bounding box coordinates | See above |
 | `--code-page` | Character encoding | `65001` (UTF-8) |
@@ -319,9 +319,9 @@ Run the suite generator to create Makefile definitions:
 `--mapid-native` and `--mapid-english` are optional. When omitted, the script scans all existing `suites/**/*.mk` files to find the next unused `0x100N` / `0x200N` pair. Supply them explicitly only if you need a specific value. See [MAPID Indexing](#mapid-indexing) for the full scheme, allocation table, and reserved values.
 
 **Output**: Creates files in `suites/nikko_oze/`:
-- `nikko_oze.mk` - Base mapsforge suite (`NATIVE_LANG=ja`, `LANG=zh`)
-- `nikko_oze_bc_dem.mk` - Garmin DEM with zh language (`NATIVE_LANG=ja`, `LANG=zh`)
-- `nikko_oze_bc_dem_en.mk` - Garmin DEM with English (`NATIVE_LANG=ja`, `LANG=en`)
+- `nikko_oze.mk` - Base mapsforge suite (`READING_LANG := ja`, `MAP_LANG := zh`)
+- `nikko_oze_bc_dem.mk` - Garmin DEM with zh language (`READING_LANG := ja`, `MAP_LANG := zh`)
+- `nikko_oze_bc_dem_en.mk` - Garmin DEM with English (`READING_LANG := ja`, `MAP_LANG := en`)
 
 **For non-Asia regions**: `generate_suite.py` does not emit `EXTRACT_URL` (the Makefile defaults to `https://download.geofabrik.de/asia`). If your extract is under a different continent/country path, manually add `EXTRACT_URL` to **all three** generated `.mk` files, directly after the `EXTRACT_FILE` line:
 
