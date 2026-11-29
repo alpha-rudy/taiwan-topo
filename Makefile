@@ -5,7 +5,7 @@
 # in its prerequisites only what an earlier one defined.
 #   config.mk     tool paths, JVM options, top-level directories
 #   helpers.mk    small make functions shared by the modules
-#   suite.mk      loads suites/*/*.mk (SUITE=...) and the batch macro
+#   suite.mk      loads the suite (SUITE=...) after its region, and the batches
 #   names.mk      version, map names, region bounds, every output file name
 #   download.mk   extracts, contours, sea/bounds, land polygons
 #   osm.mk        extract -> region clip -> names -> sed (shared OSM pipeline)
