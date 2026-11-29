@@ -47,7 +47,6 @@ mkdir -p ${INSTALL_DIR}
 
 if [[ "${TARGET}" == *"suites"* ]]; then
     ./tools/docker-make INSTALL_DIR=/workspace/${INSTALL_DIR} ${TARGET}
-    ./tools/docker-make exps || echo make exps failed
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
     copy_list_last rudybox:Apps/share-mapdata/
@@ -55,7 +54,6 @@ if [[ "${TARGET}" == *"suites"* ]]; then
     echo "Completed with weekly drop."
 elif [ "${TARGET}" == "daily" ]; then
     ./tools/docker-make INSTALL_DIR=/workspace/${INSTALL_DIR} ${TARGET}
-    ./tools/docker-make exps || echo make exps failed
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
     copy_list_last rudybox:Apps/share-mapdata/drops/
