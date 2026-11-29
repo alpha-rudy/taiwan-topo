@@ -12,11 +12,8 @@ LEFT := 129.83
 RIGHT := 131.16
 BOTTOM := 30.16
 TOP := 30.93
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/yakushima_hgtmix.zip
-MAPID := $(shell printf %d 0x100c)
+MAPID_HEX := 100c
 TARGETS := gmapsupp_zip gmap nsis
 endif

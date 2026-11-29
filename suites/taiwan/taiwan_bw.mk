@@ -12,10 +12,7 @@ LEFT := 118.0000
 RIGHT := 123.0348
 BOTTOM := 20.62439
 TOP := 26.70665
-TYP := bw
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := bw
-MAPID := $(shell printf %d 0x1013)
+MAPID_HEX := 1013
 TARGETS := gmapsupp_zip
 endif

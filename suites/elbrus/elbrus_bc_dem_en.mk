@@ -14,11 +14,8 @@ LEFT := 41.90
 RIGHT := 43.80
 BOTTOM := 43.10
 TOP := 43.75
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/elbrus_hgtmix.zip
-MAPID := $(shell printf %d 0x2006)
+MAPID_HEX := 2006
 TARGETS := gmapsupp_zip gmap nsis
 endif

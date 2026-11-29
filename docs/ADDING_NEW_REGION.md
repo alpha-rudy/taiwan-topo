@@ -81,10 +81,11 @@ A suite is a specific build configuration for a region. Each region typically ha
 ### What MAPID is
 
 `MAPID` is the **unique hexadecimal Garmin map identifier** declared by every
-suite `.mk` file:
+Garmin suite `.mk` file, in hex (`mk/suite.mk` turns it into the decimal
+`MAPID`):
 
 ```makefile
-MAPID := $(shell printf %d 0x100c)
+MAPID_HEX := 100c
 ```
 
 The `Makefile` consumes it as the mkgmap `--family-id`, the per-suite tiles
@@ -170,8 +171,8 @@ Foreign-pair regions (sorted by `N`):
 
    ```bash
    # list duplicates (should print nothing)
-   grep -rn "MAPID :=" suites/ --include="*.mk" \
-     | grep -oE '0x[0-9a-f]+' | sort | uniq -d
+   grep -rhoE '^MAPID_HEX\s*:=\s*[0-9a-fA-F]+' suites/ --include="*.mk" \
+     | grep -oE '[0-9a-fA-F]+$' | tr A-F a-f | sort | uniq -d
    ```
 
 ### Reserved / do-not-reuse values
@@ -639,7 +640,7 @@ added Nikko Oze region
 
 ### Common Issues
 
-1. **MAPID conflicts**: `generate_suite.py` auto-detects the next free MAPID pair by scanning all existing `suites/**/*.mk` files, so conflicts are avoided automatically. If you supply `--mapid-native` / `--mapid-english` manually, verify they are not already used: `grep -r "MAPID" suites/ --include="*.mk"`. See [MAPID Indexing](#mapid-indexing) for the numbering scheme and reserved values.
+1. **MAPID conflicts**: `generate_suite.py` auto-detects the next free MAPID pair by scanning all existing `suites/**/*.mk` files, so conflicts are avoided automatically. If you supply `--mapid-native` / `--mapid-english` manually, verify they are not already used: `grep -r "MAPID_HEX" suites/ --include="*.mk"`. See [MAPID Indexing](#mapid-indexing) for the numbering scheme and reserved values.
 
 2. **Missing HGT files**: Verify all tiles in your bounding box are included in the HGT ZIP.
 

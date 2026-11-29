@@ -12,11 +12,8 @@ LEFT := 135.0
 RIGHT := 137.0
 BOTTOM := 33.0
 TOP := 35.0
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/kumano_hgtmix.zip
-MAPID := $(shell printf %d 0x1001)
+MAPID_HEX := 1001
 TARGETS := gmapsupp_zip gmap nsis
 endif

@@ -12,11 +12,8 @@ LEFT := 118.0000
 RIGHT := 123.0348
 BOTTOM := 20.62439
 TOP := 26.70665
-TYP := bw
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := bw3D
 GMAPDEM := $(ROOT_DIR)/hgt/hgtmix.zip
-MAPID := $(shell printf %d 0x1015)
+MAPID_HEX := 1015
 TARGETS := gmapsupp_zip
 endif

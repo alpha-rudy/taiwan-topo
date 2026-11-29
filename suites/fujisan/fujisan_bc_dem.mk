@@ -12,11 +12,8 @@ LEFT := 138.35
 RIGHT := 139.55
 BOTTOM := 34.30
 TOP := 35.95
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/fujisan_hgtmix.zip
-MAPID := $(shell printf %d 0x1004)
+MAPID_HEX := 1004
 TARGETS := gmapsupp_zip gmap nsis
 endif

@@ -14,11 +14,8 @@ LEFT := 13.9
 RIGHT := 15.9
 BOTTOM := 46.3
 TOP := 47.85
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/alps_fareast_hgtmix.zip
-MAPID := $(shell printf %d 0x200b)
+MAPID_HEX := 200b
 TARGETS := gmapsupp_zip gmap nsis
 endif

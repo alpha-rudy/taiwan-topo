@@ -7,11 +7,8 @@ CODE_PAGE := 65001
 ELEVATION_FILE = ele_taiwan_10_100_500-2026.pbf
 EXTRACT_FILE := taiwan-latest
 BOUNDING_BOX := true
-TYP := basecamp
-LR_STYLE := swisspopo
-HR_STYLE := basecamp
 STYLE_NAME := camp3D
 GMAPDEM := $(ROOT_DIR)/hgt/hgtmix.zip
-MAPID := $(shell printf %d 0x1f17)
+MAPID_HEX := 1f17
 TARGETS := gmap
 endif
