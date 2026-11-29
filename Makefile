@@ -143,9 +143,13 @@ help:
 print-%:
 	@:$(info $*=$($*))
 
-# Map display language. New suites set MAP_LANG; legacy suites still set LANG,
-# whose file assignment shadows the shell locale. Consume only $(MAP_LANG).
-MAP_LANG ?= $(LANG)
+# Map display language (zh or en). Every suite sets MAP_LANG, which the command
+# line may override; the shell's LANG is a locale and is not consulted.
+ifneq ($(SUITE),)
+ifeq ($(strip $(MAP_LANG)),)
+$(error MAP_LANG is not set for SUITE=$(SUITE): set it in suites/*/$(SUITE).mk or pass MAP_LANG=zh|en)
+endif
+endif
 
 # auto variables
 # Freeze VERSION at top-level make startup and export to sub-makes so a build
