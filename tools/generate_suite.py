@@ -58,13 +58,21 @@ def scan_used_mapids(suites_dir="suites"):
     return used
 
 
+# MAPIDs of suites since removed. Garmin devices and BaseCamp may still hold
+# maps published under them, so they are never handed out again.
+RETIRED_MAPIDS = {
+    0x2011, 0x2012, 0x2013,  # taiwan_srtm3_odc, taiwan_srtm3_odr, taiwan_srtm3_bw
+    0x2313,                  # kyushu_srtm3_en_bw
+}
+
+
 def find_next_mapid_pair(suites_dir="suites"):
     """Return the next free (native, english) MAPID pair for a foreign region.
 
     Foreign regions use 0x100N (native) and 0x200N (english) where N is
     sequential from 1.  Both slots must be free to form a valid pair.
     """
-    used = scan_used_mapids(suites_dir)
+    used = scan_used_mapids(suites_dir) | RETIRED_MAPIDS
     for n in range(1, 0x100):
         native = 0x1000 + n
         english = 0x2000 + n
