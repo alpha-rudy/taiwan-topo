@@ -12,6 +12,11 @@
 
 SHELL := /usr/bin/env bash
 
+# Delete a target whose recipe fails part way, so the next make rebuilds it
+# instead of trusting a truncated file. This applies to every target: GNU make
+# ignores any prerequisites listed after .DELETE_ON_ERROR.
+.DELETE_ON_ERROR:
+
 # suggestion: no more than CPU*2
 MAPWRITER_THREADS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 8)
 # suggestion: doesn't matter
@@ -863,19 +868,16 @@ $(eval $(call MAP_BUILD,map_nodem_hr,$(MAP_NODEM_HR),$(MAP_NODEM_HR_DIR),$(HR_ST
 # map_nodem_lr: Low-resolution map without DEM
 $(eval $(call MAP_BUILD,map_nodem_lr,$(MAP_NODEM_LR),$(MAP_NODEM_LR_DIR),$(LR_STYLE_DIR),$(LR_STYLE),,,handheld))
 
-.DELETE_ON_ERROR: $(BOUNDS_ZIP)
 $(BOUNDS_ZIP):
 	date +'DS: %H:%M:%S $(shell basename $@)'
 	mkdir -p $(DOWNLOAD_DIR)
 	wget -O $@ https://www.thkukuk.de/osm/data/bounds-latest.zip
 
-.DELETE_ON_ERROR: $(SEA_ZIP)
 $(SEA_ZIP):
 	date +'DS: %H:%M:%S $(shell basename $@)'
 	mkdir -p $(DOWNLOAD_DIR)
 	wget -O $@ https://www.thkukuk.de/osm/data/sea-latest.zip
 
-.DELETE_ON_ERROR: $(ELEVATION)
 ELEVATIONS_URL := http://moi.kcwu.csie.org/osm_elevations
 $(ELEVATION):
 	date +'DS: %H:%M:%S $(shell basename $@)'
@@ -886,7 +888,6 @@ $(ELEVATION):
 		curl --fail --location $(ELEVATIONS_URL)/$(ELEVATION_FILE).md5 -o $(ELEVATION_FILE).md5 && \
 		md5sum -c $(ELEVATION_FILE).md5
 
-.DELETE_ON_ERROR: $(ELEVATION_MIX)
 $(ELEVATION_MIX):
 	date +'DS: %H:%M:%S $(shell basename $@)'
 	[ -n "$(REGION)" ]
@@ -896,7 +897,6 @@ $(ELEVATION_MIX):
 		curl --fail --location $(ELEVATIONS_URL)/$(ELEVATION_MIX_FILE).md5 -o $(ELEVATION_MIX_FILE).md5 && \
 		md5sum -c $(ELEVATION_MIX_FILE).md5
 
-.DELETE_ON_ERROR: $(EXTRACT).o5m $(EXTRACT)_extra.osm.pbf $(REGION_EXTRACT).osm.pbf
 # Determine EXTRACT_URL and download method based on the EXTRACT_FILE
 ifeq ($(EXTRACT_FILE),taiwan-latest)
 EXTRACT_URL := http://osm.kcwu.csie.org/download/tw-extract/recent
@@ -1042,7 +1042,6 @@ $(GMAP_INPUT): $(REGION_EXTRACT)_name.osm.pbf $(if $(ELEVATION_FILE),$(ELEVATION
 	-rm -rf $@
 	$(TOOLS_DIR)/gmap-input-build.sh "$(REGION_EXTRACT)_name" "$(if $(ELEVATION_FILE),$(ELEVATION))" "$(OSMCONVERT_CMD)" "$(OSMCONVERT_BOUNDING)" "$(BUILD_DIR)" "$@"
 
-.DELETE_ON_ERROR: $(LAND_POLYGONS_DIR)/land-polygons-split-4326.zip
 $(LAND_POLYGONS_DIR)/land-polygons-split-4326.zip:
 	date +'DS: %H:%M:%S $(shell basename $@)'
 	mkdir -p $(LAND_POLYGONS_DIR)
