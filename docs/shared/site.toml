@@ -145,7 +145,7 @@ taiwan_extra_zh = """
 * 內政部地政司 20 公尺網格數值地形模型資料 (MOI DLA DTM 20m)
 > 本作品內含等高線與高程資訊取自內政部地政司全臺灣 20 公尺網格間距數值地形模型（DTM）資料（早期版本係基於 Rex OSM PBF 與 Chengtao Lin 修正成果）。 <br />
 > MOI Link: https://tgos.nat.gov.tw <br />
-> 政府資料開放授權條款: http://data.gov.tw/node/18250 <br />
+> 政府資料開放授權條款: https://data.gov.tw/license <br />
 > Rex's OSM PBF Link: http://blog.nutsfactory.net/2016/09/14/taiwan-moi-20m-dtm <br />
 > Chengtao Lin Refined Link: http://nbviewer.jupyter.org/gist/mutolisp/71cd2e39bdb5b0952dbf464d5b92d884 <br />
 > 範圍包含：台灣本島、蘭嶼、綠島、琉球、龜山島、澎湖群島、金門群島
@@ -169,7 +169,7 @@ taiwan_extra_en = """
 * MOI Department of Land Administration 20-Meter Grid DTM Data
 > This work's contour line and elevation information is derived from the MOI Department of Land Administration Taiwan-wide 20-meter grid digital terrain model (DTM) data (earlier versions built upon Rex's OSM PBF conversion and Chengtao Lin's refinements). <br />
 > MOI Link: https://tgos.nat.gov.tw <br />
-> Government Open Data License: http://data.gov.tw/node/18250 <br />
+> Government Open Data License: https://data.gov.tw/license <br />
 > Rex's OSM PBF Link: http://blog.nutsfactory.net/2016/09/14/taiwan-moi-20m-dtm <br />
 > Chengtao Lin Refined Link: http://nbviewer.jupyter.org/gist/mutolisp/71cd2e39bdb5b0952dbf464d5b92d884 <br />
 > Coverage includes: Taiwan main island, Lanyu, Ludao, Liuqiu, Guishan, Penghu, Kinmen
