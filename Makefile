@@ -686,12 +686,16 @@ $(TN_STYLE):
 		$(ZIP_CMD) $@ *
 
 
+# gts_all and locus_map are named after NAME_MAPSFORGE, which Garmin-only suites
+# do not set, so both require it. zip-pack.py writes the zip itself, with no
+# staging directory: remove only the zip, never $(GTS_ALL), which is
+# $(BUILD_DIR)/ itself when NAME_MAPSFORGE is empty.
 .PHONY: gts_all
 gts_all: $(GTS_ALL).zip
 $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 	date +'DS: %H:%M:%S $(shell basename $@)'
-	[ -n "$(GTS_ALL)" ]
-	rm -rf $(GTS_ALL) $(GTS_ALL).zip
+	[ -n "$(NAME_MAPSFORGE)" ]
+	rm -f $@
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \
 		--copy-zip "$(HGT)" "hgt/" "*" \
 		--dir "map/" \
@@ -738,8 +742,8 @@ $(CARTO_ALL).zip: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/
 locus_map: $(LOCUS_MAP).zip
 $(LOCUS_MAP).zip: $(MAPSFORGE) $(LOCUS_POI) $(TOOLS_DIR)/zip-pack.py
 	date +'DS: %H:%M:%S $(shell basename $@)'
-	[ -n "$(LOCUS_MAP)" ]
-	@rm -rf $(LOCUS_MAP) $(LOCUS_MAP).zip
+	[ -n "$(NAME_MAPSFORGE)" ]
+	@rm -f $@
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \
 		--reuse-file "$(LOCUS_POI)" "$(notdir $(LOCUS_POI:%.db=%.osm.db))" "$(LOCUS_POI_ZIP)" "$(notdir $(LOCUS_POI))" \
 		--reuse-file "$(MAPSFORGE)" "$(notdir $(MAPSFORGE:%.map=%.osm.map))" "$(MAPSFORGE_ZIP)" "$(notdir $(MAPSFORGE))"
@@ -757,7 +761,7 @@ $(NSIS): $(MAP_PC)
 poi_extract: $(POI_EXTRACT).osm.pbf
 $(POI_EXTRACT).osm.pbf: $(REGION_EXTRACT)-sed.osm.pbf
 	date +'DS: %H:%M:%S $(shell basename $@)'
-	[ -n "$(REGION_EXTRACT)" ]
+	[ -n "$(REGION)" ]
 	[ -n "$(OSMIUM_BOUNDING)" ]
 	mkdir -p $(dir $@)
 	-rm -rf $@
@@ -803,7 +807,6 @@ $(eval $(call POI_BUILD,addr,$(ADDR),$(REGION_EXTRACT)-sed.osm.pbf,$(REGION_EXTR
 locus_poi: $(LOCUS_POI)
 $(LOCUS_POI): $(POI)
 	date +'DS: %H:%M:%S $(shell basename $@)'
-	[ -n "$(EXTRACT)" ]
 	mkdir -p $(BUILD_DIR)
 	-rm -rf $@
 	$(LOCUS_POI_CONVERTER) -if poi -om create '$<' '$@'
