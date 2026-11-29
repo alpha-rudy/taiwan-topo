@@ -98,6 +98,47 @@ include $(wildcard $(ROOT_DIR)/suites/hong_kong/*.mk)
 include $(wildcard $(ROOT_DIR)/suites/jeju/*.mk)
 include $(wildcard $(ROOT_DIR)/suites/bbox/*.mk)
 
+# Plain `make` (and ./tools/docker-make with no target) prints this help.
+# Without it the default goal would be the first rule make reads, which is
+# taiwan_suites from suites/taiwan/taiwan.mk: a full weekly build + install.
+.DEFAULT_GOAL := help
+
+# The regions that have a <region>_suites target, from their *_SUITES lists
+SUITE_REGIONS = $(sort $(shell echo $(patsubst %_SUITES,%,$(filter %_SUITES,$(.VARIABLES))) | tr A-Z a-z))
+
+.PHONY: help
+help:
+	@echo 'Usage: ./tools/docker-make [VAR=value ...] <target> ...'
+	@echo ''
+	@echo 'One suite (SUITE=<name>, defined in suites/<region>/<name>.mk):'
+	@echo '  all                    every target listed in the suite TARGETS'
+	@echo '  install                copy the built files and pages into INSTALL_DIR'
+	@echo '  mapsforge_zip pmtiles gmap gmapsupp_zip nsis ...'
+	@echo '                         a single product'
+	@echo ''
+	@echo 'Batches:'
+	@echo '  <region>_suites        every suite of a region, then install; regions:'
+	@echo '$(SUITE_REGIONS)' | fmt -w 50 | sed 's/^/                           /'
+	@echo '  world_suites           the overseas regions listed in world_suites'
+	@echo '  daily                  the Taiwan daily drop'
+	@echo '  styles                 all Mapsforge theme zips'
+	@echo ''
+	@echo 'Cleaning (each distclean* also removes <BUILD_DIR>* and <INSTALL_DIR>*):'
+	@echo '  clean                  remove <BUILD_DIR>-<SUITE> and <INSTALL_DIR>-<SUITE>'
+	@echo '  distclean-extracts     ... and download/extracts'
+	@echo '  distclean-elevations   ... and download/osm_elevations'
+	@echo '  distclean              ... and all of download/'
+	@echo ''
+	@echo 'Debugging:'
+	@echo '  print-VAR              print a variable, e.g. SUITE=taiwan print-MAPSFORGE'
+	@echo '  make -n ...            show the commands without running them'
+	@echo ''
+	@echo 'Common variables: SUITE BUILD_DIR INSTALL_DIR VERSION (default: today)'
+
+# make SUITE=taiwan print-MAPSFORGE -> MAPSFORGE=<path of the .map>
+print-%:
+	@:$(info $*=$($*))
+
 # Map display language. New suites set MAP_LANG; legacy suites still set LANG,
 # whose file assignment shadows the shell locale. Consume only $(MAP_LANG).
 MAP_LANG ?= $(LANG)
