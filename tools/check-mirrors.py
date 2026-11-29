@@ -7,7 +7,6 @@ import re
 import os
 import json
 import datetime
-import time
 from pathlib import Path
 
 # Get the directory where this script is located
@@ -24,12 +23,6 @@ MIRRORS = {
     "oslab": "https://d3r5lsn28erp7o.cloudfront.net",
     "rudymap": "https://rudymap.tw"
 }
-
-# For backward compatibility
-mirrors = list(MIRRORS.values())
-
-# Available suite names (loaded from config files)
-AVAILABLE_SUITES = ["daily", "suites", "fujisan", "kumano", "annapurna", "kashmir"]
 
 # Virtual "world" meta-suite: all regions outside Taiwan.
 # Taiwan suites are excluded so "world" expands to every non-Taiwan region.
@@ -61,17 +54,6 @@ def load_suite_config(suite_name):
         return json.load(f)
 
 
-def load_all_suite_configs():
-    """Load all suite configurations."""
-    configs = {}
-    for suite_name in AVAILABLE_SUITES:
-        try:
-            configs[suite_name] = load_suite_config(suite_name)
-        except FileNotFoundError:
-            pass  # Skip suites without config files
-    return configs
-
-
 def load_suite_configs(suite_names):
     """Load specific suite configurations."""
     configs = {}
@@ -79,21 +61,6 @@ def load_suite_configs(suite_names):
         configs[suite_name] = load_suite_config(suite_name)
     return configs
 
-
-# Legacy compatibility: load configs for backward compatible access
-def _get_legacy_data():
-    """Load data for backward compatibility with old variable names."""
-    configs = load_all_suite_configs()
-    return configs
-
-# Files to check for existence only (no date check) - for backward compatibility
-files = [
-    "extra/Markchoo.map.zip",
-    "extra/Compartment.map.zip",
-    "hgtmix.zip",
-    "hgt90.zip",
-    "legend_V1R1.pdf"
-]
 
 
 def print_error(message, err):
