@@ -1346,9 +1346,10 @@ class PmtilesExportSpec:
             # military areas: process.lua's own feature, not the land cover table;
             # the theme's two rules: landuse=military without a military tag, or a
             # kept military value without a landuse
-            if clean.get("landuse") == "military" and "military" not in clean:
+            kept_mil = clean.get("military") in self.tm_ways.get("military", set())
+            if clean.get("landuse") == "military" and not kept_mil:
                 return True
-            if "landuse" not in clean and clean.get("military") in self.tm_ways.get("military", set()):
+            if "landuse" not in clean and kept_mil:
                 return True
             for k, v in clean.items():
                 if v in self.landcover.get(k, set()) and v in self.tm_ways.get(k, set()):

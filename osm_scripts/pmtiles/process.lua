@@ -526,7 +526,8 @@ function node_function()
             set_names()
             MinZoom(math.max(first[cap], poi_mapping.amenity.air_defense_shelter) - 1)
         end
-        return
+        -- no return: the node's other tags (an emergency phone, ...) go on to
+        -- their own POI below; the shelter tag itself is in no POI table
     end
 
     -- trail aids (safety ropes, ladders, rungs): the theme puts the same
