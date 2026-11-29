@@ -652,8 +652,8 @@ added Nikko Oze region
    `NAME_WORD` sorts after "osmmap" (e.g. `Saint-Petersburg_...`; regions with an
    `AW3D30_`/`MOI_` prefix always sorted first and were never affected) got its
    `.gmap` named `OSM map.gmap`, and the follow-up rename/zip failed with
-   `errno=2 : No such file or directory`. Fixed in the build system (`MAP_BUILD`
-   in `mk/garmin.mk` removes the stray files after the TYP compile; the `gmap` rule also cleans
+   `errno=2 : No such file or directory`. Fixed in the build system (`tools/gmap-build.sh`
+   removes the stray files after the TYP compile; the `gmap` rule also cleans
    them and any stale `OSM map.gmap` before running jmc_cli, so existing build
    directories self-heal on re-run). If you see this on an old tree, delete
    `osmmap.img osmmap.tdb` from the `*_hidem`/`*_nodemhr` directory and re-run.

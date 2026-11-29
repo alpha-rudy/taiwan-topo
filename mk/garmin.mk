@@ -119,139 +119,42 @@ $(TILES): $(COMMON_TILES)
 #==============================================================================
 # Map Build Macros
 #==============================================================================
-# MAP_BUILD: Parameterized macro for Garmin map generation
-# This macro consolidates the near-identical map_hidem, map_lodem, map_nodem_hr,
-# map_nodem_lr targets into a single reusable template.
+# MAP_BUILD: one Garmin map directory, compiled by tools/gmap-build.sh (which
+# also reuses a sibling suite's compiled tiles; see the script).
 #
 # Parameters:
 # $1 = target name (e.g., map_hidem)
-# $2 = done file variable (e.g., MAP_HIDEM)
-# $3 = output directory variable (e.g., MAP_HIDEM_DIR)
-# $4 = style directory variable (e.g., HR_STYLE_DIR)
-# $5 = style name variable (e.g., HR_STYLE)
-# $6 = DEM config file (e.g., gmapdem_camp.cfg, gmapdem.cfg, or empty for no DEM)
+# $2 = done file (e.g., $(MAP_HIDEM))
+# $3 = output directory (e.g., $(MAP_HIDEM_DIR))
+# $4 = style directory (e.g., $(HR_STYLE_DIR))
+# $5 = style name (e.g., $(HR_STYLE))
+# $6 = DEM config file (gmapdem_camp.cfg, gmapdem.cfg, or empty for no DEM)
 # $7 = extra dependencies (e.g., $(GMAPDEM) or empty)
-# $8 = optional "handheld" mode (skips global index/TDB/overview rebuilt by gmapsupp)
+# $8 = pc (index, TDB and overview, for gmap / NSIS) or handheld (tiles only,
+#      for gmapsupp)
 #
 # Set USE_GMAP_TILE_CACHE=0 to disable reusing compiled Garmin .img tiles across
 # sibling variants that differ only in TYP / MAPID.
 USE_GMAP_TILE_CACHE ?= 1
 
+# What tools/gmap-build.sh reads from the environment
+GMAP_BUILD_ENV = \
+	ROOT_DIR="$(ROOT_DIR)" TOOLS_DIR="$(TOOLS_DIR)" SED_CMD="$(SED_CMD)" \
+	JAVACMD_OPTIONS="$(JAVACMD_OPTIONS)" MKGMAP_JAR="$(MKGMAP_JAR)" MKGMAP_JOBS="$(MKGMAP_JOBS)" \
+	TYP="$(TYP)" TYP_FILE="$(TYP_FILE)" MAPID="$(MAPID)" CODE_PAGE="$(CODE_PAGE)" NTL="$(NTL)" \
+	NAME_SHORT="$(NAME_SHORT)" NAME_LONG="$(NAME_LONG)" NAME_WORD="$(NAME_WORD)" VERSION="$(VERSION)" \
+	TILES_DIR="$(TILES_DIR)" COMMON_TILES="$(COMMON_TILES)" GMAPDEM="$(GMAPDEM)" \
+	USE_GMAP_TILE_CACHE="$(USE_GMAP_TILE_CACHE)" GMAP_TILE_CACHE_DIR="$(BUILD_DIR)/$(REGION)/gmap_tile_cache" \
+	ELEVATION_FILE="$(ELEVATION_FILE)" BOUNDING_BOX="$(BOUNDING_BOX)" POLY_FILE="$(POLY_FILE)" \
+	LEFT="$(LEFT)" BOTTOM="$(BOTTOM)" RIGHT="$(RIGHT)" TOP="$(TOP)"
+
 define MAP_BUILD
 .PHONY: $1
 $1: $2
-$2: $$(TILES) $$(TYP_FILE) $4 $7 $$(BOUNDS_ZIP) $$(SEA_ZIP)
+$2: $$(TILES) $$(TYP_FILE) $4 $7 $$(BOUNDS_ZIP) $$(SEA_ZIP) $$(TOOLS_DIR)/gmap-build.sh
 	$$(LOG_STEP)
 	$$(call require,MAPID)
-	rm -rf $3
-	mkdir -p $3
-	cd $3 && \
-		cat $$(TYP_FILE) | $$(SED_CMD) \
-			-e "s|ä|a|g" \
-			-e "s|é|e|g" \
-			-e "s|ß|b|g" \
-			-e "s|ü|u|g" \
-			-e "s|ö|o|g" \
-			-e "s|FID=.*|FID=$$(MAPID)|g" \
-			-e "s|CodePage=.*|CodePage=$$(CODE_PAGE)|g" > $$(TYP).txt && \
-		java $$(JAVACMD_OPTIONS) -jar $$(MKGMAP_JAR) \
-			--code-page=$$(CODE_PAGE) \
-			--product-id=1 \
-			--family-id=$$(MAPID) \
-			$$(TYP).txt && \
-		rm -f osmmap.img osmmap.tdb && \
-		cp $$(TYP).typ $$(MAPID).TYP
-	@set -e; \
-	cache_dir="$$(BUILD_DIR)/$$(REGION)/gmap_tile_cache"; \
-	cache_key="$$$$(printf '%s\n' "$$(ELEVATION_FILE)" "$$(GMAPDEM)" "$5" "$6" "$$(CODE_PAGE)" "$$(NTL)" "$$(BOUNDING_BOX)" "$$(POLY_FILE)" "$$(LEFT)" "$$(BOTTOM)" "$$(RIGHT)" "$$(TOP)" | (sha256sum 2>/dev/null || shasum -a 256) | cut -c1-16)"; \
-	nodem_key="$$$$(printf '%s\n' "$$(ELEVATION_FILE)" "$5" "$$(CODE_PAGE)" "$$(NTL)" "$$(BOUNDING_BOX)" "$$(POLY_FILE)" "$$(LEFT)" "$$(BOTTOM)" "$$(RIGHT)" "$$(TOP)" | (sha256sum 2>/dev/null || shasum -a 256) | cut -c1-16)"; \
-	cache_meta="$$$$cache_dir/$$$$cache_key.env"; \
-	nodem_meta="$$$$cache_dir/nodem_$$$$nodem_key.env"; \
-	cloned=0; \
-	if [ "$$(USE_GMAP_TILE_CACHE)" = "1" ] && [ "$8" = "handheld" ] && [ -f "$$$$cache_meta" ]; then \
-		src_dir=""; src_mapid=""; src_done=""; src_ovm=""; \
-		. "$$$$cache_meta"; \
-		if [ -n "$$$$src_dir" ] && [ -d "$$$$src_dir" ] && [ -f "$$$$src_done" ] && [ ! "$$(COMMON_TILES)" -nt "$$$$src_done" ]; then \
-			echo "MAP_BUILD ($1): cloning compiled tiles from $$$$src_mapid -> $$(MAPID)"; \
-			python3 $$(TOOLS_DIR)/gmap-clone-tiles.py "$$$$src_dir" "$$$$src_mapid" "$3" "$$(MAPID)"; \
-			cloned=1; \
-		fi; \
-	fi; \
-	if [ "$$$$cloned" -eq 0 ] && [ "$$(USE_GMAP_TILE_CACHE)" = "1" ] && [ -z "$6" ] && [ -f "$$$$nodem_meta" ]; then \
-		src_dir=""; src_mapid=""; src_done=""; src_ovm=""; \
-		. "$$$$nodem_meta"; \
-		if [ -n "$$$$src_dir" ] && [ -d "$$$$src_dir" ] && [ -f "$$$$src_done" ] && [ ! "$$(COMMON_TILES)" -nt "$$$$src_done" ]; then \
-			if [ "$8" = "handheld" ]; then \
-				echo "MAP_BUILD ($1): cloning compiled tiles (strip-dem) from $$$$src_mapid -> $$(MAPID)"; \
-				python3 $$(TOOLS_DIR)/gmap-clone-tiles.py --strip-dem "$$$$src_dir" "$$$$src_mapid" "$3" "$$(MAPID)"; \
-				cloned=1; \
-			elif [ "$8" = "pc" ] && [ -n "$$$$src_ovm" ] && [ -d "$$$$src_ovm" ]; then \
-				echo "MAP_BUILD ($1): cloning PC tiles (strip-dem + ovm) from $$$$src_mapid -> $$(MAPID)"; \
-				python3 $$(TOOLS_DIR)/gmap-clone-tiles.py --strip-dem --ovm-dir "$$$$src_ovm" "$$$$src_dir" "$$$$src_mapid" "$3" "$$(MAPID)"; \
-				cd $3 && \
-				java $$(JAVACMD_OPTIONS) -jar $$(MKGMAP_JAR) \
-					--code-page=$$(CODE_PAGE) \
-					--license-file="$$(ROOT_DIR)/docs/license.txt" \
-					--index \
-					--tdbfile \
-					--improve-overview \
-					--remove-ovm-work-files \
-					--show-profiles=1 \
-					--product-id=1 \
-					--family-id=$$(MAPID) \
-					--family-name="$$(NAME_SHORT)" \
-					--series-name="$$(NAME_SHORT)" \
-					--description="$$(NAME_LONG)" \
-					--overview-mapname="$$(NAME_WORD)" \
-					--overview-mapnumber=$$(MAPID)0000 \
-					--product-version="$$(VERSION)" \
-					$$(MAPID)*.img; \
-				cloned=1; \
-			fi; \
-		fi; \
-	fi; \
-	if [ "$$$$cloned" -eq 0 ]; then \
-		cd $3 && \
-			mkdir -p $3/style && \
-			cp -a $4 $3/style/$5 && \
-			cp $$(ROOT_DIR)/styles/style-translations $3/ && \
-			cat $$(ROOT_DIR)/mkgmaps/mkgmap.cfg | $$(SED_CMD) \
-				-e "s|__root_dir__|$$(ROOT_DIR)|g" \
-				-e "s|__map_dir__|$3|g" \
-				-e "s|__version__|$$(VERSION)|g" \
-				-e "s|__style__|$5|g" \
-				-e "s|__name_tag_list__|$$(NTL)|g" \
-				-e "s|__code_page__|$$(CODE_PAGE)|g" \
-				-e "s|__name_long__|$$(NAME_LONG)|g" \
-				-e "s|__name_short__|$$(NAME_SHORT)|g" \
-				-e "s|__name_word__|$$(NAME_WORD)|g" \
-				-e "s|__mapid__|$$(MAPID)|g" > mkgmap.cfg && \
-			$(if $(filter handheld,$8),$$(SED_CMD) -e '/^index$$$$/d' -e '/^tdbfile$$$$/d' -e '/^improve-overview$$$$/d' -e '/^overview-mapname=/d' -e '/^overview-mapnumber=/d' -e '/^remove-ovm-work-files$$$$/d' -i mkgmap.cfg &&) \
-			$(if $(and $(filter pc,$8),$6),if [ "$$(USE_GMAP_TILE_CACHE)" = "1" ]; then $$(SED_CMD) -e '/^remove-ovm-work-files$$$$/d' -i mkgmap.cfg; fi &&) \
-			cat $$(TILES_DIR)/template.args | $$(SED_CMD) \
-				-e "s|input-file: \(.*\)|input-file: $$(TILES_DIR)/\\1|g" >> mkgmap.cfg && \
-			$(if $6,ln -s $$(GMAPDEM) ./moi-hgt.zip && $$(SED_CMD) "/__dem_section__/ r $$(ROOT_DIR)/mkgmaps/$6" -i mkgmap.cfg &&) \
-			java $$(JAVACMD_OPTIONS) -jar $$(MKGMAP_JAR) \
-				--code-page=$$(CODE_PAGE) \
-				--max-jobs=$$(MKGMAP_JOBS) \
-				-c mkgmap.cfg \
-				--check-styles; \
-		if [ "$$(USE_GMAP_TILE_CACHE)" = "1" ]; then \
-			mkdir -p "$$$$cache_dir"; \
-			ovm_store=""; \
-			if [ "$8" = "pc" ] && [ -n "$6" ]; then \
-				ovm_store="$$$$cache_dir/ovm_$$$$nodem_key"; \
-				rm -rf "$$$$ovm_store" && mkdir -p "$$$$ovm_store"; \
-				mv $3/ovm_$$(MAPID)*.img "$$$$ovm_store/" 2>/dev/null || true; \
-			fi; \
-			printf 'src_dir=%q\nsrc_mapid=%q\nsrc_done=%q\nsrc_ovm=%q\n' "$3" "$$(MAPID)" "$2" "$$$$ovm_store" > "$$$$cache_meta.tmp"; \
-			mv "$$$$cache_meta.tmp" "$$$$cache_meta"; \
-			if [ -n "$6" ]; then \
-				cp "$$$$cache_meta" "$$$$nodem_meta.tmp"; \
-				mv "$$$$nodem_meta.tmp" "$$$$nodem_meta"; \
-			fi; \
-		fi; \
-	fi
+	$$(GMAP_BUILD_ENV) $$(TOOLS_DIR)/gmap-build.sh $1 $8 "$3" "$2" "$4" "$5" "$6"
 	touch $2
 endef
 
