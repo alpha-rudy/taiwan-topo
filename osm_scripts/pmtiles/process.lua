@@ -264,7 +264,7 @@ local landcover_theme = {
         ["construction"]=true, ["farm"]=true, ["farmland"]=true, ["farmyard"]=true,
         ["forest"]=true, ["grass"]=true, ["greenfield"]=true, ["industrial"]=true,
         ["landfill"]=true, ["meadow"]=true, ["orchard"]=true, ["quarry"]=true, ["railway"]=true,
-        ["recreation_ground"]=true, ["residential"]=true, ["retail"]=true,
+        ["military"]=true, ["recreation_ground"]=true, ["residential"]=true, ["retail"]=true,
         ["village_green"]=true, ["vineyard"]=true, ["wood"]=true
     },
     ["natural"] = {
@@ -347,7 +347,7 @@ end
 local landcover_attr_keys = {
     "landuse", "natural", "leisure", "amenity", "aeroway", "tourism", "power", "sport",
     "historic", "man_made", "shop", "railway", "information", "piste:type", "emergency", "wood",
-    "leaf_type", "access", "boundary"
+    "leaf_type", "access", "boundary", "military"
 }
 
 -- open line features the theme draws (cliffs, gorges, pipelines, power lines,
@@ -506,6 +506,26 @@ function node_function()
             else MinZoom(11) end
         elseif natural == "volcano" or Find("name") ~= "" then MinZoom(11)
         else MinZoom(12) end
+        return
+    end
+
+    -- air-raid shelters (the NPA's list, merged into the extract), in an
+    -- overlay that is off by default. The theme draws each capacity class (cap,
+    -- the list's capacity rounded down) from its own zoom: 5000 from Mapsforge
+    -- zoom 12, 2000-4000 from 13, 500-1000 from 14, 0 from 15, each first as a
+    -- dot and a zoom later as a symbol. No class, so poi-other does not caption
+    -- them.
+    if Find("amenity") == "air_defense_shelter" then
+        local cap = poi_canon.cap[Find("cap")]
+        local first = { ["5000"]=12, ["4000"]=13, ["3000"]=13, ["2000"]=13,
+                        ["1000"]=14, ["500"]=14, ["0"]=15 }
+        if cap ~= nil and first[cap] ~= nil then
+            Layer("poi", false)
+            Attribute("amenity", "air_defense_shelter")
+            Attribute("cap", cap)
+            set_names()
+            MinZoom(math.max(first[cap], poi_mapping.amenity.air_defense_shelter) - 1)
+        end
         return
     end
 
