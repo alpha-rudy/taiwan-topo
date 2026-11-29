@@ -56,7 +56,6 @@ def parse_makefile(suite_name):
         'REGION': r'^REGION\s*:=\s*(\S+)',
         'DEM_NAME': r'^DEM_NAME\s*:=\s*(\S+)',
         'MAP_LANG': r'^MAP_LANG\s*:=\s*(\S+)',
-        'TOPO_PAGE': r'^TOPO_PAGE\s*:=\s*(\S+)',
         'TARGETS': r'^TARGETS\s*:=\s*(.+)',
         # HGT presence signals the region ships elevation data; absent for
         # no-contour/no-HGT regions (e.g. moscow). Matched with '=' or ':='.
@@ -76,7 +75,9 @@ def generate_config(suite_name, mk_config, label=None):
     region = mk_config.get('REGION', suite_name.capitalize())
     dem_name = mk_config.get('DEM_NAME', 'AW3D30')
     lang = mk_config.get('MAP_LANG', 'en')
-    topo_page = mk_config.get('TOPO_PAGE', f'{suite_name}_topo')
+    # The Makefile's RENDER_TOPO_PAGES always names the pages <suite>_topo.html
+    # and <suite>_topo-en.html.
+    topo_page = f'{suite_name}_topo'
     
     # Use provided label or derive from region
     if label is None:
@@ -224,7 +225,6 @@ Required makefile variables:
   REGION      - Region name (e.g., Fujisan, Kashmir)
   DEM_NAME    - DEM source (e.g., AW3D30, MOI)
   MAP_LANG    - Native language code (e.g., ja, ne, hi, zh)
-  TOPO_PAGE   - HTML page name (e.g., fujisan_topo)
 
 Examples:
   %(prog)s fujisan              # Generate config for fujisan
