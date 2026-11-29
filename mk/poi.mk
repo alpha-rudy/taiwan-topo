@@ -7,7 +7,7 @@ ADDR_MAPPING := $(ROOT_DIR)/osm_scripts/poi-addr-mapping.xml
 .PHONY: poi_extract
 poi_extract: $(POI_EXTRACT).osm.pbf
 $(POI_EXTRACT).osm.pbf: $(REGION_EXTRACT)-sed.osm.pbf
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	[ -n "$(OSMIUM_BOUNDING)" ]
 	mkdir -p $(dir $@)
@@ -37,7 +37,7 @@ define POI_BUILD
 .PHONY: $1
 $1: $2
 $2: $4
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	mkdir -p $$(BUILD_DIR)
 	@set -e; \
 	poi_tmp="$$@.$$$$$$$$.tmp"; \
@@ -75,7 +75,7 @@ $(eval $(call POI_BUILD,poi_shared,$(POI_SHARED),$(POI_EXTRACT).osm.pbf,$(POI_EX
 .PHONY: poi
 poi: $(POI)
 $(POI): $(POI_SHARED)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(BUILD_DIR)
 	ln -f $< $@ 2>/dev/null || cp -f $< $@
 
@@ -85,7 +85,7 @@ ifeq ($(POI_V2_MAPPING),$(POI_MAPPING))
 .PHONY: poi_v2
 poi_v2: $(POI_V2)
 $(POI_V2): $(POI) $(TOOLS_DIR)/poi-v3-to-v2.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(BUILD_DIR)
 	python3 $(TOOLS_DIR)/poi-v3-to-v2.py "$<" "$@"
 else
@@ -98,7 +98,7 @@ $(eval $(call POI_BUILD,addr,$(ADDR),$(REGION_EXTRACT)-sed.osm.pbf,$(REGION_EXTR
 .PHONY: locus_poi
 locus_poi: $(LOCUS_POI)
 $(LOCUS_POI): $(POI)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(BUILD_DIR)
 	-rm -rf $@
 	$(LOCUS_POI_CONVERTER) -if poi -om create '$<' '$@'

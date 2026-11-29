@@ -47,7 +47,7 @@ endef
 
 .PHONY: topo.md
 topo.md:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(BUILD_DIR)" ] && [ -n "$(REGION)" ] && [ -n "$(SUITE)" ] && [ -n "$(VERSION)" ]
 	mkdir -p $(BUILD_DIR)
 	$(call RENDER_TOPO_PAGES,$(BUILD_DIR))
@@ -55,7 +55,7 @@ topo.md:
 
 .PHONY: legend_samples legend legend_check
 legend_samples:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	python3 $(TOOLS_DIR)/capture_legend_samples.py \
 		--catalog docs/legend/catalog.toml \
 		--style $(PMTILES_STYLE) \
@@ -65,7 +65,7 @@ legend_samples:
 		$(if $(wildcard $(DEM_PMTILES)),--dem $(DEM_PMTILES))
 
 legend:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(BUILD_DIR)
 	python3 $(TOOLS_DIR)/build_legend.py \
 		--catalog docs/legend/catalog.toml \

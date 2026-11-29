@@ -39,7 +39,7 @@ print_has_gmapsupp_zip:
 	@echo $(if $(filter gmapsupp_zip,$(TARGETS)),yes,no)
 
 clean:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(SUITE)" ]
 	[ -n "$(BUILD_DIR)" ]
 	[ -n "$(INSTALL_DIR)" ]
@@ -48,7 +48,7 @@ clean:
 
 .PHONY: distclean-elevations
 distclean-elevations:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(BUILD_DIR)" ]
 	-rm -rf $(INSTALL_DIR)*
 	-rm -rf $(BUILD_DIR)*
@@ -56,7 +56,7 @@ distclean-elevations:
 
 .PHONY: distclean-extracts
 distclean-extracts:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(BUILD_DIR)" ]
 	-rm -rf $(INSTALL_DIR)*
 	-rm -rf $(BUILD_DIR)*
@@ -64,7 +64,7 @@ distclean-extracts:
 
 .PHONY: distclean
 distclean:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(BUILD_DIR)" ]
 	-rm -rf $(INSTALL_DIR)*
 	-rm -rf $(BUILD_DIR)*

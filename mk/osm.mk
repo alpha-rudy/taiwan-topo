@@ -8,7 +8,7 @@
 # renumber their payload just above the largest id present, so any dangling ref
 # left in the extract would be silently re-bound to appended data.
 $(EXTRACT)_extra.osm.pbf: $(EXTRACT).o5m $(ADS_OSM)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 ifeq ($(EXTRACT_FILE),taiwan-latest)
 	set -euo pipefail; \
 	clean_o5m=$(EXTRACT)_extra.$$$$.clean.o5m; \
@@ -32,7 +32,7 @@ else
 endif
 
 $(REGION_EXTRACT).osm.pbf: $(EXTRACT)_extra.osm.pbf
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(dir $@)
 	set -euo pipefail; \
@@ -65,7 +65,7 @@ WIKIDATA_CACHE ?= $(WIKIDATA_DIR)/$(REGION)_wikidata.sqlite
 wikidata-cache: $(WIKIDATA_CACHE)
 
 $(WIKIDATA_CACHE): $(REGION_EXTRACT).osm.pbf osm_scripts/build_wikidata_cache.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(dir $@)
 	python3 $(ROOT_DIR)/osm_scripts/build_wikidata_cache.py $< "$@"
@@ -73,7 +73,7 @@ $(WIKIDATA_CACHE): $(REGION_EXTRACT).osm.pbf osm_scripts/build_wikidata_cache.py
 .PHONY: named
 named: $(REGION_EXTRACT)_name.osm.pbf
 $(REGION_EXTRACT)_name.osm.pbf: $(REGION_EXTRACT).osm.pbf $(WIKIDATA_CACHE) osm_scripts/complete_name.py $(TOOLS_DIR)/pbf_utils.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(dir $@)
 	set -e; \
@@ -87,7 +87,7 @@ $(REGION_EXTRACT)_name.osm.pbf: $(REGION_EXTRACT).osm.pbf $(WIKIDATA_CACHE) osm_
 .PHONY: sed
 sed: $(REGION_EXTRACT)-sed.osm.pbf
 $(REGION_EXTRACT)-sed.osm.pbf: $(REGION_EXTRACT)_name.osm.pbf osm_scripts/process_osm.sh osm_scripts/process_osm.py $(TOOLS_DIR)/pbf_utils.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(dir $@)
 	-rm -rf $@
@@ -102,7 +102,7 @@ $(REGION_EXTRACT)-sed.osm.pbf: $(REGION_EXTRACT)_name.osm.pbf osm_scripts/proces
 VERSION_STAMP := $(EXTRACT_DIR)/.version-$(VERSION)
 
 $(VERSION_STAMP):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(dir $@)
 	rm -f $(EXTRACT_DIR)/.version-*
 	touch $@
@@ -110,7 +110,7 @@ $(VERSION_STAMP):
 .PHONY: meta
 meta: $(META)
 $(META): meta/meta.osm $(VERSION_STAMP)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(VERSION)" ]
 	mkdir -p $(dir $@)
 	-rm -rf $@

@@ -23,7 +23,7 @@ MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 # Taiwan's release, the one that builds the PMTiles style (only its build has
 # the style zip); there a list that cannot be written fails the release.
 install:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(INSTALL_DIR)" ] && [ -d "$(BUILD_DIR)" ] && [ -n "$(REGION)" ] && [ -n "$(SUITE)" ] && [ -n "$(VERSION)" ]
 	rm -rf $(INSTALL_DIR)
 	mkdir -p $(INSTALL_DIR)

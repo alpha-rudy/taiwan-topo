@@ -29,7 +29,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 .PHONY: $1 $$($1_VAR)
 $1: $$($1_VAR)
 $$($1_VAR):
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	[ -n "$$(BUILD_DIR)" ]
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$4
@@ -54,7 +54,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 .PHONY: $1 $$($1_VAR)
 $1: $$($1_VAR)
 $$($1_VAR):
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	[ -n "$$(BUILD_DIR)" ]
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$4
@@ -81,7 +81,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 .PHONY: $1 $$($1_VAR)
 $1: $$($1_VAR)
 $$($1_VAR):
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	[ -n "$$(BUILD_DIR)" ]
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$4
@@ -109,7 +109,7 @@ $1_VAR := $$(BUILD_DIR)/$2.zip
 .PHONY: $1 $$($1_VAR)
 $1: $$($1_VAR)
 $$($1_VAR):
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	[ -n "$$(BUILD_DIR)" ]
 	-rm -f $$@
 	-rm -rf $$(BUILD_DIR)/$3
@@ -152,7 +152,7 @@ LITE_STYLE := $(BUILD_DIR)/MOI_OSM_Taiwan_TOPO_Lite_style.zip
 .PHONY: lite_style $(LITE_STYLE)
 lite_style: $(LITE_STYLE)
 $(LITE_STYLE):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(BUILD_DIR)" ]
 	-rm -f $@
 	-rm -rf $(BUILD_DIR)/mapsforge_lite
@@ -195,7 +195,7 @@ TN_STYLE := $(BUILD_DIR)/MOI_OSM_tn_style.zip
 .PHONY: tn_style $(TN_STYLE)
 tn_style: $(TN_STYLE)
 $(TN_STYLE):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(BUILD_DIR)" ]
 	-rm -f $@
 	-rm -rf $(BUILD_DIR)/mapsforge_tn
