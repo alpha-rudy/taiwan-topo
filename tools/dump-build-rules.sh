@@ -13,7 +13,9 @@
 # runs no command but sub-makes (themselves with -n), so nothing is built or
 # downloaded. The build, download and install directories point to a path that
 # does not exist, so every target is out of date and its commands are listed;
-# VERSION is fixed and PARALLEL_PMTILES=0 keeps the output in a fixed order.
+# VERSION is fixed. PARALLEL_PMTILES=0 is for trees from before
+# tools/build-suites.sh, where all ran pmtiles in the background: it keeps their
+# output in a fixed order.
 # The suites are taken JOBS at a time (default: nproc), each into a file of its
 # own, and printed in order, so the output does not depend on JOBS.
 #
