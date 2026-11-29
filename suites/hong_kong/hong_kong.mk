@@ -23,8 +23,3 @@ HGT := $(ROOT_DIR)/hgt/hong_kong_hgtmix.zip
 GTS_STYLE = $(HS_STYLE)
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map pmtiles dem
 endif
-
-# Suite lists for batch builds
-HONG_KONG_SUITES := hong_kong hong_kong_bc_dem hong_kong_bc_dem_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,hong_kong,HONG_KONG_SUITES,$(ROOT_DIR)/install-hong_kong,hong_kong))

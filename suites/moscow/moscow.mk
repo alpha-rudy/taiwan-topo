@@ -18,8 +18,3 @@ NAME_CARTO := $(REGION)_carto
 LANDSEA := true
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip locus_map pmtiles
 endif
-
-# Suite lists for batch builds
-MOSCOW_SUITES := moscow moscow_bc moscow_bc_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,moscow,MOSCOW_SUITES,$(ROOT_DIR)/install-moscow,moscow))

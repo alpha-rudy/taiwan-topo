@@ -31,3 +31,8 @@ stamp = $1/$(call hash,'$(subst ','\'',$2)').stamp
 # set" before the recipe runs, when a variable it needs is empty. It expands to
 # nothing otherwise, and make skips the empty line.
 require = $(foreach v,$1,$(if $(strip $($v)),,$(error $@: $v is not set (SUITE=$(SUITE)))))
+
+# $(call UPPER,text): text in upper case (a region's <REGION>_SUITES), in make
+# itself, one letter at a time (upper_), without starting a shell per call.
+UPPER = $(call upper_,$1,a b c d e f g h i j k l m n o p q r s t u v w x y z,A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)
+upper_ = $(if $2,$(call upper_,$(subst $(firstword $2),$(firstword $3),$1),$(wordlist 2,26,$2),$(wordlist 2,26,$3)),$1)

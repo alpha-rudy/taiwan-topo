@@ -21,8 +21,3 @@ HGT := $(ROOT_DIR)/hgt/kita_alps_hgtmix.zip
 GTS_STYLE = $(HS_STYLE)
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map pmtiles dem
 endif
-
-# Suite lists for batch builds
-KITA_ALPS_SUITES := kita_alps kita_alps_bc_dem kita_alps_bc_dem_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,kita_alps,KITA_ALPS_SUITES,$(ROOT_DIR)/install-kita_alps,kita_alps))

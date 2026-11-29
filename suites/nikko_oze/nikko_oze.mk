@@ -21,8 +21,3 @@ HGT := $(ROOT_DIR)/hgt/nikko_oze_hgtmix.zip
 GTS_STYLE = $(HS_STYLE)
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map pmtiles dem
 endif
-
-# Suite lists for batch builds
-NIKKO_OZE_SUITES := nikko_oze nikko_oze_bc_dem nikko_oze_bc_dem_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,nikko_oze,NIKKO_OZE_SUITES,$(ROOT_DIR)/install-nikko_oze,nikko_oze))
