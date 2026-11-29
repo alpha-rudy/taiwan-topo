@@ -532,18 +532,22 @@ install:
 	mkdir -p $(INSTALL_DIR)
 	cp -r docs/images auto-install/locus/$(REGION)/*.xml $(INSTALL_DIR)
 	$(call RENDER_TOPO_PAGES,$(INSTALL_DIR))
-	-[ -f docs/$(REGION)/index.json ] && \
-		cat docs/$(REGION)/index.json | $(SED_CMD) -e "s|__version__|$(VERSION)|g" > $(INSTALL_DIR)/index.json
-	-[ -f docs/$(REGION)/beta.md ] && \
+	if [ -f docs/$(REGION)/index.json ]; then \
+		cat docs/$(REGION)/index.json | $(SED_CMD) -e "s|__version__|$(VERSION)|g" > $(INSTALL_DIR)/index.json; \
+	fi
+	if [ -f docs/$(REGION)/beta.md ]; then \
 		python3 $(TOOLS_DIR)/render_topo_html.py \
 			--input docs/$(REGION)/beta.md \
 			--template docs/template.html \
 			--output $(INSTALL_DIR)/beta.html \
 			--version "$(VERSION)" \
 			--lang zh-Hant \
-			$(RENDER_SIZE_ARGS)
-	-[ -d docs/$(REGION)/gts ] && cp -r docs/$(REGION)/gts $(INSTALL_DIR) && \
-		cat docs/$(REGION)/gts/index.html | $(SED_CMD) -e "s|__version__|$(VERSION)|g" > $(INSTALL_DIR)/gts/index.html
+			$(RENDER_SIZE_ARGS); \
+	fi
+	if [ -d docs/$(REGION)/gts ]; then \
+		cp -r docs/$(REGION)/gts $(INSTALL_DIR) && \
+		cat docs/$(REGION)/gts/index.html | $(SED_CMD) -e "s|__version__|$(VERSION)|g" > $(INSTALL_DIR)/gts/index.html; \
+	fi
 	cp -r $(BUILD_DIR)/{*.zip,*.exe} $(INSTALL_DIR)
 	-cp hgt/$(SUITE)_hgt*.zip $(INSTALL_DIR)
 	-cp -r $(BUILD_DIR)/*.cpkg $(INSTALL_DIR)
