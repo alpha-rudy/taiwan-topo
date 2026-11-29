@@ -268,7 +268,7 @@ def main(region, dem_name, map_lat, map_lon, build_dir, dem_name_lower, auto_est
     # No-DEM regions drop the DEM_NAME token from all map file names.
     carto_dem = '' if no_elevation else dem_name
     
-    # Determine build directory. The Makefile SUITE_BUILD macro builds into
+    # Determine build directory. The SUITE_BUILD macro (mk/suite.mk) builds into
     # build-<region_lower>, where region_lower is the display name lowercased
     # with hyphens turned into underscores (e.g. Nikko-Oze -> build-nikko_oze).
     if build_dir is None:

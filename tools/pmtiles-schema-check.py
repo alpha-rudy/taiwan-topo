@@ -4,7 +4,7 @@
 Every region's archive is drawn with one shared style, built with Taiwan's, and
 archives are rebuilt at different times, so an app or a page pairs an archive
 with a style of another week. They carry the same schema code
-("taiwan-topo:schema", PMTILES_SCHEMA in the Makefile) while each can draw the
+("taiwan-topo:schema", PMTILES_SCHEMA in mk/pmtiles.mk) while each can draw the
 other; the code is raised with a change that breaks that (a layer or a field
 the styles read renamed or removed, a value they match changed). This check
 fails the build when the code says "compatible" and the archive says otherwise:
@@ -195,8 +195,8 @@ def main(argv):
               file=sys.stderr)
     if dropped:
         sys.exit("pmtiles schema check: %s is still %d, but the archive no longer has what last release's "
-                 "styles read and its archive had: %s. If that is a change, raise PMTILES_SCHEMA in the "
-                 "Makefile; if it is only data (no feature had it this time), name it in "
+                 "styles read and its archive had: %s. If that is a change, raise PMTILES_SCHEMA in "
+                 "mk/pmtiles.mk; if it is only data (no feature had it this time), name it in "
                  "PMTILES_SCHEMA_ALLOW and build again."
                  % (SCHEMA_KEY, schema, " ".join(dropped)))
     print("pmtiles schema check: %s %d, nothing last release's styles read is gone" % (SCHEMA_KEY, schema),

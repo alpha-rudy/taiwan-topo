@@ -61,7 +61,7 @@
 #                        the same, and check a downloaded DEM against it.
 #   PMTILES_SCHEMA       "taiwan-topo:schema", the code an archive and the shared
 #                        style both carry while each can draw the other (see the
-#                        Makefile and tools/pmtiles-schema-check.py).
+#                        mk/pmtiles.mk and tools/pmtiles-schema-check.py).
 #
 # The header's centre is set to the middle of its bounds, keeping the centre
 # zoom: tilemaker 3.1 adds the bounds' longitudes as 32-bit integers, so a
