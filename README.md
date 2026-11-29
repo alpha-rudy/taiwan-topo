@@ -50,7 +50,11 @@ Using the Wrapper Script:
 
 ```bash
 ./tools/docker-make SUITE=taiwan mapsforge
+./tools/docker-make            # list the entry points
 ```
+
+How the build is organized (`mk/*.mk`, the data flow, the caches):
+[docs/BUILD.md](docs/BUILD.md).
 
 Running Make Commands Directly:
 
