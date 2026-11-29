@@ -564,12 +564,6 @@ install:
 		LC_ALL=C sort -z | xargs -0r md5sum | $(SED_CMD) 's|  \./|  |' > $(MD5SUM_FILE).tmp && \
 		mv $(MD5SUM_FILE).tmp $(MD5SUM_FILE)
 
-.PHONY: exps
-exps:
-	date +'DS: %H:%M:%S $(shell basename $@)'
-	#-make SUITE=taiwan_exp all
-	echo No exps target needed
-
 # Alias for Taiwan suites
 .PHONY: suites
 suites: taiwan_suites
