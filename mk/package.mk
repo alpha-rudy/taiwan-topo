@@ -15,7 +15,7 @@ define ZIP_PACKAGE
 .PHONY: $1
 $1: $2
 $2: $3
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	[ -d "$$(BUILD_DIR)" ]
 	-rm -rf $$@
 	set -e; cd $$(BUILD_DIR) && $$(ZIP_CMD) $$@ $(foreach f,$4,$$(shell basename $f))
@@ -37,7 +37,7 @@ $(eval $(call ZIP_PACKAGE,mapsforge_zip,$(MAPSFORGE_ZIP),$(MAPSFORGE) $(POI),$(M
 .PHONY: poi_zip
 poi_zip: $(POI_ZIP)
 $(POI_ZIP): $(POI) $(TOOLS_DIR)/zip-pack.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -d "$(BUILD_DIR)" ]
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \
 		--reuse-file "$(POI)" "$(notdir $(POI))" "$(MAPSFORGE_ZIP)" "$(notdir $(POI))"
@@ -53,7 +53,7 @@ $(eval $(call ZIP_PACKAGE,addr_zip,$(ADDR_ZIP),$(ADDR),$(ADDR)))
 .PHONY: poi_v2_zip
 poi_v2_zip: $(POI_V2_ZIP)
 $(POI_V2_ZIP): $(POI_V2) $(POI)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -d "$(BUILD_DIR)" ]
 	[ -f "$(POI)" ]
 	[ -f "$(POI_V2)" ]
@@ -72,7 +72,7 @@ $(POI_V2_ZIP): $(POI_V2) $(POI)
 .PHONY: gts_all
 gts_all: $(GTS_ALL).zip
 $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(NAME_MAPSFORGE)" ]
 	rm -f $@
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \
@@ -85,7 +85,7 @@ $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 .PHONY: carto_all
 carto_all: $(CARTO_ALL).zip
 $(CARTO_ALL).zip: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(CARTO_ALL)" ]
 	set -e; \
 	carto_dir="$(ROOT_DIR)/auto-install/carto/$(REGION)"; \
@@ -120,7 +120,7 @@ $(CARTO_ALL).zip: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/
 .PHONY: locus_map
 locus_map: $(LOCUS_MAP).zip
 $(LOCUS_MAP).zip: $(MAPSFORGE) $(LOCUS_POI) $(TOOLS_DIR)/zip-pack.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(NAME_MAPSFORGE)" ]
 	@rm -f $@
 	python3 $(TOOLS_DIR)/zip-pack.py $@ \

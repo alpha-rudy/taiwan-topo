@@ -54,7 +54,7 @@ NTL := name:zh,name:en,name
 endif
 
 $(GMAP_INPUT): $(REGION_EXTRACT)_name.osm.pbf $(if $(ELEVATION_FILE),$(ELEVATION))
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	-rm -rf $@
 	$(TOOLS_DIR)/gmap-input-build.sh "$(REGION_EXTRACT)_name" "$(if $(ELEVATION_FILE),$(ELEVATION))" "$(OSMCONVERT_CMD)" "$(OSMCONVERT_BOUNDING)" "$(BUILD_DIR)" "$@"
@@ -63,7 +63,7 @@ $(GMAP_INPUT): $(REGION_EXTRACT)_name.osm.pbf $(if $(ELEVATION_FILE),$(ELEVATION
 # Only created when BOUNDING_BOX is set (not POLY_FILE)
 ifneq (,$(strip $(BOUNDING_BOX)))
 $(BBOX_POLY_FILE):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(dir $@)
 	@echo "$(REGION)_bbox" > $@
 	@echo "1" >> $@
@@ -82,7 +82,7 @@ endif
 SPLITTER_SEARCH_LIMIT ?= 500000
 
 $(COMMON_TILES): $(GMAP_INPUT) $(SEA_ZIP) $(if $(BOUNDING_BOX),$(BBOX_POLY_FILE))
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(MAPID)" ]
 	rm -rf $(COMMON_TILES_DIR)
 	mkdir -p $(COMMON_TILES_DIR)
@@ -103,7 +103,7 @@ $(COMMON_TILES): $(GMAP_INPUT) $(SEA_ZIP) $(if $(BOUNDING_BOX),$(BBOX_POLY_FILE)
 	touch $@
 
 $(TILES): $(COMMON_TILES)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	rm -rf $(TILES_DIR)
 	mkdir -p $(TILES_DIR)
 	cd $(TILES_DIR) && \
@@ -141,7 +141,7 @@ define MAP_BUILD
 .PHONY: $1
 $1: $2
 $2: $$(TILES) $$(TYP_FILE) $4 $7 $$(BOUNDS_ZIP) $$(SEA_ZIP)
-	date +'DS: %H:%M:%S $$(shell basename $$@)'
+	$$(LOG_STEP)
 	[ -n "$$(MAPID)" ]
 	rm -rf $3
 	mkdir -p $3
@@ -276,7 +276,7 @@ $(eval $(call MAP_BUILD,map_nodem_lr,$(MAP_NODEM_LR),$(MAP_NODEM_LR_DIR),$(LR_ST
 .PHONY: gmap
 gmap: $(GMAP)
 $(GMAP): $(MAP_PC)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(MAPID)" ]
 	-rm -rf $@
 	mkdir -p $(BUILD_DIR)
@@ -295,7 +295,7 @@ $(GMAP): $(MAP_PC)
 .PHONY: gmapsupp
 gmapsupp: $(GMAPSUPP)
 $(GMAPSUPP): $(MAP_HAND)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(MAPID)" ]
 	-rm -rf $@
 	mkdir -p $(BUILD_DIR)
@@ -318,7 +318,7 @@ $(GMAPSUPP): $(MAP_HAND)
 .PHONY: nsis
 nsis: $(NSIS)
 $(NSIS): $(MAP_PC)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(MAPID)" ]
 	-rm -rf $@
 	mkdir -p $(BUILD_DIR)

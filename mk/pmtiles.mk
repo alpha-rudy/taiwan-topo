@@ -84,7 +84,7 @@ $(PMTILES_ATTRIBUTION_STAMP):
 # not rebuild the archive.
 $(PMTILES): $(MAPSFORGE_PBF) $(PMTILES_CONFIG) $(PMTILES_PROCESS) $(TAG_MAPPING) $(TOOLS_DIR)/route-labels.py $(TOOLS_DIR)/split-long-ways.py $(TOOLS_DIR)/pbf_utils.py $(TOOLS_DIR)/pmtiles-merge-buildings.py $(PMTILES_DEM) \
 		$(PMTILES_SCHEMA_STAMP) $(PMTILES_ATTRIBUTION_STAMP)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(BUILD_DIR)
 	GOPMTILES_CMD="$(GOPMTILES_CMD)" PMTILES_DEM="$(PMTILES_DEM)" \
@@ -106,14 +106,14 @@ $(PMTILES): $(MAPSFORGE_PBF) $(PMTILES_CONFIG) $(PMTILES_PROCESS) $(TAG_MAPPING)
 .PHONY: glyphs
 glyphs: $(GLYPHS)
 $(GLYPHS): $(GLYPHS_ZIP)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	rm -rf $(GLYPHS_DIR)
 	mkdir -p $(GLYPHS_DIR)
 	unzip -q $< 'Noto Sans Regular/*' 'Noto Sans Bold/*' 'Noto Sans Italic/*' -d $(GLYPHS_DIR)
 	touch $@
 
 $(GLYPHS_ZIP):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(DOWNLOAD_DIR)
 	curl --fail --location $(GLYPHS_URL) -o $@.tmp
 	echo '$(GLYPHS_SHA256)  $@.tmp' | sha256sum -c -
@@ -125,7 +125,7 @@ $(GLYPHS_ZIP):
 .PHONY: sprite
 sprite: $(SPRITE)
 $(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_style/moiosm_res/*)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_STYLE) $(ROOT_DIR)/styles/mapsforge_style/moiosm_res $(SPRITE_DIR)
 
 # The PMTiles styles in one zip, shared by every region as the Mapsforge theme
@@ -150,7 +150,7 @@ pmtiles_style_zip: $(PMTILES_STYLE_ZIP)
 $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE_PAPER) $(GLYPHS) \
 		styles/mapsforge_style/License.txt styles/pmtiles_style/glyphs-LICENSE.txt \
 		$(TOOLS_DIR)/pmtiles-style-pack.py $(VERSION_STAMP) $(PMTILES_SCHEMA_STAMP)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	-rm -f $@
 	rm -rf $(BUILD_DIR)/pmtiles_style
 	mkdir -p $(BUILD_DIR)/pmtiles_style
@@ -180,13 +180,13 @@ paper_style:
 .PHONY: sprite_paper
 sprite_paper: $(SPRITE_PAPER)
 $(SPRITE_PAPER): $(PMTILES_PAPER_STYLE) $(wildcard $(ROOT_DIR)/styles/twmap_style/moiosm_twmap/*)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_PAPER_STYLE) $(ROOT_DIR)/styles/twmap_style/moiosm_twmap $(SPRITE_PAPER_DIR)
 
 .PHONY: dem
 dem: $(DEM_PMTILES)
 $(DEM_PMTILES): $(HGT) $(TOOLS_DIR)/dem-build.sh $(TOOLS_DIR)/dem-terrarium.py
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	[ -n "$(HGT)" ]
 	key=$$( { sha256sum "$(HGT)" $(TOOLS_DIR)/dem-build.sh $(TOOLS_DIR)/dem-terrarium.py | cut -d' ' -f1; \

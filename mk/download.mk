@@ -1,18 +1,18 @@
 # Inputs fetched from the network into DOWNLOAD_DIR.
 
 $(BOUNDS_ZIP):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(DOWNLOAD_DIR)
 	wget -O $@ https://www.thkukuk.de/osm/data/bounds-latest.zip
 
 $(SEA_ZIP):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(DOWNLOAD_DIR)
 	wget -O $@ https://www.thkukuk.de/osm/data/sea-latest.zip
 
 ELEVATIONS_URL := http://moi.kcwu.csie.org/osm_elevations
 $(ELEVATION):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(ELEVATIONS_DIR)
 	cd $(ELEVATIONS_DIR) && \
@@ -21,7 +21,7 @@ $(ELEVATION):
 		md5sum -c $(ELEVATION_FILE).md5
 
 $(ELEVATION_MIX):
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(ELEVATIONS_DIR)/marker
 	cd $(ELEVATIONS_DIR)/marker && \
@@ -33,7 +33,7 @@ $(ELEVATION_MIX):
 ifeq ($(EXTRACT_FILE),taiwan-latest)
 EXTRACT_URL := http://osm.kcwu.csie.org/download/tw-extract/recent
 $(EXTRACT).o5m:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(dir $@)
 	cd $(EXTRACT_DIR) && \
@@ -44,7 +44,7 @@ $(EXTRACT).o5m:
 else
 EXTRACT_URL ?= https://download.geofabrik.de/asia
 $(EXTRACT).o5m:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	mkdir -p $(dir $@)
 	cd $(EXTRACT_DIR) && \
@@ -55,7 +55,7 @@ $(EXTRACT).o5m:
 endif
 
 $(LAND_POLYGONS_DIR)/land-polygons-split-4326.zip:
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	mkdir -p $(LAND_POLYGONS_DIR)
 	wget -O $@ $(LAND_POLYGONS_URL)
 

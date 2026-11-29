@@ -33,7 +33,7 @@ WITH_GPX = $(dir $(GPX_OSM))MOI_OSM_$(basename $(notdir $(GPX_OSM)))
 .PHONY: with_gpx
 with_gpx: $(WITH_GPX).map
 $(WITH_GPX).map: $(MAPSFORGE_PBF) $(TAG_MAPPING) $(GPX_BASE_EXT)
-	date +'DS: %H:%M:%S $(shell basename $@)'
+	$(LOG_STEP)
 	[ -n "$(REGION)" ]
 	[ -f $(GPX_BASE_EXT) ]
 	[ -n "$(OSMOSIS_BOUNDING)" ]
