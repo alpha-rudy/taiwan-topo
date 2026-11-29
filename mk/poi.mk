@@ -69,7 +69,7 @@ endef
 # poi: Standard POI v3 database (fast parallel geo-tagging via poi-geotag.py).
 # Built under a region+mapping+bounding shared filename so sibling suites in the
 # same BUILD_DIR (e.g. taiwan and taiwan_lite) reuse the identical .poi file.
-POI_SHARED_HASH := $(shell printf '%s\n' "$(POI_MAPPING)" "$(OSMIUM_BOUNDING)" | (sha256sum 2>/dev/null || shasum -a 256) | cut -c1-12)
+POI_SHARED_HASH := $(call hash,"$(POI_MAPPING)" "$(OSMIUM_BOUNDING)")
 POI_SHARED := $(BUILD_DIR)/$(REGION)_poi_$(POI_SHARED_HASH).poi
 $(eval $(call POI_BUILD,poi_shared,$(POI_SHARED),$(POI_EXTRACT).osm.pbf,$(POI_EXTRACT).osm.pbf $(POI_MAPPING) $(TOOLS_DIR)/poi-geotag.py $(TOOLS_DIR)/pbf_utils.py,$(POI_MAPPING),$(OSMOSIS_CMD),,,false))
 .PHONY: poi
