@@ -24,8 +24,7 @@ endef
 
 include $(sort $(wildcard $(ROOT_DIR)/suites/*/*.mk))
 
-# The batches (<REGION>_SUITES, <region>_suites, OVERSEAS_REGIONS,
-# WORLD_REGIONS); they
+# The batches (<REGION>_SUITES, <region>_suites, WORLD_REGIONS); they
 # instantiate SUITE_BUILD above.
 include $(ROOT_DIR)/suites/batches.mk
 
