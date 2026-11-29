@@ -9,7 +9,8 @@
 #==============================================================================
 # Style Build Macros
 #==============================================================================
-# Helper for passing commas in macro arguments
+# A literal comma, for macro arguments and $(subst) (a bare "," would be
+# taken as an argument separator)
 COMMA := ,
 
 # These macros define reusable patterns for building style ZIP files.

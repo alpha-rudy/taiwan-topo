@@ -128,8 +128,7 @@ BOTTOM := {bottom}
 TOP := {top}
 NAME_MAPSFORGE := {name_mapsforge}
 NAME_CARTO := $(REGION)_carto
-{hgt_lines}{landsea_lines}TOPO_PAGE := {region_lower}_topo
-TARGETS := {targets}
+{hgt_lines}{landsea_lines}TARGETS := {targets}
 endif
 
 # Suite lists for batch builds

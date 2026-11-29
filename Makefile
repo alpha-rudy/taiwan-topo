@@ -281,7 +281,6 @@ DEM_MAX_ZOOM ?= 12
 # Empty disables the cache.
 DEM_CACHE_DIR ?= $(DOWNLOAD_DIR)/dem-cache
 ADS_OSM := $(ROOT_DIR)/precompiled/NPA_Taiwan_ADShelter-ren.pbf
-LICENSE := $(BUILD_DIR)/taiwan_topo.html
 
 GTS_ALL := $(BUILD_DIR)/$(NAME_MAPSFORGE)
 CARTO_ALL := $(BUILD_DIR)/carto_all
@@ -332,9 +331,8 @@ MAP_FRAME := $(shell awk 'NF == 2 && $$1 + 0 == $$1 { x = $$1 + 0; y = $$2 + 0; 
 	if (x < l) l = x; if (x > r) r = x; if (y < b) b = y; if (y > t) t = y } \
 	END { if (n) printf "%.6f,%.6f,%.6f,%.6f", l, b, r, t }' $(POLIES_DIR)/$(POLY_FILE))
 endif
-comma := ,
 # mapsforge writer order: minLat,minLon,maxLat,maxLon
-MAP_FRAME_WORDS = $(subst $(comma), ,$(MAP_FRAME))
+MAP_FRAME_WORDS = $(subst $(COMMA), ,$(MAP_FRAME))
 MAP_FRAME_LATLON = $(word 2,$(MAP_FRAME_WORDS)),$(word 1,$(MAP_FRAME_WORDS)),$(word 4,$(MAP_FRAME_WORDS)),$(word 3,$(MAP_FRAME_WORDS))
 
 # Set PARALLEL_PMTILES=0 to disable running pmtiles in parallel with the rest
@@ -606,8 +604,6 @@ MAPSFORGE_STYLE := $(mapsforge_style_VAR)
 
 # locus_style: Locus-specific style packaging
 $(eval $(call STYLE_LOCUS,locus_style,MOI_OSM_Taiwan_TOPO_Rudy_locus_style,styles/locus_style,MOI_OSM_Taiwan_TOPO_Rudy_style,MOI_OSM.xml,MOI_OSM.pdf,MOI_OSM.png))
-LOCUS_STYLE := $(locus_style_VAR)
-LOCUS_STYLE_INST := MOI_OSM_Taiwan_TOPO_Rudy_style
 
 # lite_style: Lite version with hillshading enabled and simplified contours
 # This has custom sed transformations that don't fit the standard macro
@@ -642,19 +638,15 @@ HS_STYLE := $(hs_style_VAR)
 
 # bn_style: Basic night style
 $(eval $(call STYLE_SIMPLE,bn_style,MOI_OSM_bn_style,styles/mapsforge_bn,mapsforge_bn,MOI_OSM_BN.xml))
-BN_STYLE := $(bn_style_VAR)
 
 # dn_style: Dark night style
 $(eval $(call STYLE_SIMPLE,dn_style,MOI_OSM_dn_style,styles/mapsforge_dn,mapsforge_dn,MOI_OSM_DN.xml))
-DN_STYLE := $(dn_style_VAR)
 
 # extra_style: Extra style variant
 $(eval $(call STYLE_SIMPLE,extra_style,MOI_OSM_extra_style,styles/extra,extra,MOI_OSM_EXTRA.xml))
-EXTRA_STYLE := $(extra_style_VAR)
 
 # twmap_style: Taiwan map style
 $(eval $(call STYLE_SIMPLE,twmap_style,MOI_OSM_twmap_style,styles/twmap_style,twmap_style,MOI_OSM_twmap.xml))
-TWMAP_STYLE := $(twmap_style_VAR)
 
 # tn_style: TN style with custom transformations
 # This has custom sed transformations and extra resource copying that don't fit the standard macro
