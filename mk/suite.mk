@@ -1,5 +1,6 @@
-# Suite selection. SUITE=<name> picks suites/<region>/<name>.mk; every suite
-# file is read, and each wraps its settings in ifeq ($(SUITE),<name>).
+# Suite selection. SUITE=<name> loads suites/<region>/<name>.mk, after the
+# settings all the region's suites share (suites/<region>/region.mk); a suite
+# of no region (exp) is suites/<name>.mk.
 
 #==============================================================================
 # Suite Build Macro
@@ -22,7 +23,14 @@ $(1)_suites:
 		$$(TOOLS_DIR)/build-suites.sh $$(ROOT_DIR)/build-$(1) "$(3)" "$(4)" $$($(2))
 endef
 
-include $(sort $(wildcard $(ROOT_DIR)/suites/*/*.mk))
+ifneq ($(SUITE),)
+SUITE_FILE := $(wildcard $(ROOT_DIR)/suites/*/$(SUITE).mk $(ROOT_DIR)/suites/$(SUITE).mk)
+ifneq ($(strip $(words $(SUITE_FILE)) $(filter region batches,$(SUITE))),1)
+$(error SUITE=$(SUITE): no such suite (suites/<region>/$(SUITE).mk or suites/$(SUITE).mk))
+endif
+-include $(dir $(SUITE_FILE))region.mk
+include $(SUITE_FILE)
+endif
 
 # The batches (<REGION>_SUITES, <region>_suites, WORLD_REGIONS); they
 # instantiate SUITE_BUILD above.
@@ -32,7 +40,7 @@ include $(ROOT_DIR)/suites/batches.mk
 # line may override; the shell's LANG is a locale and is not consulted.
 ifneq ($(SUITE),)
 ifeq ($(strip $(MAP_LANG)),)
-$(error MAP_LANG is not set for SUITE=$(SUITE): set it in suites/*/$(SUITE).mk or pass MAP_LANG=zh|en)
+$(error MAP_LANG is not set for SUITE=$(SUITE): set it in $(SUITE_FILE:$(ROOT_DIR)/%=%) or its region.mk, or pass MAP_LANG=zh|en)
 endif
 endif
 
