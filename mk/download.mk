@@ -13,7 +13,7 @@ $(SEA_ZIP):
 ELEVATIONS_URL := http://moi.kcwu.csie.org/osm_elevations
 $(ELEVATION):
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(ELEVATIONS_DIR)
 	cd $(ELEVATIONS_DIR) && \
 		curl --fail --location $(ELEVATIONS_URL)/$(ELEVATION_FILE) -o $(ELEVATION_FILE) && \
@@ -22,7 +22,7 @@ $(ELEVATION):
 
 $(ELEVATION_MIX):
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(ELEVATIONS_DIR)/marker
 	cd $(ELEVATIONS_DIR)/marker && \
 		curl --fail --location $(ELEVATIONS_URL)/$(ELEVATION_MIX_FILE) -o $(ELEVATION_MIX_FILE) && \
@@ -34,7 +34,7 @@ ifeq ($(EXTRACT_FILE),taiwan-latest)
 EXTRACT_URL := http://osm.kcwu.csie.org/download/tw-extract/recent
 $(EXTRACT).o5m:
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(dir $@)
 	cd $(EXTRACT_DIR) && \
 		aria2c -x 5 --allow-overwrite=true --auto-file-renaming=false --remove-control-file $(EXTRACT_URL)/$(EXTRACT_FILE).o5m.zst && \
@@ -45,7 +45,7 @@ else
 EXTRACT_URL ?= https://download.geofabrik.de/asia
 $(EXTRACT).o5m:
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(dir $@)
 	cd $(EXTRACT_DIR) && \
 		aria2c -x 5 --allow-overwrite=true --auto-file-renaming=false --remove-control-file -o $(EXTRACT_FILE).osm.pbf $(EXTRACT_URL)/$(EXTRACT_FILE).osm.pbf && \

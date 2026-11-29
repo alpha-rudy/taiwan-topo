@@ -55,7 +55,7 @@ endif
 
 $(GMAP_INPUT): $(REGION_EXTRACT)_name.osm.pbf $(if $(ELEVATION_FILE),$(ELEVATION))
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	-rm -rf $@
 	$(TOOLS_DIR)/gmap-input-build.sh "$(REGION_EXTRACT)_name" "$(if $(ELEVATION_FILE),$(ELEVATION))" "$(OSMCONVERT_CMD)" "$(OSMCONVERT_BOUNDING)" "$(BUILD_DIR)" "$@"
 
@@ -83,7 +83,7 @@ SPLITTER_SEARCH_LIMIT ?= 500000
 
 $(COMMON_TILES): $(GMAP_INPUT) $(SEA_ZIP) $(if $(BOUNDING_BOX),$(BBOX_POLY_FILE))
 	$(LOG_STEP)
-	[ -n "$(MAPID)" ]
+	$(call require,MAPID)
 	rm -rf $(COMMON_TILES_DIR)
 	mkdir -p $(COMMON_TILES_DIR)
 	export JAVACMD_OPTIONS="$(JAVACMD_OPTIONS)" && cd $(COMMON_TILES_DIR) && \
@@ -142,7 +142,7 @@ define MAP_BUILD
 $1: $2
 $2: $$(TILES) $$(TYP_FILE) $4 $7 $$(BOUNDS_ZIP) $$(SEA_ZIP)
 	$$(LOG_STEP)
-	[ -n "$$(MAPID)" ]
+	$$(call require,MAPID)
 	rm -rf $3
 	mkdir -p $3
 	cd $3 && \
@@ -277,7 +277,7 @@ $(eval $(call MAP_BUILD,map_nodem_lr,$(MAP_NODEM_LR),$(MAP_NODEM_LR_DIR),$(LR_ST
 gmap: $(GMAP)
 $(GMAP): $(MAP_PC)
 	$(LOG_STEP)
-	[ -n "$(MAPID)" ]
+	$(call require,MAPID)
 	-rm -rf $@
 	mkdir -p $(BUILD_DIR)
 	cd $(MAP_PC_DIR) && \
@@ -296,7 +296,7 @@ $(GMAP): $(MAP_PC)
 gmapsupp: $(GMAPSUPP)
 $(GMAPSUPP): $(MAP_HAND)
 	$(LOG_STEP)
-	[ -n "$(MAPID)" ]
+	$(call require,MAPID)
 	-rm -rf $@
 	mkdir -p $(BUILD_DIR)
 	cd $(MAP_HAND_DIR) && \
@@ -319,7 +319,7 @@ $(GMAPSUPP): $(MAP_HAND)
 nsis: $(NSIS)
 $(NSIS): $(MAP_PC)
 	$(LOG_STEP)
-	[ -n "$(MAPID)" ]
+	$(call require,MAPID)
 	-rm -rf $@
 	mkdir -p $(BUILD_DIR)
 	$(TOOLS_DIR)/nsis-build.sh "$(MAP_PC_DIR)" "$(MAPID)" "$(NAME_WORD)" "$(VERSION)" "$(MAPID_LO_HEX)" "$(MAPID_HI_HEX)" "$(ROOT_DIR)" "$@"

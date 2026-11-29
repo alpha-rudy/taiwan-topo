@@ -33,7 +33,7 @@ endif
 
 $(REGION_EXTRACT).osm.pbf: $(EXTRACT)_extra.osm.pbf
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(dir $@)
 	set -euo pipefail; \
 	region_pbf=$(REGION_EXTRACT).$$$$.osm.pbf.tmp; \
@@ -66,7 +66,7 @@ wikidata-cache: $(WIKIDATA_CACHE)
 
 $(WIKIDATA_CACHE): $(REGION_EXTRACT).osm.pbf osm_scripts/build_wikidata_cache.py
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(dir $@)
 	python3 $(ROOT_DIR)/osm_scripts/build_wikidata_cache.py $< "$@"
 
@@ -74,7 +74,7 @@ $(WIKIDATA_CACHE): $(REGION_EXTRACT).osm.pbf osm_scripts/build_wikidata_cache.py
 named: $(REGION_EXTRACT)_name.osm.pbf
 $(REGION_EXTRACT)_name.osm.pbf: $(REGION_EXTRACT).osm.pbf $(WIKIDATA_CACHE) osm_scripts/complete_name.py $(TOOLS_DIR)/pbf_utils.py
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(dir $@)
 	set -e; \
 	name_pbf=$(REGION_EXTRACT)_name.$$$$.pbf; \
@@ -88,7 +88,7 @@ $(REGION_EXTRACT)_name.osm.pbf: $(REGION_EXTRACT).osm.pbf $(WIKIDATA_CACHE) osm_
 sed: $(REGION_EXTRACT)-sed.osm.pbf
 $(REGION_EXTRACT)-sed.osm.pbf: $(REGION_EXTRACT)_name.osm.pbf osm_scripts/process_osm.sh osm_scripts/process_osm.py $(TOOLS_DIR)/pbf_utils.py
 	$(LOG_STEP)
-	[ -n "$(REGION)" ]
+	$(call require,REGION)
 	mkdir -p $(dir $@)
 	-rm -rf $@
 	cd $(EXTRACT_DIR) && \
@@ -105,7 +105,7 @@ VERSION_STAMP := $(call stamp,$(EXTRACT_DIR)/.stamps/version,$(VERSION))
 meta: $(META)
 $(META): meta/meta.osm $(VERSION_STAMP)
 	$(LOG_STEP)
-	[ -n "$(VERSION)" ]
+	$(call require,VERSION)
 	mkdir -p $(dir $@)
 	-rm -rf $@
 	cd $(EXTRACT_DIR) && cat $(ROOT_DIR)/meta/meta.osm | $(SED_CMD) -e "s/__version__/$(VERSION)/g" > $@
