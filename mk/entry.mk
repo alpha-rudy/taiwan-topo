@@ -1,42 +1,18 @@
-# Entry points: all (one suite), the helpers SUITE_BUILD drives, daily,
+# Entry points: all (one suite), the steps tools/build-suites.sh drives, daily,
 # world_suites and cleaning.
 
-# Set PARALLEL_PMTILES=0 to disable running pmtiles in parallel with the rest
-# of the suite's low-memory targets (poi, locus_poi, styles, packaging).
-PARALLEL_PMTILES ?= 1
-HAS_PMTILES := $(if $(filter pmtiles,$(TARGETS)),1,)
-
-.PHONY: all all_pmtiles_prereqs all_no_pmtiles
-all_pmtiles_prereqs: $(REGION_EXTRACT)-sed.osm.pbf $(META) $(if $(HGT),$(DEM_PMTILES)) $(if $(filter mapsforge mapsforge_zip gts_all carto_all locus_map,$(TARGETS)),$(MAPSFORGE))
-all_no_pmtiles: $(filter-out pmtiles,$(TARGETS))
-
-ifeq ($(and $(filter 1,$(PARALLEL_PMTILES)),$(HAS_PMTILES)),1)
-all: all_pmtiles_prereqs
-	@set -e; \
-	kill_tree() { local pid="$$1" children child; children="$$(pgrep -P "$$pid" 2>/dev/null || true)"; kill "$$pid" 2>/dev/null || true; for child in $$children; do kill_tree "$$child"; done; }; \
-	pm_pid=""; \
-	trap '[ -n "$$pm_pid" ] && { kill_tree "$$pm_pid"; wait "$$pm_pid" 2>/dev/null || true; }' EXIT; \
-	$(MAKE) --no-print-directory pmtiles & \
-	pm_pid=$$!; \
-	$(MAKE) --no-print-directory all_no_pmtiles; \
-	wait "$$pm_pid"; \
-	trap - EXIT
-else
+# One suite, one target after another. A region's <region>_suites
+# (tools/build-suites.sh) overlaps light packaging with the heavy steps.
+.PHONY: all
 all: $(TARGETS)
-endif
 
-# Helper targets used by SUITE_BUILD (mk/suite.mk) to overlap single-threaded,
-# low-memory packaging (gmapsupp + zip ~1.4 GiB, NSIS ~750 MiB) with subsequent
-# MAP_BUILD targets while keeping heavy mkgmap tile compilations serialized.
-.PHONY: map_hand all_no_nsis all_no_gmapsupp all_no_bg print_has_nsis print_has_gmapsupp_zip
+# Named steps of a suite, for tools/build-suites.sh: it starts gmapsupp_zip in
+# the background once map_hand is built, nsis once map_pc is, and pmtiles once
+# pmtiles_prereqs is (what pmtiles reads that the rest of the suite builds too).
+.PHONY: map_hand map_pc pmtiles_prereqs
 map_hand: $(MAP_HAND)
-all_no_nsis: $(filter-out nsis,$(TARGETS)) $(if $(filter nsis,$(TARGETS)),$(MAP_PC))
-all_no_gmapsupp: $(filter-out gmapsupp_zip,$(TARGETS))
-all_no_bg: $(filter-out nsis gmapsupp_zip,$(TARGETS)) $(if $(filter nsis,$(TARGETS)),$(MAP_PC))
-print_has_nsis:
-	@echo $(if $(filter nsis,$(TARGETS)),yes,no)
-print_has_gmapsupp_zip:
-	@echo $(if $(filter gmapsupp_zip,$(TARGETS)),yes,no)
+map_pc: $(MAP_PC)
+pmtiles_prereqs: $(REGION_EXTRACT)-sed.osm.pbf $(META) $(if $(HGT),$(DEM_PMTILES)) $(if $(filter mapsforge mapsforge_zip gts_all carto_all locus_map,$(TARGETS)),$(MAPSFORGE))
 
 clean:
 	$(LOG_STEP)

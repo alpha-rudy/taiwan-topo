@@ -18,7 +18,7 @@
 #   docs.mk       region pages and the legend
 #   install.mk    install: collect a release into INSTALL_DIR
 #   gpx.mk        GPX overlay maps (manual use)
-#   entry.mk      all, batch helpers, daily, world_suites, cleaning
+#   entry.mk      all, the steps tools/build-suites.sh runs, daily, cleaning
 
 SHELL := /usr/bin/env bash
 
