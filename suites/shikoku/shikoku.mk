@@ -21,8 +21,3 @@ HGT := $(ROOT_DIR)/hgt/shikoku_hgtmix.zip
 GTS_STYLE = $(HS_STYLE)
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map pmtiles dem
 endif
-
-# Suite lists for batch builds
-SHIKOKU_SUITES := shikoku shikoku_bc_dem shikoku_bc_dem_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,shikoku,SHIKOKU_SUITES,$(ROOT_DIR)/install-shikoku,shikoku))

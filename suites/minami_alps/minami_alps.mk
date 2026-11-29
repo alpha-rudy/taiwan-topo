@@ -21,8 +21,3 @@ HGT := $(ROOT_DIR)/hgt/minami_alps_hgtmix.zip
 GTS_STYLE = $(HS_STYLE)
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map pmtiles dem
 endif
-
-# Suite lists for batch builds
-MINAMI_ALPS_SUITES := minami_alps minami_alps_bc_dem minami_alps_bc_dem_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,minami_alps,MINAMI_ALPS_SUITES,$(ROOT_DIR)/install-minami_alps,minami_alps))

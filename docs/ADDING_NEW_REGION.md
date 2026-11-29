@@ -320,6 +320,11 @@ Run the suite generator to create Makefile definitions:
 - `nikko_oze_bc_dem.mk` - Garmin DEM with zh language (`READING_LANG := ja`, `MAP_LANG := zh`)
 - `nikko_oze_bc_dem_en.mk` - Garmin DEM with English (`READING_LANG := ja`, `MAP_LANG := en`)
 
+and adds the region's batch to `suites/batches.mk`: `nikko_oze` at the end of
+`OVERSEAS_REGIONS` and
+`NIKKO_OZE_SUITES := nikko_oze nikko_oze_bc_dem nikko_oze_bc_dem_en`, which
+`nikko_oze_suites` builds.
+
 **For non-Asia regions**: `generate_suite.py` does not emit `EXTRACT_URL` (the Makefile defaults to `https://download.geofabrik.de/asia`). If your extract is under a different continent/country path, manually add `EXTRACT_URL` to **all three** generated `.mk` files, directly after the `EXTRACT_FILE` line:
 
 ```makefile

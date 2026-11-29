@@ -23,8 +23,3 @@ HGT := $(ROOT_DIR)/hgt/alps_western_hgtmix.zip
 GTS_STYLE = $(HS_STYLE)
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map pmtiles dem
 endif
-
-# Suite lists for batch builds
-ALPS_WESTERN_SUITES := alps_western alps_western_bc_dem alps_western_bc_dem_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,alps_western,ALPS_WESTERN_SUITES,$(ROOT_DIR)/install-alps_western,alps_western))

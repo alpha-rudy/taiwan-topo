@@ -66,6 +66,23 @@ RETIRED_MAPIDS = {
 }
 
 
+def add_to_batches(text, region_lower, suites):
+    """suites/batches.mk text with the region added: at the end of
+    OVERSEAS_REGIONS, and its <REGION>_SUITES after the last region's."""
+    name = region_lower.upper() + "_SUITES"
+    if re.search(rf"^{name} :=", text, re.M):
+        raise click.UsageError(f"{name} is already in suites/batches.mk")
+    world = re.search(r"^OVERSEAS_REGIONS :=(?:.*\\\n)*.*$", text, re.M)
+    block = world.group(0)
+    if len(block.split("\n")[-1]) + 1 + len(region_lower) <= 77:
+        block += " " + region_lower
+    else:
+        block += " \\\n" + " " * len("OVERSEAS_REGIONS := ") + region_lower
+    text = text[:world.start()] + block + text[world.end():]
+    last = list(re.finditer(r"^[A-Z0-9_]+_SUITES := .*$", text, re.M))[-1]
+    return text[:last.end()] + f"\n{name} := {' '.join(suites)}" + text[last.end():]
+
+
 def find_next_mapid_pair(suites_dir="suites"):
     """Return the next free (native, english) MAPID pair for a foreign region.
 
@@ -96,7 +113,6 @@ def create_base_suite_mk(region, region_lower, dem_name, lang, code_page, extrac
         elevation_lines = ""
         hgt_lines = ""
         targets = "styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip locus_map"
-        garmin_suites = f"{region_lower}_bc {region_lower}_bc_en"
         dem_name_line = ""
         name_mapsforge = "OSM_$(REGION)_TOPO_Rudy"
     else:
@@ -109,7 +125,6 @@ def create_base_suite_mk(region, region_lower, dem_name, lang, code_page, extrac
             f"GTS_STYLE = $(HS_STYLE)\n"
         )
         targets = "styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map"
-        garmin_suites = f"{region_lower}_bc_dem {region_lower}_bc_dem_en"
         dem_name_line = f"DEM_NAME := {dem_name}\n"
         name_mapsforge = "$(DEM_NAME)_OSM_$(REGION)_TOPO_Rudy"
     kind = "mapsforge build, no contours / no DEM" if no_elevation else "mapsforge build"
@@ -138,11 +153,6 @@ NAME_MAPSFORGE := {name_mapsforge}
 NAME_CARTO := $(REGION)_carto
 {hgt_lines}{landsea_lines}TARGETS := {targets}
 endif
-
-# Suite lists for batch builds
-{region_lower.upper()}_SUITES := {region_lower} {garmin_suites}
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,{region_lower},{region_lower.upper()}_SUITES,$(ROOT_DIR)/install-{region_lower},{region_lower}))
 """
 
 
@@ -347,9 +357,16 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
                                                        extract_file, left, right, bottom, top,
                                                        mapid_english, no_elevation=no_elevation)
     files_to_create[f"{suite_dir}/{region_lower}{bc_suffix}_en.mk"] = garmin_en_mk
+
+    # The region's batch, built by world_suites
+    batches = "suites/batches.mk"
+    with open(batches) as f:
+        files_to_create[batches] = add_to_batches(
+            f.read(), region_lower,
+            [region_lower, f"{region_lower}{bc_suffix}", f"{region_lower}{bc_suffix}_en"])
     
     # Print preview and create files
-    print(f"Files to be created:\n")
+    print(f"Files to be written:\n")
     
     for filename, content in sorted(files_to_create.items()):
         lines = content.count('\n')
@@ -375,7 +392,7 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
         bc = "_bc" if no_elevation else "_bc_dem"
         print(f"✓ Suite created successfully!")
         print(f"\nNext steps (no Makefile change needed: mk/suite.mk loads every suites/*/*.mk):")
-        print(f"  1. Batch build target (auto-registered by SUITE_BUILD):")
+        print(f"  1. Added to suites/batches.mk: {region_lower} in OVERSEAS_REGIONS ({region_lower}_suites) and")
         print(f"     {region_lower.upper()}_SUITES := {region_lower} {region_lower}{bc} {region_lower}{bc}_en")
         if no_elevation:
             print(f"  2. No elevation data needed (no HGT / no contour PBFs).")

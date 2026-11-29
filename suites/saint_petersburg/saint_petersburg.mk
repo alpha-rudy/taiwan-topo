@@ -20,8 +20,3 @@ NAME_CARTO := $(REGION)_carto
 LANDSEA := true
 TARGETS := styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip locus_map pmtiles
 endif
-
-# Suite lists for batch builds
-SAINT_PETERSBURG_SUITES := saint_petersburg saint_petersburg_bc saint_petersburg_bc_en
-# Instantiate suite targets for each region
-$(eval $(call SUITE_BUILD,saint_petersburg,SAINT_PETERSBURG_SUITES,$(ROOT_DIR)/install-saint_petersburg,saint_petersburg))

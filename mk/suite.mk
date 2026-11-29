@@ -22,9 +22,12 @@ $(1)_suites:
 		$$(TOOLS_DIR)/build-suites.sh $$(ROOT_DIR)/build-$(1) "$(3)" "$(4)" $$($(2))
 endef
 
-# Each region's base suite file also lists the region's suites (<REGION>_SUITES)
-# and instantiates SUITE_BUILD above, so this must come after it.
 include $(sort $(wildcard $(ROOT_DIR)/suites/*/*.mk))
+
+# The batches (<REGION>_SUITES, <region>_suites, OVERSEAS_REGIONS,
+# WORLD_REGIONS); they
+# instantiate SUITE_BUILD above.
+include $(ROOT_DIR)/suites/batches.mk
 
 # Map display language (zh or en). Every suite sets MAP_LANG, which the command
 # line may override; the shell's LANG is a locale and is not consulted.

@@ -65,7 +65,7 @@ help:
 	@echo 'Batches:'
 	@echo '  <region>_suites        every suite of a region, then install; regions:'
 	@echo '$(SUITE_REGIONS)' | fmt -w 50 | sed 's/^/                           /'
-	@echo '  world_suites           the overseas regions listed in world_suites'
+	@echo '  world_suites           the regions WORLD_REGIONS lists (suites/batches.mk)'
 	@echo '  daily                  the Taiwan daily drop'
 	@echo '  styles                 all Mapsforge theme zips'
 	@echo ''

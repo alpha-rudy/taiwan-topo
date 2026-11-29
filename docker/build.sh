@@ -60,7 +60,10 @@ elif [ "${TARGET}" == "daily" ]; then
     upload_r2 drops/
     echo "Completed with daily drop."
 elif [ "${TARGET}" == "world" ]; then
-    for i in annapurna alps_core alps_western alps_eastern alps_fareast elbrus fujisan kashmir kumano nikko_oze; do
+    # the regions WORLD_REGIONS lists in suites/batches.mk, in that order
+    REGIONS=$(./tools/docker-make -s print-WORLD_REGIONS | sed -n 's/^WORLD_REGIONS=//p')
+    [ -n "${REGIONS}" ]
+    for i in ${REGIONS}; do
     	./tools/docker-make ${i}_suites
         cd install-${i}
         copy_list_last rudybox:Apps/share-mapdata/
