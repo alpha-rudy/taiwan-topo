@@ -10,10 +10,11 @@ own and are left out. Versions are not here either: regions are built at
 different times, so a downstream reads them from each file (HEAD for size and
 modification time, the archive's metadata once it has the file).
 
-A region is listed when its suite file (suites/<id>/<id>.mk) names it with
-REGION_NAME_ZH and REGION_NAME_EN. Its Lite map comes from <id>_lite.mk beside
-it. Everything else is read from the suite files, so the list follows the
-suites and any build can publish the same list (Taiwan's weekly install does).
+A region is listed when its suite (suites/<id>/<id>.mk) names it with
+REGION_NAME_ZH and REGION_NAME_EN. Its Lite map comes from the <id>_lite suite
+beside it. Everything else is the suites' own settings (asked of make, see
+tools/suite_vars.py), so the list follows the suites and any build can publish
+the same list (Taiwan's weekly install does).
 
 What a downstream can rely on:
 - Every "id" (a region's, a map's, a theme's, a style's, a package's) stays
@@ -37,9 +38,10 @@ Usage: generate_regions.py [-o OUT.json]
 """
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
+
+from suite_vars import suite_vars
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SUITES_DIR = ROOT_DIR / "suites"
@@ -57,9 +59,10 @@ THEMES = [
     {"id": "dn", "file": "MOI_OSM_dn_style.zip", "overlay": True},
     {"id": "tn", "file": "MOI_OSM_tn_style.zip", "overlay": True},
 ]
-# what each Makefile style variable a suite's GTS_STYLE names packs
-GTS_THEMES = {"$(HS_STYLE)": "rudy-hs", "$(LITE_STYLE)": "lite", "$(MAPSFORGE_STYLE)": "rudy"}
 MAP_THEMES = {"rudy": ["rudy", "rudy-hs", "twmap", "bn", "dn", "tn"], "lite": ["lite"]}
+# What the list reads of a suite
+SUITE_VARS = ["REGION", "REGION_NAME_ZH", "REGION_NAME_EN", "NAME_MAPSFORGE", "TARGETS",
+              "HGT", "GTS_STYLE", "LEFT", "BOTTOM", "RIGHT", "TOP"]
 PMTILES = {
     "style": "rudymap_pmtiles_style.zip",
     "styles": [
@@ -69,35 +72,17 @@ PMTILES = {
 }
 
 
-def suite_vars(path):
-    """The variables a suite file sets inside its ifeq block (VAR := value or VAR = value)."""
-    found = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.split("#", 1)[0]  # a trailing make comment is not part of the value
-        m = re.match(r"^([A-Z][A-Z0-9_]*)\s*:?=\s*(.*?)\s*$", line)
-        if m and m.group(1) not in found:
-            found[m.group(1)] = m.group(2)
-    return found
-
-
-def expand(value, v, where):
-    """value with the suite file's own variables filled in; one left over is an error."""
-    out = re.sub(r"\$\((\w+)\)", lambda m: v.get(m.group(1), m.group(0)), value)
-    if "$(" in out:
-        raise ValueError("%s: cannot expand %r" % (where, value))
-    return out
-
-
 def mapsforge_map(map_id, v, where):
     """The map, its package (gts_all) and its HGT, from one suite file's variables."""
-    name = expand(v["NAME_MAPSFORGE"], v, where)
+    name = v["NAME_MAPSFORGE"]
     targets = v.get("TARGETS", "").split()
     # only the file name is listed; the directory ($(ROOT_DIR)/hgt) is the build's
     hgt = Path(v["HGT"]).name if v.get("HGT") else None
     entry = {"id": map_id, "file": name + ".map.zip", "themes": MAP_THEMES[map_id]}
     package = None
     if "gts_all" in targets:
-        theme = GTS_THEMES.get(v.get("GTS_STYLE", ""))
+        # GTS_STYLE is the zip of one of THEMES
+        theme = next((t["id"] for t in THEMES if t["file"] == Path(v.get("GTS_STYLE", "")).name), None)
         if not theme:
             raise ValueError("%s: GTS_STYLE %r is not a theme the list knows" % (where, v.get("GTS_STYLE")))
         package = {"id": map_id, "file": name + ".zip", "map": map_id, "theme": theme, "dem": hgt}
@@ -106,7 +91,7 @@ def mapsforge_map(map_id, v, where):
 
 def region(suite_dir):
     mk = suite_dir / (suite_dir.name + ".mk")
-    v = suite_vars(mk)
+    v = suite_vars(suite_dir.name, SUITE_VARS)
     names = [v.get("REGION_NAME_ZH"), v.get("REGION_NAME_EN")]
     if not any(names):
         return None
@@ -117,7 +102,7 @@ def region(suite_dir):
     maps, packages, dems = [main], [main_pkg], [main_hgt]
     lite_mk = suite_dir / (suite_dir.name + "_lite.mk")
     if lite_mk.exists():
-        lite, lite_pkg, lite_hgt, _, _ = mapsforge_map("lite", suite_vars(lite_mk), lite_mk)
+        lite, lite_pkg, lite_hgt, _, _ = mapsforge_map("lite", suite_vars(lite_mk.stem, SUITE_VARS), lite_mk)
         maps.append(lite)
         packages.append(lite_pkg)
         dems.append(lite_hgt)

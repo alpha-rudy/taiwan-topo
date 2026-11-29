@@ -11,9 +11,11 @@ subdirectories containing a .mk file with the required variables.
 
 import argparse
 import json
-import re
+import subprocess
 import sys
 from pathlib import Path
+
+from suite_vars import suite_vars
 
 # Get the root directory (parent of tools/)
 SCRIPT_DIR = Path(__file__).parent.resolve()
@@ -38,36 +40,15 @@ def discover_suites():
 
 
 def parse_makefile(suite_name):
-    """Parse the suite makefile to extract configuration values."""
+    """The suite's settings this tool reads, as make computes them (tools/suite_vars.py)."""
     mk_file = SUITES_DIR / suite_name / f"{suite_name}.mk"
     
     if not mk_file.exists():
         raise FileNotFoundError(f"Suite makefile not found: {mk_file}")
     
-    config = {}
-    with open(mk_file, 'r') as f:
-        content = f.read()
-    
-    # Extract key variables using regex.
-    # MAP_LANG is anchored at line start so it does not also match READING_LANG,
-    # which would otherwise capture the native script language (e.g. de) instead
-    # of the display language (zh).
-    patterns = {
-        'REGION': r'^REGION\s*:=\s*(\S+)',
-        'DEM_NAME': r'^DEM_NAME\s*:=\s*(\S+)',
-        'MAP_LANG': r'^MAP_LANG\s*:=\s*(\S+)',
-        'TARGETS': r'^TARGETS\s*:=\s*(.+)',
-        # HGT presence signals the region ships elevation data; absent for
-        # no-contour/no-HGT regions (e.g. moscow). Matched with '=' or ':='.
-        'HGT': r'^HGT\s*:?=\s*(\S+)',
-    }
-
-    for key, pattern in patterns.items():
-        match = re.search(pattern, content, re.MULTILINE)
-        if match:
-            config[key] = match.group(1).strip()
-
-    return config
+    # HGT is set when the region ships elevation data; unset for
+    # no-contour/no-HGT regions (e.g. moscow)
+    return suite_vars(suite_name, ['REGION', 'DEM_NAME', 'MAP_LANG', 'TARGETS', 'HGT'])
 
 
 def generate_config(suite_name, mk_config, label=None):
@@ -273,7 +254,7 @@ Available suites: {', '.join(available_suites) if available_suites else '(none f
                 lang = mk_config.get('MAP_LANG', '?')
                 dem = mk_config.get('DEM_NAME', '?')
                 print(f"  {suite:15} REGION={region}, MAP_LANG={lang}, DEM={dem}")
-            except (OSError, ValueError) as e:
+            except (OSError, ValueError, subprocess.CalledProcessError) as e:
                 print(f"  {suite:15} (error: {e})")
         return 0
     
@@ -302,7 +283,7 @@ Available suites: {', '.join(available_suites) if available_suites else '(none f
             mk_config = parse_makefile(suite_name)
             config = generate_config(suite_name, mk_config, label=args.label)
             write_config(suite_name, config, output_dir=args.output_dir, dry_run=args.dry_run)
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, subprocess.CalledProcessError) as e:
             print(f"Error generating config for {suite_name}: {e}", file=sys.stderr)
             return 1
     

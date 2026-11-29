@@ -21,6 +21,8 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+from suite_vars import suite_vars
+
 _INCLUDE_RE = re.compile(r"^[ \t]*<!--\s*include:\s*([a-z0-9_:-]+)\s*-->[ \t]*$", re.MULTILINE)
 
 
@@ -257,15 +259,14 @@ def _hgt_tiles_from_bbox(bottom: float, top: float, left: float, right: float) -
 
 
 def parse_suite_mk(repo_root: Path, suite: str) -> dict[str, Any]:
-    """Read build facts (REGION, bounds, HGT, TARGETS) from ``suites/<suite>/<suite>.mk``."""
+    """Build facts (REGION, bounds, HGT, TARGETS) of the suite ``suites/<suite>/<suite>.mk``,
+    as make computes them (tools/suite_vars.py)."""
     mk_path = repo_root / "suites" / suite / f"{suite}.mk"
     if not mk_path.exists():
         return {}
 
-    content = mk_path.read_text(encoding="utf-8")
-    mk_vars: dict[str, str] = {}
-    for m in re.finditer(r"^([A-Z_]+)\s*:?=\s*(.+?)\s*$", content, re.MULTILINE):
-        mk_vars[m.group(1)] = m.group(2)
+    mk_vars = suite_vars(suite, ["REGION", "HGT", "ELEVATION_FILE", "BOTTOM", "TOP", "LEFT", "RIGHT", "TARGETS"],
+                         root=repo_root)
 
     facts: dict[str, Any] = {}
     if "REGION" in mk_vars:
@@ -277,11 +278,7 @@ def parse_suite_mk(repo_root: Path, suite: str) -> dict[str, Any]:
         facts["lon"] = _format_coord_range(mk_vars["LEFT"], mk_vars["RIGHT"], "E", "W")
     if facts["elevation"]:
         hgt_raw = mk_vars.get("HGT", "")
-        hgt_zip = (
-            Path(hgt_raw.replace("$(ROOT_DIR)", str(repo_root)))
-            if hgt_raw
-            else repo_root / "hgt" / f"{suite}_hgtmix.zip"
-        )
+        hgt_zip = Path(hgt_raw) if hgt_raw else repo_root / "hgt" / f"{suite}_hgtmix.zip"
         tiles = _hgt_tiles_from_zip(hgt_zip)
         if not tiles and all(k in mk_vars for k in ("BOTTOM", "TOP", "LEFT", "RIGHT")):
             tiles = _hgt_tiles_from_bbox(
