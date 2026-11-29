@@ -9,7 +9,7 @@ This document describes the step-by-step process for adding a new geographic reg
 - [MAPID Indexing](#mapid-indexing)
 - [Prerequisites](#prerequisites)
 - [Step-by-Step Guide](#step-by-step-guide)
-  - [Step 1: Update Makefile](#step-1-update-makefile)
+  - [Step 1: Makefile (nothing to do)](#step-1-makefile-nothing-to-do)
   - [Step 2: Update Main Documentation](#step-2-update-main-documentation)
   - [Step 3: Prepare HGT Elevation Data](#step-3-prepare-hgt-elevation-data)
   - [Step 4: Generate Suite Definitions](#step-4-generate-suite-definitions)
@@ -49,9 +49,11 @@ A suite is a specific build configuration for a region. Each region typically ha
 4. **Package**: Create distributable ZIP/CPKG files
 
 > **Regions without elevation:** a region can ship with *no contour lines and no
-> HGT/DEM* (the first example is `moscow`). The contour append (`Makefile:693-703`
-> plus the two `tools/*-input-build.sh` scripts) is skipped when the suite omits
-> `ELEVATION_FILE` / `ELEVATION_MIX_FILE`, and the Garmin build falls back to the
+> HGT/DEM* (the first example is `moscow`). The contour append (the
+> `$(GMAP_INPUT)` and `$(MAPSFORGE_PBF)` rules in `mk/garmin.mk` /
+> `mk/mapsforge.mk`, plus the two `tools/*-input-build.sh` scripts) is skipped
+> when the suite omits `ELEVATION_FILE` / `ELEVATION_MIX_FILE`, and the Garmin
+> build falls back to the
 > `map_nodem_*` path when `GMAPDEM` is unset. If that is what you want, follow
 > [Variant: Region Without Contours / HGT](#variant-region-without-contours--hgt)
 > instead of Steps 3–7 below.
@@ -209,17 +211,12 @@ them:
 
 ## Step-by-Step Guide
 
-### Step 1: Update Makefile
+### Step 1: Makefile (nothing to do)
 
-Add an include statement for the new region's suite files in the main `Makefile`:
+The build needs no change for a new region: `mk/suite.mk` includes every
+`suites/*/*.mk`, so the suite files of Step 4 are picked up by themselves.
 
-```makefile
-include $(wildcard $(ROOT_DIR)/suites/nikko_oze/*.mk)
-```
-
-**Location**: Add after the last existing regional include in the Makefile (before `include $(wildcard $(ROOT_DIR)/suites/bbox/*.mk)`)
-
-No further Makefile change is needed to get `<suite>_topo.html` and
+Nor is a Makefile change needed to get `<suite>_topo.html` and
 `<suite>_topo-en.html` built and installed — the `topo.md` and `install`
 targets automatically detect `docs/$(REGION)/region.toml` and assemble both
 language pages using `tools/render_topo_html.py`, `tools/region_doc.py`,
@@ -504,15 +501,15 @@ elevation-PBF data.
 
 - The contour append is gated on the elevation vars: `$(GMAP_INPUT)` and
   `$(MAPSFORGE_PBF)` depend on `$(if $(ELEVATION_FILE),$(ELEVATION))` /
-  `$(if $(ELEVATION_MIX_FILE),$(ELEVATION_MIX))` (`Makefile:693-703`), and
+  `$(if $(ELEVATION_MIX_FILE),$(ELEVATION_MIX))` (`mk/garmin.mk`, `mk/mapsforge.mk`), and
   `gmap-input-build.sh` / `mapsforge-input-build.sh` skip the append when the
   elevation argument is empty.
 - Garmin uses the `map_nodem_*` path automatically when `GMAPDEM` is empty
-  (`Makefile:117-126`).
+  (`MAP_PC` / `MAP_HAND` in `mk/garmin.mk`).
 - The DEM_NAME token disappears from every generated file name because the
   Makefile builds them from `DEM_PREFIX` / `DEM_INFIX` / `DEM_DOT`, which expand
   to empty when `DEM_NAME` is unset (existing regions are unchanged).
-- The `install` HGT copy is soft (`-cp hgt/$(SUITE)_hgt*.zip`, `Makefile:265`),
+- The `install` HGT copy is soft (`-cp hgt/$(SUITE)_hgt*.zip`, `mk/install.mk`),
   so a missing HGT zip does not fail the install.
 
 ### Sea rendering (coastal no-elevation regions)
@@ -587,7 +584,6 @@ After completing all steps, the following files should be created:
 
 ```
 taiwan-topo/
-├── Makefile                                    # Updated with include
 ├── docs/
 │   ├── Nikko-Oze/region.toml                   # Region metadata (also feeds Taiwan main page index)
 │   ├── Nikko-Oze/guide.md                      # Region guide prose (zh)
@@ -656,8 +652,8 @@ added Nikko Oze region
    `NAME_WORD` sorts after "osmmap" (e.g. `Saint-Petersburg_...`; regions with an
    `AW3D30_`/`MOI_` prefix always sorted first and were never affected) got its
    `.gmap` named `OSM map.gmap`, and the follow-up rename/zip failed with
-   `errno=2 : No such file or directory`. Fixed in the build system (`macros.mk`
-   removes the stray files after the TYP compile; the `gmap` rule also cleans
+   `errno=2 : No such file or directory`. Fixed in the build system (`MAP_BUILD`
+   in `mk/garmin.mk` removes the stray files after the TYP compile; the `gmap` rule also cleans
    them and any stale `OSM map.gmap` before running jmc_cli, so existing build
    directories self-heal on re-run). If you see this on an old tree, delete
    `osmmap.img osmmap.tdb` from the `*_hidem`/`*_nodemhr` directory and re-run.

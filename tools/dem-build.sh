@@ -17,7 +17,7 @@
 #   output_pmtiles  - Output .pmtiles file (directory will be created)
 #   gopmtiles_cmd   - Path to go-pmtiles binary (or "pmtiles" if on PATH)
 #   min_z           - Minimum output zoom (default: 6)
-#   max_z           - Maximum output zoom (default: 12; see Makefile DEM_MAX_ZOOM)
+#   max_z           - Maximum output zoom (default: 12; see DEM_MAX_ZOOM in mk/pmtiles.mk)
 #
 # Dependencies (must be on PATH or pre-installed):
 #   gdalbuildvrt    - from gdal-bin (Ubuntu: apt-get install gdal-bin)

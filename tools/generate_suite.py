@@ -374,19 +374,17 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
     else:
         bc = "_bc" if no_elevation else "_bc_dem"
         print(f"✓ Suite created successfully!")
-        print(f"\nNext steps:")
-        print(f"  1. Add suite include to Makefile:")
-        print(f"     include $(wildcard $(ROOT_DIR)/suites/{region_lower}/*.mk)")
-        print(f"  2. Batch build target (auto-registered by SUITE_BUILD):")
+        print(f"\nNext steps (no Makefile change needed: mk/suite.mk loads every suites/*/*.mk):")
+        print(f"  1. Batch build target (auto-registered by SUITE_BUILD):")
         print(f"     {region_lower.upper()}_SUITES := {region_lower} {region_lower}{bc} {region_lower}{bc}_en")
         if no_elevation:
-            print(f"  3. No elevation data needed (no HGT / no contour PBFs).")
+            print(f"  2. No elevation data needed (no HGT / no contour PBFs).")
         else:
-            print(f"  3. Prepare data files:")
+            print(f"  2. Prepare data files:")
             print(f"     - hgt/{region_lower}_hgtmix.zip")
             print(f"     - download/osm_elevations/ele_{region_lower}_10_100_500.pbf")
             print(f"     - download/osm_elevations/marker/ele_{region_lower}_10_100_500_mix.pbf")
-        print(f"  4. Build the suite:")
+        print(f"  3. Build the suite:")
         print(f"     make {region_lower}_suites")
     
     print(f"{'=' * 70}\n")
