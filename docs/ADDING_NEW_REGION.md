@@ -201,7 +201,7 @@ them:
 
 2. **Identify the OSM extract file** for your region:
    - Browse [https://download.geofabrik.de/](https://download.geofabrik.de/) and navigate to the most specific sub-region that fully covers your bounding box. Smaller extracts download faster and are far less likely to fail.
-   - Note the **full URL path** to the extract directory. The Makefile defaults to `https://download.geofabrik.de/asia` — if your region is elsewhere (e.g., Russia, Europe, Africa), you must override `EXTRACT_URL` in the generated suite `.mk` files.
+   - Note the **full URL path** to the extract directory. The Makefile defaults to `https://download.geofabrik.de/asia` — if your region is elsewhere (e.g., Russia, Europe, Africa), you must set `EXTRACT_URL` in the generated `region.mk`.
    - Example: Elbrus (Russia Caucasus) → `north-caucasus-fed-district-latest` from `https://download.geofabrik.de/russia`.
 
 3. **Prepare HGT files** covering the region
@@ -214,8 +214,10 @@ them:
 
 ### Step 1: Makefile (nothing to do)
 
-The build needs no change for a new region: `mk/suite.mk` includes every
-`suites/*/*.mk`, so the suite files of Step 4 are picked up by themselves.
+The build needs no change for a new region: `SUITE=<suite>` loads the
+region's `suites/<region>/region.mk` and then the suite's own file, and Step 4
+adds the region's batch to `suites/batches.mk`, which `<region>_suites` and
+`world_suites` build.
 
 Nor is a Makefile change needed to get `<suite>_topo.html` and
 `<suite>_topo-en.html` built and installed — the `topo.md` and `install`
@@ -317,16 +319,18 @@ Run the suite generator to create Makefile definitions:
 `--mapid-native` and `--mapid-english` are optional. When omitted, the script scans all existing `suites/**/*.mk` files to find the next unused `0x100N` / `0x200N` pair. Supply them explicitly only if you need a specific value. See [MAPID Indexing](#mapid-indexing) for the full scheme, allocation table, and reserved values.
 
 **Output**: Creates files in `suites/nikko_oze/`:
-- `nikko_oze.mk` - Base mapsforge suite (`READING_LANG := ja`, `MAP_LANG := zh`)
-- `nikko_oze_bc_dem.mk` - Garmin DEM with zh language (`READING_LANG := ja`, `MAP_LANG := zh`)
-- `nikko_oze_bc_dem_en.mk` - Garmin DEM with English (`READING_LANG := ja`, `MAP_LANG := en`)
+- `region.mk` - What the region's suites share: `REGION`, `DEM_NAME`,
+  `READING_LANG := ja`, `ELEVATION_FILE`, `EXTRACT_FILE` and the bounds
+- `nikko_oze.mk` - Base mapsforge suite (`MAP_LANG := zh`)
+- `nikko_oze_bc_dem.mk` - Garmin DEM with zh language (`MAP_LANG := zh`)
+- `nikko_oze_bc_dem_en.mk` - Garmin DEM with English (`MAP_LANG := en`)
 
 and adds the region's batch to `suites/batches.mk`: `nikko_oze` at the end of
 `WORLD_REGIONS` (so `world_suites` builds it) and
 `NIKKO_OZE_SUITES := nikko_oze nikko_oze_bc_dem nikko_oze_bc_dem_en`, which
 `nikko_oze_suites` builds.
 
-**For non-Asia regions**: `generate_suite.py` does not emit `EXTRACT_URL` (the Makefile defaults to `https://download.geofabrik.de/asia`). If your extract is under a different continent/country path, manually add `EXTRACT_URL` to **all three** generated `.mk` files, directly after the `EXTRACT_FILE` line:
+**For non-Asia regions**: `generate_suite.py` does not emit `EXTRACT_URL` (the Makefile defaults to `https://download.geofabrik.de/asia`). If your extract is under a different continent/country path, manually add `EXTRACT_URL` to the generated `region.mk`, directly after the `EXTRACT_FILE` line, as `suites/elbrus/region.mk` does:
 
 ```makefile
 EXTRACT_FILE := north-caucasus-fed-district-latest
@@ -572,13 +576,13 @@ named output directly — no hand-editing required:
 region has `carto_all` disabled, CartoType generation (Step 5) is normally
 **skipped entirely**.
 
-Since the suite `.mk` files omit `EXTRACT_URL`, add it manually for non-Asia
-regions exactly as in [Step 4](#step-4-generate-suite-definitions). Moscow uses
+Since the generated `region.mk` omits `EXTRACT_URL`, add it manually for
+non-Asia regions exactly as in [Step 4](#step-4-generate-suite-definitions). Moscow uses
 `https://download.geofabrik.de/russia` with `central-fed-district-latest`.
 
 ### Reference example
 
-`suites/moscow/` (`moscow.mk`, `moscow_bc.mk`, `moscow_bc_en.mk`) is the
+`suites/moscow/` (`region.mk`, `moscow.mk`, `moscow_bc.mk`, `moscow_bc_en.mk`) is the
 canonical no-elevation region — copy it the way `suites/elbrus/` is the reference
 for a Russia extract.
 
@@ -596,7 +600,9 @@ taiwan-topo/
 │   └── Nikko-Oze/guide-en.md                   # Region guide prose (en)
 ├── hgt/
 │   └── nikko_oze_hgtmix.zip                   # Elevation data
+├── suites/batches.mk                          # + nikko_oze in WORLD_REGIONS, NIKKO_OZE_SUITES
 ├── suites/nikko_oze/
+│   ├── region.mk                              # What the region's suites share
 │   ├── nikko_oze.mk                           # Base suite
 │   ├── nikko_oze_bc_dem.mk                    # Garmin native
 │   └── nikko_oze_bc_dem_en.mk                 # Garmin English
@@ -648,7 +654,7 @@ added Nikko Oze region
 
 4. **Mirror sync issues**: Run `./tools/check-mirrors.py -S region_lower` to diagnose sync problems.
 
-5. **`osmconvert Error: unknown file format`**: The downloaded `.osm.pbf` is actually an HTML error page (typically ~162 bytes). The root cause is a wrong `EXTRACT_URL` — the server returned a 404 page instead of the actual PBF. Verify the URL manually: open `$(EXTRACT_URL)/$(EXTRACT_FILE).osm.pbf` in a browser. Common fix: set `EXTRACT_URL := https://download.geofabrik.de/<continent>` in the suite `.mk` files, and choose a valid sub-region extract name.
+5. **`osmconvert Error: unknown file format`**: The downloaded `.osm.pbf` is actually an HTML error page (typically ~162 bytes). The root cause is a wrong `EXTRACT_URL` — the server returned a 404 page instead of the actual PBF. Verify the URL manually: open `$(EXTRACT_URL)/$(EXTRACT_FILE).osm.pbf` in a browser. Common fix: set `EXTRACT_URL := https://download.geofabrik.de/<continent>` in the region's `region.mk`, and choose a valid sub-region extract name.
 
 6. **Missing elevation PBF files (`curl` downloads 162 bytes)**: The elevation files don't exist on the server for new regions. Generate them from HGT data and place them in `download/osm_elevations/` and `download/osm_elevations/marker/`, then create `.md5` checksums with `md5sum`. See Step 3.
 
