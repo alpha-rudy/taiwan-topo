@@ -60,7 +60,7 @@ elif [ "${TARGET}" == "daily" ]; then
     upload_r2 drops/
     echo "Completed with daily drop."
 elif [ "${TARGET}" == "world" ]; then
-    # the regions WORLD_REGIONS lists in suites/batches.mk, in that order
+    # every overseas region, in the order suites/batches.mk lists them
     REGIONS=$(./tools/docker-make -s print-WORLD_REGIONS | sed -n 's/^WORLD_REGIONS=//p')
     [ -n "${REGIONS}" ]
     for i in ${REGIONS}; do

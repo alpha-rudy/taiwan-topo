@@ -18,14 +18,12 @@ TAIPEI_SUITES := taipei taipei_bc
 taipei_suites:
 	set -e; $(foreach suite,$(TAIPEI_SUITES),$(MAKE) BUILD_DIR=$(ROOT_DIR)/build-taipei SUITE=$(suite) all;)
 
-# The overseas regions, each installed into install-<region>
-OVERSEAS_REGIONS := annapurna alps_core alps_western alps_eastern alps_fareast \
-                    elbrus fujisan kashmir kumano nikko_oze yakushima shikoku \
-                    kita_alps chuo_alps minami_alps moscow saint_petersburg \
-                    hong_kong jeju
-# The ones world_suites (docker/build.sh world) builds, in this order
+# The overseas regions, each installed into install-<region>. world_suites
+# (docker/build.sh world) builds them all, in this order.
 WORLD_REGIONS := annapurna alps_core alps_western alps_eastern alps_fareast \
-                 elbrus fujisan kashmir kumano nikko_oze
+                 elbrus fujisan kashmir kumano nikko_oze yakushima shikoku \
+                 kita_alps chuo_alps minami_alps moscow saint_petersburg \
+                 hong_kong jeju
 
 ANNAPURNA_SUITES := annapurna annapurna_bc_dem annapurna_bc_dem_en
 ALPS_CORE_SUITES := alps_core alps_core_bc_dem alps_core_bc_dem_en
@@ -47,4 +45,4 @@ SAINT_PETERSBURG_SUITES := saint_petersburg saint_petersburg_bc saint_petersburg
 HONG_KONG_SUITES := hong_kong hong_kong_bc_dem hong_kong_bc_dem_en
 JEJU_SUITES := jeju jeju_bc_dem jeju_bc_dem_en
 
-$(foreach r,$(OVERSEAS_REGIONS),$(eval $(call SUITE_BUILD,$r,$(call UPPER,$r)_SUITES,$(ROOT_DIR)/install-$r,$r)))
+$(foreach r,$(WORLD_REGIONS),$(eval $(call SUITE_BUILD,$r,$(call UPPER,$r)_SUITES,$(ROOT_DIR)/install-$r,$r)))

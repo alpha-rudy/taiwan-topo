@@ -68,18 +68,21 @@ RETIRED_MAPIDS = {
 
 def add_to_batches(text, region_lower, suites):
     """suites/batches.mk text with the region added: at the end of
-    OVERSEAS_REGIONS, and its <REGION>_SUITES after the last region's."""
+    WORLD_REGIONS, and its <REGION>_SUITES after the last region's (after the
+    whole assignment, continuation lines included)."""
     name = region_lower.upper() + "_SUITES"
-    if re.search(rf"^{name} :=", text, re.M):
+    if re.search(rf"^{name}\s*[:?+]?=", text, re.M):
         raise click.UsageError(f"{name} is already in suites/batches.mk")
-    world = re.search(r"^OVERSEAS_REGIONS :=(?:.*\\\n)*.*$", text, re.M)
+    world = re.search(r"^WORLD_REGIONS :=(?:.*\\\n)*.*$", text, re.M)
     block = world.group(0)
+    if region_lower in block.replace("\\\n", " ").split()[2:]:
+        raise click.UsageError(f"{region_lower} is already in WORLD_REGIONS in suites/batches.mk")
     if len(block.split("\n")[-1]) + 1 + len(region_lower) <= 77:
         block += " " + region_lower
     else:
-        block += " \\\n" + " " * len("OVERSEAS_REGIONS := ") + region_lower
+        block += " \\\n" + " " * len("WORLD_REGIONS := ") + region_lower
     text = text[:world.start()] + block + text[world.end():]
-    last = list(re.finditer(r"^[A-Z0-9_]+_SUITES := .*$", text, re.M))[-1]
+    last = list(re.finditer(r"^[A-Z0-9_]+_SUITES\s*[:?+]?=(?:.*\\\n)*.*$", text, re.M))[-1]
     return text[:last.end()] + f"\n{name} := {' '.join(suites)}" + text[last.end():]
 
 
@@ -324,11 +327,11 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
     
     print()
     
-    # Create directory
+    # The region's directory, created when the files are written: after every
+    # check has passed
     suite_dir = f"suites/{region_lower}"
-    
-    if not dry_run:
-        os.makedirs(suite_dir, exist_ok=True)
+    if os.path.exists(suite_dir):
+        raise click.UsageError(f"{suite_dir}/ already exists; this adds new regions only")
     
     # Generate suite files
     files_to_create = {}
@@ -392,7 +395,7 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
         bc = "_bc" if no_elevation else "_bc_dem"
         print(f"✓ Suite created successfully!")
         print(f"\nNext steps (no Makefile change needed: mk/suite.mk loads every suites/*/*.mk):")
-        print(f"  1. Added to suites/batches.mk: {region_lower} in OVERSEAS_REGIONS ({region_lower}_suites) and")
+        print(f"  1. Added to suites/batches.mk: {region_lower} in WORLD_REGIONS (world_suites) and")
         print(f"     {region_lower.upper()}_SUITES := {region_lower} {region_lower}{bc} {region_lower}{bc}_en")
         if no_elevation:
             print(f"  2. No elevation data needed (no HGT / no contour PBFs).")
