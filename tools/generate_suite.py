@@ -2,16 +2,19 @@
 """
 Generate Makefile suite definitions for a new TOPO map region.
 
-This script creates the three suite .mk files for a new region, similar to:
+This script creates the suites/<region>/ files for a new region, similar to:
 - kumano_suites (Japan)
 - annapurna_suites (Nepal)
 - fujisan_suites (Japan)
 - kashmir_suites (India)
 
 It generates:
-1. Base mapsforge suite definition (.mk)
-2. Garmin DEM suite definition with native language (.mk)
-3. Garmin DEM suite definition with English (.mk)
+1. region.mk: what the region's suites share
+2. Base mapsforge suite definition (.mk)
+3. Garmin DEM suite definition with native language (.mk)
+4. Garmin DEM suite definition with English (.mk)
+and adds the region's batch to suites/batches.mk (WORLD_REGIONS and
+<REGION>_SUITES).
 
 Usage:
     python3 tools/generate_suite.py \
@@ -103,6 +106,23 @@ def find_next_mapid_pair(suites_dir="suites"):
     raise ValueError("No available MAPID pair in 0x1001-0x10FF / 0x2001-0x20FF range")
 
 
+def create_region_mk(region, region_lower, dem_name, lang, extract_file,
+                     left, right, bottom, top, no_elevation=False):
+    """Create suites/<region>/region.mk: the settings all the region's suites share."""
+    dem_name_line = "" if no_elevation else f"DEM_NAME := {dem_name}\n"
+    elevation_line = "" if no_elevation else f"ELEVATION_FILE = ele_{region_lower}_10_100_500.pbf\n"
+    return f"""# {region_lower}: the settings all its suites share (loaded before the suite's own file)
+REGION := {region}
+{dem_name_line}READING_LANG := {lang}
+{elevation_line}EXTRACT_FILE := {extract_file}
+BOUNDING_BOX := true
+LEFT := {left}
+RIGHT := {right}
+BOTTOM := {bottom}
+TOP := {top}
+"""
+
+
 def create_base_suite_mk(region, region_lower, dem_name, lang, code_page, extract_file,
                          left, right, bottom, top, no_elevation=False, landsea=False,
                          name_zh="", name_en=""):
@@ -118,19 +138,14 @@ def create_base_suite_mk(region, region_lower, dem_name, lang, code_page, extrac
         elevation_lines = ""
         hgt_lines = ""
         targets = "styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip locus_map"
-        dem_name_line = ""
         name_mapsforge = "OSM_$(REGION)_TOPO_Rudy"
     else:
-        elevation_lines = (
-            f"ELEVATION_FILE = ele_{region_lower}_10_100_500.pbf\n"
-            f"ELEVATION_MIX_FILE = ele_{region_lower}_10_100_500_mix.pbf\n"
-        )
+        elevation_lines = f"ELEVATION_MIX_FILE = ele_{region_lower}_10_100_500_mix.pbf\n"
         hgt_lines = (
             f"HGT := $(ROOT_DIR)/hgt/{region_lower}_hgtmix.zip\n"
             f"GTS_STYLE = $(HS_STYLE)\n"
         )
         targets = "styles mapsforge_zip poi_zip poi_v2_zip locus_poi_zip gts_all carto_all locus_map"
-        dem_name_line = f"DEM_NAME := {dem_name}\n"
         name_mapsforge = "$(DEM_NAME)_OSM_$(REGION)_TOPO_Rudy"
     kind = "mapsforge build, no contours / no DEM" if no_elevation else "mapsforge build"
     landsea_lines = ""
@@ -141,23 +156,13 @@ def create_base_suite_mk(region, region_lower, dem_name, lang, code_page, extrac
             "LANDSEA := true\n"
         )
     return f"""# Suite: {region_lower} - {region} {kind}
-ifeq ($(SUITE),{region_lower})
-REGION := {region}
 REGION_NAME_ZH := {name_zh}
 REGION_NAME_EN := {name_en}
-{dem_name_line}READING_LANG := {lang}
 MAP_LANG := zh
 CODE_PAGE := {code_page}
-{elevation_lines}EXTRACT_FILE := {extract_file}
-BOUNDING_BOX := true
-LEFT := {left}
-RIGHT := {right}
-BOTTOM := {bottom}
-TOP := {top}
-NAME_MAPSFORGE := {name_mapsforge}
+{elevation_lines}NAME_MAPSFORGE := {name_mapsforge}
 NAME_CARTO := $(REGION)_carto
 {hgt_lines}{landsea_lines}TARGETS := {targets}
-endif
 """
 
 
@@ -172,26 +177,14 @@ def create_garmin_dem_suite_mk(region, region_lower, dem_name, lang, code_page, 
     mapid_hex = f"{mapid:04x}"
     suite = f"{region_lower}_bc" if no_elevation else f"{region_lower}_bc_dem"
     desc = "basecamp style, no DEM" if no_elevation else "basecamp style with DEM"
-    elevation_line = "" if no_elevation else f"ELEVATION_FILE = ele_{region_lower}_10_100_500.pbf\n"
     gmapdem_line = "" if no_elevation else f"GMAPDEM := $(ROOT_DIR)/hgt/{region_lower}_hgtmix.zip\n"
-    dem_name_line = "" if no_elevation else f"DEM_NAME := {dem_name}\n"
     style_name = "camp" if no_elevation else "camp3D"
     return f"""# Suite: {suite} - {region} {desc}
-ifeq ($(SUITE),{suite})
-REGION := {region}
-{dem_name_line}READING_LANG := {lang}
 MAP_LANG := zh
 CODE_PAGE := {code_page}
-{elevation_line}EXTRACT_FILE := {extract_file}
-BOUNDING_BOX := true
-LEFT := {left}
-RIGHT := {right}
-BOTTOM := {bottom}
-TOP := {top}
 STYLE_NAME := {style_name}
 {gmapdem_line}MAPID_HEX := {mapid_hex}
 TARGETS := gmapsupp_zip gmap nsis
-endif
 """
 
 
@@ -201,26 +194,14 @@ def create_garmin_dem_english_suite_mk(region, region_lower, dem_name, lang, ext
     mapid_hex = f"{mapid:04x}"
     suite = f"{region_lower}_bc_en" if no_elevation else f"{region_lower}_bc_dem_en"
     desc = "basecamp style, no DEM (English)" if no_elevation else "basecamp style with DEM (English)"
-    elevation_line = "" if no_elevation else f"ELEVATION_FILE = ele_{region_lower}_10_100_500.pbf\n"
     gmapdem_line = "" if no_elevation else f"GMAPDEM := $(ROOT_DIR)/hgt/{region_lower}_hgtmix.zip\n"
-    dem_name_line = "" if no_elevation else f"DEM_NAME := {dem_name}\n"
     style_name = "camp" if no_elevation else "camp3D"
     return f"""# Suite: {suite} - {region} {desc}
-ifeq ($(SUITE),{suite})
-REGION := {region}
-{dem_name_line}READING_LANG := {lang}
 MAP_LANG := en
 CODE_PAGE := 1252
-{elevation_line}EXTRACT_FILE := {extract_file}
-BOUNDING_BOX := true
-LEFT := {left}
-RIGHT := {right}
-BOTTOM := {bottom}
-TOP := {top}
 STYLE_NAME := {style_name}
 {gmapdem_line}MAPID_HEX := {mapid_hex}
 TARGETS := gmapsupp_zip gmap nsis
-endif
 """
 
 
@@ -338,6 +319,11 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
 
     bc_suffix = "_bc" if no_elevation else "_bc_dem"
 
+    # What the region's suites share
+    files_to_create[f"{suite_dir}/region.mk"] = create_region_mk(
+        region, region_lower, dem_name, lang, extract_file, left, right, bottom, top,
+        no_elevation=no_elevation)
+
     # Base mapsforge suite
     base_mk = create_base_suite_mk(region, region_lower, dem_name, lang, code_page,
                                    extract_file, left, right, bottom, top,
@@ -390,7 +376,7 @@ def main(region, region_lower, name_zh, name_en, dem_name, lang, extract_file, l
     else:
         bc = "_bc" if no_elevation else "_bc_dem"
         print(f"✓ Suite created successfully!")
-        print(f"\nNext steps (no Makefile change needed: mk/suite.mk loads every suites/*/*.mk):")
+        print(f"\nNext steps (no Makefile change needed: SUITE=<suite> loads region.mk and the suite file):")
         print(f"  1. Added to suites/batches.mk: {region_lower} in WORLD_REGIONS (world_suites) and")
         print(f"     {region_lower.upper()}_SUITES := {region_lower} {region_lower}{bc} {region_lower}{bc}_en")
         if no_elevation:
