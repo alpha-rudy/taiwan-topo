@@ -264,7 +264,7 @@ local landcover_theme = {
         ["construction"]=true, ["farm"]=true, ["farmland"]=true, ["farmyard"]=true,
         ["forest"]=true, ["grass"]=true, ["greenfield"]=true, ["industrial"]=true,
         ["landfill"]=true, ["meadow"]=true, ["orchard"]=true, ["quarry"]=true, ["railway"]=true,
-        ["military"]=true, ["recreation_ground"]=true, ["residential"]=true, ["retail"]=true,
+        ["recreation_ground"]=true, ["residential"]=true, ["retail"]=true,
         ["village_green"]=true, ["vineyard"]=true, ["wood"]=true
     },
     ["natural"] = {
@@ -347,7 +347,7 @@ end
 local landcover_attr_keys = {
     "landuse", "natural", "leisure", "amenity", "aeroway", "tourism", "power", "sport",
     "historic", "man_made", "shop", "railway", "information", "piste:type", "emergency", "wood",
-    "leaf_type", "access", "boundary", "military"
+    "leaf_type", "access", "boundary"
 }
 
 -- open line features the theme draws (cliffs, gorges, pipelines, power lines,
@@ -781,6 +781,25 @@ function way_function()
         return
     end
 
+    -- military areas, in the theme's borders overlay (off by default): landuse=
+    -- military without a military tag, and a military tag (airfield, barracks,
+    -- naval base) without a landuse, each from its own tag mapping zoom. A
+    -- feature of their own, so that a campus also tagged landuse=military keeps
+    -- the zoom it would have without it.
+    if IsClosed() or IsMultiPolygon() then
+        local lu = way_canon.landuse[Find("landuse")]
+        local mil = way_canon.military[Find("military")]
+        local mz = nil
+        if lu == "military" and mil == nil then mz = way_mapping.landuse[Find("landuse")]
+        elseif lu == nil and mil ~= nil then mz = way_mapping.military[Find("military")] end
+        if mz ~= nil then
+            Layer("landcover", true)
+            if lu ~= nil then Attribute("landuse", lu) end
+            if mil ~= nil then Attribute("military", mil) end
+            MinZoom(mz - 1)
+        end
+    end
+
     -- land use and land cover areas the theme fills, and buildings
     if IsClosed() or IsMultiPolygon() then
         local lz = nil   -- earliest zoom-appear of a key the theme fills
@@ -801,7 +820,8 @@ function way_function()
             Layer("landcover", true)
             for _, k in ipairs(landcover_attr_keys) do
                 local cv = way_canon[k] and way_canon[k][Find(k)]
-                if cv ~= nil then Attribute(k, cv) end
+                -- landuse=military is drawn from its own feature (above)
+                if cv ~= nil and not (k == "landuse" and cv == "military") then Attribute(k, cv) end
             end
             if bv ~= nil then Attribute("building", bv) end
             if hz ~= nil then
