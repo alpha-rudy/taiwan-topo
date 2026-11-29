@@ -66,20 +66,11 @@ PMTILES_ATTRIBUTION := <a href="https://www.openstreetmap.org/copyright">OpenStr
 PMTILES_SCHEMA := 1
 PMTILES_SCHEMA_ALLOW ?=
 PMTILES_LAST_RELEASE ?= https://rudymap.tw/
-PMTILES_SCHEMA_STAMP := $(BUILD_DIR)/.pmtiles-schema-$(PMTILES_SCHEMA)
-$(PMTILES_SCHEMA_STAMP):
-	mkdir -p $(BUILD_DIR)
-	rm -f $(BUILD_DIR)/.pmtiles-schema-*
-	touch $@
+PMTILES_SCHEMA_STAMP := $(call stamp,$(BUILD_DIR)/.stamps/pmtiles-schema,$(PMTILES_SCHEMA))
 # The attribution is written into the archive's metadata: a changed credit (a
 # suite's DEM_CREDIT) rebuilds the archive, as a changed schema code does. The
 # stamp is per region, in case regions share a BUILD_DIR.
-PMTILES_ATTRIBUTION_HASH := $(shell printf '%s' '$(PMTILES_ATTRIBUTION)' | (sha256sum 2>/dev/null || shasum -a 256) | cut -c1-12)
-PMTILES_ATTRIBUTION_STAMP := $(BUILD_DIR)/.pmtiles-attribution-$(REGION_LOWER)-$(PMTILES_ATTRIBUTION_HASH)
-$(PMTILES_ATTRIBUTION_STAMP):
-	mkdir -p $(BUILD_DIR)
-	rm -f $(BUILD_DIR)/.pmtiles-attribution-$(REGION_LOWER)-*
-	touch $@
+PMTILES_ATTRIBUTION_STAMP := $(call stamp,$(BUILD_DIR)/.stamps/pmtiles-attribution-$(REGION_LOWER),$(PMTILES_ATTRIBUTION))
 # The check reads the styles but is not a prerequisite: a style change alone does
 # not rebuild the archive.
 $(PMTILES): $(MAPSFORGE_PBF) $(PMTILES_CONFIG) $(PMTILES_PROCESS) $(TAG_MAPPING) $(TOOLS_DIR)/route-labels.py $(TOOLS_DIR)/split-long-ways.py $(TOOLS_DIR)/pbf_utils.py $(TOOLS_DIR)/pmtiles-merge-buildings.py $(PMTILES_DEM) \

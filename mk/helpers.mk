@@ -16,3 +16,13 @@ LOG_STEP = date +'DS: %H:%M:%S $(@F)'
 # $(call hash,"$(A)" "$(B)"). For file names that change with their inputs.
 SHA256 := $(if $(shell command -v sha256sum 2>/dev/null),sha256sum,shasum -a 256)
 hash = $(shell printf '%s\n' $1 | $(SHA256) | cut -c1-12)
+
+# $(call stamp,<dir>,<value>): a file in <dir> whose name changes with <value>.
+# A target that lists it as a prerequisite is rebuilt when <value> changes, for
+# a value no input file carries (VERSION, a code, a credit). Give each value a
+# <dir> of its own: making a stamp removes the older ones in its <dir>.
+stamp = $1/$(call hash,'$(subst ','\'',$2)').stamp
+%.stamp:
+	mkdir -p $(@D)
+	rm -f $(@D)/*.stamp
+	touch $@

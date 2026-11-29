@@ -97,15 +97,9 @@ $(REGION_EXTRACT)-sed.osm.pbf: $(REGION_EXTRACT)_name.osm.pbf osm_scripts/proces
 # Version stamp: $(META) substitutes VERSION into meta.osm but its only real
 # prerequisite (meta/meta.osm) never changes day-to-day, so without this the
 # incremental build would keep baking in a stale VERSION once download/extracts
-# persists past midnight. The stamp filename embeds VERSION, so it's naturally
-# out-of-date exactly once per day; the rm -f prunes yesterday's stamp(s).
-VERSION_STAMP := $(EXTRACT_DIR)/.version-$(VERSION)
-
-$(VERSION_STAMP):
-	$(LOG_STEP)
-	mkdir -p $(dir $@)
-	rm -f $(EXTRACT_DIR)/.version-*
-	touch $@
+# persists past midnight. The stamp changes with VERSION, so it is out of date
+# exactly once per day (see stamp in mk/helpers.mk).
+VERSION_STAMP := $(call stamp,$(EXTRACT_DIR)/.stamps/version,$(VERSION))
 
 .PHONY: meta
 meta: $(META)
