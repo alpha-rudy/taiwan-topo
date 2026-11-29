@@ -1329,9 +1329,10 @@ class PmtilesExportSpec:
                 return True
             if any(k in ("safety_rope", "ladder", "rungs", "via_ferrata_flag") for k in clean):
                 return True
-            # air-raid shelters: process.lua's own branch, not a POI table
+            # air-raid shelters: process.lua's own branch, not a POI table; it
+            # exports the capacity classes the tag mapping keeps
             if clean.get("amenity") == "air_defense_shelter":
-                return True
+                return tags.get("cap") in self.tm_pois.get("cap", set())
             for tbl in (self.hiking_poi, self.generic_poi, self.generic_area_poi):
                 for k, v in clean.items():
                     if v in tbl.get(k, set()) and (v in self.tm_pois.get(k, set()) or v in self.tm_ways.get(k, set())):
@@ -1342,8 +1343,12 @@ class PmtilesExportSpec:
                 return True
             if "building" in clean:
                 return True
-            # military areas: process.lua's own feature, not the land cover table
-            if clean.get("landuse") == "military" or "military" in clean:
+            # military areas: process.lua's own feature, not the land cover table;
+            # the theme's two rules: landuse=military without a military tag, or a
+            # kept military value without a landuse
+            if clean.get("landuse") == "military" and "military" not in clean:
+                return True
+            if "landuse" not in clean and clean.get("military") in self.tm_ways.get("military", set()):
                 return True
             for k, v in clean.items():
                 if v in self.landcover.get(k, set()) and v in self.tm_ways.get(k, set()):
