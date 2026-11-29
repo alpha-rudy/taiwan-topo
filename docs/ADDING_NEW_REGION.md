@@ -175,7 +175,10 @@ Foreign-pair regions (sorted by `N`):
 ### Reserved / do-not-reuse values
 
 These Taiwan-area ids squat the `0x10xx` / `0x20xx` space and are skipped by the
-pair allocator — never assign them to a foreign region:
+pair allocator — never assign them to a foreign region. Ids of suites since
+removed (`0x2011`–`0x2013`, `0x2313`, the SRTM3 suites) are listed in
+`RETIRED_MAPIDS` in `tools/generate_suite.py`, so the allocator keeps skipping
+them:
 
 - `0x1007` + `0x2007` — taiwan English variants (`taiwan_bc_dem_en`,
   `taiwan_bw_en`), occupying foreign slot `N=7`.
