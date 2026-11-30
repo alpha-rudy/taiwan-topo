@@ -49,16 +49,28 @@ def main():
     # scans all of it (~30 ms a tile in Taiwan's), and this process runs them
     # one at a time. Update by rowid.
     rows = db.execute("SELECT rowid, zoom_level, tile_column, tile_row, tile_data FROM tiles").fetchall()
+    # Encode each distinct PNG once, and store the WebP under every tile that
+    # had it: 5039 of Taiwan's 5913 tiles are the same all-sea tile.
+    by_png = {}
+    for row in rows:
+        by_png.setdefault(row[4], []).append(row[0])
+    same = {rowids[0]: rowids for rowids in by_png.values()}
+    distinct = [row for row in rows if row[0] in same]
+
+    def store(tile_data, rowid):
+        db.executemany("UPDATE tiles SET tile_data = ? WHERE rowid = ?",
+                       [(tile_data, r) for r in same[rowid]])
+
     workers = max(1, int(os.environ.get("DEM_WORKERS") or os.cpu_count() or 1))
-    workers = min(workers, len(rows)) if rows else 1
+    workers = min(workers, len(distinct)) if distinct else 1
     try:
         if workers > 1:
             with multiprocessing.Pool(processes=workers) as pool:
-                for tile_data, rowid in pool.imap_unordered(_reencode_tile, rows, chunksize=4):
-                    db.execute("UPDATE tiles SET tile_data = ? WHERE rowid = ?", (tile_data, rowid))
+                for tile_data, rowid in pool.imap_unordered(_reencode_tile, distinct, chunksize=4):
+                    store(tile_data, rowid)
         else:
-            for row in rows:
-                db.execute("UPDATE tiles SET tile_data = ? WHERE rowid = ?", _reencode_tile(row))
+            for row in distinct:
+                store(*_reencode_tile(row))
     except ValueError as err:
         db.close()
         sys.exit(str(err))
@@ -76,7 +88,7 @@ def main():
     db.commit()
     db.execute("VACUUM")
     db.close()
-    print(f"DEM: {len(rows)} tiles re-encoded as Terrarium WebP")
+    print(f"DEM: {len(rows)} tiles ({len(distinct)} distinct) re-encoded as Terrarium WebP")
 
 
 if __name__ == "__main__":
