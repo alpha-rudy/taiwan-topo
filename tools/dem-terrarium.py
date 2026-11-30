@@ -43,7 +43,11 @@ def _reencode_tile(row):
     out[..., 0] = metres >> 8
     out[..., 1] = metres & 255
     buf = io.BytesIO()
-    Image.fromarray(out, "RGB").save(buf, "WEBP", lossless=True, quality=100, method=6)
+    # Lossless at any method and quality: both only set how hard libwebp looks
+    # for a smaller file. Over every tile of Taiwan and Alps-Core, method 6
+    # took 20 and 12 times as long as method 4, for files 0.15% and 0.43%
+    # smaller.
+    Image.fromarray(out, "RGB").save(buf, "WEBP", lossless=True, quality=100, method=4)
     return buf.getvalue(), rowid
 
 
