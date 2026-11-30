@@ -27,7 +27,7 @@ from PIL import Image
 
 
 def _reencode_tile(row):
-    z, x, y, data = row
+    rowid, z, x, y, data = row
     rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(np.int64)
     tenths = rgb[..., 0] * 65536 + rgb[..., 1] * 256 + rgb[..., 2]   # (h + 10000) * 10
     if np.any(tenths % 10):
@@ -36,29 +36,29 @@ def _reencode_tile(row):
     out = np.stack([v >> 8, v & 255, np.zeros_like(v)], -1).astype(np.uint8)
     buf = io.BytesIO()
     Image.fromarray(out, "RGB").save(buf, "WEBP", lossless=True, quality=100, method=6)
-    return buf.getvalue(), z, x, y
+    return buf.getvalue(), rowid
 
 
 def main():
     db = sqlite3.connect(sys.argv[1])
-    rows = db.execute("SELECT zoom_level, tile_column, tile_row, tile_data FROM tiles").fetchall()
+    # A scratch file that dem-build.sh deletes once converted: no rollback
+    # journal, no syncs.
+    db.execute("PRAGMA journal_mode=OFF")
+    db.execute("PRAGMA synchronous=OFF")
+    # rio rgbify's tiles table has no index, so an UPDATE by zoom/column/row
+    # scans all of it (~30 ms a tile in Taiwan's), and this process runs them
+    # one at a time. Update by rowid.
+    rows = db.execute("SELECT rowid, zoom_level, tile_column, tile_row, tile_data FROM tiles").fetchall()
     workers = max(1, int(os.environ.get("DEM_WORKERS") or os.cpu_count() or 1))
     workers = min(workers, len(rows)) if rows else 1
     try:
         if workers > 1:
             with multiprocessing.Pool(processes=workers) as pool:
-                for tile_data, z, x, y in pool.imap(_reencode_tile, rows, chunksize=4):
-                    db.execute(
-                        "UPDATE tiles SET tile_data = ? WHERE zoom_level = ? AND tile_column = ? AND tile_row = ?",
-                        (tile_data, z, x, y),
-                    )
+                for tile_data, rowid in pool.imap_unordered(_reencode_tile, rows, chunksize=4):
+                    db.execute("UPDATE tiles SET tile_data = ? WHERE rowid = ?", (tile_data, rowid))
         else:
             for row in rows:
-                tile_data, z, x, y = _reencode_tile(row)
-                db.execute(
-                    "UPDATE tiles SET tile_data = ? WHERE zoom_level = ? AND tile_column = ? AND tile_row = ?",
-                    (tile_data, z, x, y),
-                )
+                db.execute("UPDATE tiles SET tile_data = ? WHERE rowid = ?", _reencode_tile(row))
     except ValueError as err:
         db.close()
         sys.exit(str(err))
