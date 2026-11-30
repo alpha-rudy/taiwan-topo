@@ -28,12 +28,20 @@ from PIL import Image
 
 def _reencode_tile(row):
     rowid, z, x, y, data = row
-    rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(np.int64)
-    tenths = rgb[..., 0] * 65536 + rgb[..., 1] * 256 + rgb[..., 2]   # (h + 10000) * 10
-    if np.any(tenths % 10):
+    rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB"))
+    # int32, in place where it can: with every core converting at once, the
+    # int64 temporaries of a 512 px tile miss the CPU caches, and decoding and
+    # converting a tile took ~90 ms instead of ~10 ms alone (int32: ~20 ms).
+    tenths = rgb[..., 0].astype(np.int32) << 16   # (h + 10000) * 10
+    tenths |= rgb[..., 1].astype(np.int32) << 8
+    tenths |= rgb[..., 2]
+    metres, rest = np.divmod(tenths, 10)
+    if rest.any():
         raise ValueError(f"tile {z}/{x}/{y} has elevations that are not whole metres")
-    v = tenths // 10 - 10000 + 32768
-    out = np.stack([v >> 8, v & 255, np.zeros_like(v)], -1).astype(np.uint8)
+    metres += 32768 - 10000                       # h + 32768
+    out = np.zeros(rgb.shape, np.uint8)
+    out[..., 0] = metres >> 8
+    out[..., 1] = metres & 255
     buf = io.BytesIO()
     Image.fromarray(out, "RGB").save(buf, "WEBP", lossless=True, quality=100, method=6)
     return buf.getvalue(), rowid
