@@ -85,8 +85,11 @@ def main():
         ("bounds", f"{w:.6f},{s:.6f},{e:.6f},{n:.6f}"),
         ("center", f"{(w + e) / 2:.6f},{(s + n) / 2:.6f},{min_z}"),
     ])
+    # go-pmtiles convert reads the tiles back one at a time by zoom/column/row.
+    # Without an index each read scans the table; VACUUM only made those scans
+    # cheaper, by packing the table. Add the index the MBTiles spec suggests.
+    db.execute("CREATE UNIQUE INDEX IF NOT EXISTS tile_index ON tiles (zoom_level, tile_column, tile_row)")
     db.commit()
-    db.execute("VACUUM")
     db.close()
     print(f"DEM: {len(rows)} tiles ({len(distinct)} distinct) re-encoded as Terrarium WebP")
 
