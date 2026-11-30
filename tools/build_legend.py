@@ -822,10 +822,21 @@ def _synthesize_line_svg(
                 else:
                     sym_size = 10 if compact else 14
                     t_positions = (0.16, 0.33, 0.50, 0.67, 0.84)
+                # Mapsforge places a lineSymbol below-right of the line point (its
+                # top-left corner on the line, i.e. on the right of the way's
+                # direction) unless align-center="true" or position="center"
+                # centres it; dy moves it further to the right side.
+                a = r["attrs"]
+                centred = a.get("align-center") == "true" or a.get("position") == "center"
+                try:
+                    dy = float(a.get("dy", "0")) * sym_size / float(a.get("symbol-height", a.get("symbol-width", "20")))
+                except ValueError:
+                    dy = 0.0
+                ox, oy = (-sym_size / 2, -sym_size / 2) if centred else (0.0, 0.0)
                 for t in t_positions:
                     x, y, ang = _bezier_point_angle(p0, p1, p2, p3, t)
                     body.append(
-                        f'<image href="{uri}" x="{-sym_size / 2:.1f}" y="{-sym_size / 2:.1f}" '
+                        f'<image href="{uri}" x="{ox:.1f}" y="{oy + dy:.1f}" '
                         f'width="{sym_size}" height="{sym_size}" '
                         f'transform="translate({x:.1f},{y:.1f}) rotate({ang:.1f})"/>'
                     )
