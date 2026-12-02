@@ -464,6 +464,9 @@ legend_check:
 
 # Every region is published into the same remote directory, so only Taiwan's list
 # is plain md5sum.txt; the others carry the region, as <region>_topo.html does.
+# It lists every file install puts in INSTALL_DIR, subfolders included (one line
+# per file, path relative to INSTALL_DIR), so a mirror can tell from it what a
+# release holds and check what it copied with md5sum -c (#163).
 MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 
 .PHONY: install
@@ -508,8 +511,8 @@ install:
 	if [ -f $(PMTILES_STYLE_ZIP) ]; then python3 $(TOOLS_DIR)/generate_regions.py -o $(INSTALL_DIR)/rudymap_regions.json; fi
 	-cp $(BUILD_DIR)/legend.html $(BUILD_DIR)/legend_detail.pdf $(BUILD_DIR)/legend_compact.pdf $(BUILD_DIR)/legend_onepage.pdf $(INSTALL_DIR)
 	-cp -r $(BUILD_DIR)/legend_samples $(INSTALL_DIR)
-	cd $(INSTALL_DIR) && md5sum *.zip *.exe *.html *.xml > $(MD5SUM_FILE)
-	-cd $(INSTALL_DIR) && md5sum *.pmtiles >> $(MD5SUM_FILE)
+	cd $(INSTALL_DIR) && find . -type f ! -path ./$(MD5SUM_FILE) -print0 | LC_ALL=C sort -z | \
+		xargs -0 md5sum | $(SED_CMD) 's|  \./|  |' > $(MD5SUM_FILE)
 
 .PHONY: exps
 exps:
