@@ -16,8 +16,16 @@ export RCLONE_OPTS="--checksum --transfers 1 --checkers 1 --tpslimit 12 --low-le
 # reported and does not fail the build.
 upload_r2() {
     if rclone listremotes | grep -qx 'rudyr2:'; then
-        rclone copy ${RCLONE_OPTS} . "rudyr2:share-mapdata/$1" || echo "R2 upload to share-mapdata/$1 failed"
+        copy_list_last "rudyr2:share-mapdata/$1" || echo "R2 upload to share-mapdata/$1 failed"
     fi
+}
+
+# Copy the current directory with its md5sum list (md5sum.txt, <suite>_md5sum.txt)
+# last, so a mirror that sees the new list finds every file it names already
+# there; the list is not copied when the rest failed (#163).
+copy_list_last() {
+    rclone copy ${RCLONE_OPTS} --exclude '/*md5sum.txt' . "$1" &&
+        rclone copy ${RCLONE_OPTS} --include '/*md5sum.txt' . "$1"
 }
 
 date > log/mem_$(date +%d).log
@@ -39,7 +47,7 @@ if [[ "${TARGET}" == *"suites"* ]]; then
     ./tools/docker-make exps || echo make exps failed
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
-    rclone copy ${RCLONE_OPTS} . rudybox:Apps/share-mapdata/
+    copy_list_last rudybox:Apps/share-mapdata/
     upload_r2
     echo "Completed with weekly drop."
 elif [ "${TARGET}" == "daily" ]; then
@@ -47,14 +55,14 @@ elif [ "${TARGET}" == "daily" ]; then
     ./tools/docker-make exps || echo make exps failed
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
-    rclone copy ${RCLONE_OPTS} . rudybox:Apps/share-mapdata/drops/
+    copy_list_last rudybox:Apps/share-mapdata/drops/
     upload_r2 drops/
     echo "Completed with daily drop."
 elif [ "${TARGET}" == "world" ]; then
     for i in annapurna alps_core alps_western alps_eastern alps_fareast elbrus fujisan kashmir kumano nikko_oze; do
     	./tools/docker-make ${i}_suites
         cd install-${i}
-        rclone copy ${RCLONE_OPTS} . rudybox:Apps/share-mapdata/
+        copy_list_last rudybox:Apps/share-mapdata/
         upload_r2
 	cd ..
     done
