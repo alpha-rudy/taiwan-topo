@@ -511,7 +511,7 @@ install:
 	if [ -f $(PMTILES_STYLE_ZIP) ]; then python3 $(TOOLS_DIR)/generate_regions.py -o $(INSTALL_DIR)/rudymap_regions.json; fi
 	-cp $(BUILD_DIR)/legend.html $(BUILD_DIR)/legend_detail.pdf $(BUILD_DIR)/legend_compact.pdf $(BUILD_DIR)/legend_onepage.pdf $(INSTALL_DIR)
 	-cp -r $(BUILD_DIR)/legend_samples $(INSTALL_DIR)
-	cd $(INSTALL_DIR) && find . -type f ! -path ./$(MD5SUM_FILE) -print0 | LC_ALL=C sort -z | \
+	set -o pipefail; cd $(INSTALL_DIR) && find . -type f ! -path ./$(MD5SUM_FILE) -print0 | LC_ALL=C sort -z | \
 		xargs -0 md5sum | $(SED_CMD) 's|  \./|  |' > $(MD5SUM_FILE)
 
 .PHONY: exps
