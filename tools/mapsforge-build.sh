@@ -48,7 +48,10 @@ if [ "$PBF_WORKERS" -gt 8 ] 2>/dev/null; then
     PBF_WORKERS=8
 fi
 
-sh "$OSMOSIS_CMD" \
+# The osmosis 0.49.2 launcher takes JVM options from JAVA_OPTS only; the 0.48
+# one read JAVACMD_OPTIONS, which is what the callers set. Pass both on, with
+# JAVA_OPTS last so that a -Xmx in it wins.
+JAVA_OPTS="${JAVACMD_OPTIONS:-} ${JAVA_OPTS:-}" sh "$OSMOSIS_CMD" \
     --read-pbf-fast workers="$PBF_WORKERS" "$INPUT_PBF" \
     $OSMOSIS_BOUNDING \
     --buffer \

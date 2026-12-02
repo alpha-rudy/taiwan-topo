@@ -303,7 +303,9 @@ endef
 # $3 = input file (e.g., $(POI_EXTRACT).osm.pbf)
 # $4 = dependencies (e.g., $(POI_EXTRACT).osm.pbf $(POI_MAPPING))
 # $5 = mapping file (e.g., $(POI_MAPPING))
-# $6 = osmosis command (e.g., $(OSMOSIS_CMD) or $(OSMOSIS_POI_V2_CMD))
+# $6 = osmosis command (e.g., $(OSMOSIS_CMD) or $(OSMOSIS_POI_V2_CMD)); the heap
+#      goes in JAVACMD_OPTIONS for the 0.48 launcher and in JAVA_OPTS for the
+#      0.49.2 one
 # $7 = extra read options (e.g., $(OSMOSIS_BOUNDING) or empty)
 # $8 = java environment prefix (e.g., empty or JAVA_HOME=... PATH=...)
 # $9 = geo-tags mode ("true" or "false"; default "true")
@@ -319,6 +321,7 @@ $2: $4
 	trap 'rm -f "$$$$poi_tmp"' EXIT; \
 	rm -rf "$$@" "$$$$poi_tmp"; \
 	export JAVACMD_OPTIONS="-server -Xmx8G"; \
+	export JAVA_OPTS="$$$$JAVACMD_OPTIONS $$$${JAVA_OPTS:-}"; \
 	$8 sh $6 \
 		--read-pbf-fast workers=$$(MAPWRITER_THREADS) file="$3" \
 		$7 \
