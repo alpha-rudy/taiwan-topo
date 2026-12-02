@@ -20,11 +20,14 @@ upload_r2() {
     fi
 }
 
-# Copy the current directory with its md5sum list (md5sum.txt, <suite>_md5sum.txt)
-# last, so a mirror that sees the new list finds every file it names already
-# there; the list is not copied when the rest failed (#163).
+# Copy the current directory with its lists last, each after what it names: first
+# everything else, then each folder's files.json (rudymap_pmtiles_style/), then the
+# md5sum list (md5sum.txt, <suite>_md5sum.txt), which names the files.json too. A
+# mirror that sees a new list so finds every file it names already there; a list
+# is not copied when what comes before it failed (#163).
 copy_list_last() {
-    rclone copy ${RCLONE_OPTS} --exclude '/*md5sum.txt' . "$1" &&
+    rclone copy ${RCLONE_OPTS} --exclude '/*md5sum.txt' --exclude '/*/files.json' . "$1" &&
+        rclone copy ${RCLONE_OPTS} --include '/*/files.json' . "$1" &&
         rclone copy ${RCLONE_OPTS} --include '/*md5sum.txt' . "$1"
 }
 
