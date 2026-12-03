@@ -27,38 +27,58 @@ from PIL import Image
 
 
 def _reencode_tile(row):
-    z, x, y, data = row
-    rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(np.int64)
-    tenths = rgb[..., 0] * 65536 + rgb[..., 1] * 256 + rgb[..., 2]   # (h + 10000) * 10
-    if np.any(tenths % 10):
+    rowid, z, x, y, data = row
+    rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB"))
+    # int32, in place where it can: with every core converting at once, the
+    # int64 temporaries of a 512 px tile miss the CPU caches, and decoding and
+    # converting a tile took ~90 ms instead of ~10 ms alone (int32: ~20 ms).
+    tenths = rgb[..., 0].astype(np.int32) << 16   # (h + 10000) * 10
+    tenths |= rgb[..., 1].astype(np.int32) << 8
+    tenths |= rgb[..., 2]
+    metres, rest = np.divmod(tenths, 10)
+    if rest.any():
         raise ValueError(f"tile {z}/{x}/{y} has elevations that are not whole metres")
-    v = tenths // 10 - 10000 + 32768
-    out = np.stack([v >> 8, v & 255, np.zeros_like(v)], -1).astype(np.uint8)
+    metres += 32768 - 10000                       # h + 32768
+    out = np.zeros(rgb.shape, np.uint8)
+    out[..., 0] = metres >> 8
+    out[..., 1] = metres & 255
     buf = io.BytesIO()
     Image.fromarray(out, "RGB").save(buf, "WEBP", lossless=True, quality=100, method=6)
-    return buf.getvalue(), z, x, y
+    return buf.getvalue(), rowid
 
 
 def main():
     db = sqlite3.connect(sys.argv[1])
-    rows = db.execute("SELECT zoom_level, tile_column, tile_row, tile_data FROM tiles").fetchall()
+    # A scratch file that dem-build.sh deletes once converted: no rollback
+    # journal, no syncs.
+    db.execute("PRAGMA journal_mode=OFF")
+    db.execute("PRAGMA synchronous=OFF")
+    # rio rgbify's tiles table has no index, so an UPDATE by zoom/column/row
+    # scans all of it (~30 ms a tile in Taiwan's), and this process runs them
+    # one at a time. Update by rowid.
+    rows = db.execute("SELECT rowid, zoom_level, tile_column, tile_row, tile_data FROM tiles").fetchall()
+    # Encode each distinct PNG once, and store the WebP under every tile that
+    # had it: 5039 of Taiwan's 5913 tiles are the same all-sea tile.
+    by_png = {}
+    for row in rows:
+        by_png.setdefault(row[4], []).append(row[0])
+    same = {rowids[0]: rowids for rowids in by_png.values()}
+    distinct = [row for row in rows if row[0] in same]
+
+    def store(tile_data, rowid):
+        db.executemany("UPDATE tiles SET tile_data = ? WHERE rowid = ?",
+                       [(tile_data, r) for r in same[rowid]])
+
     workers = max(1, int(os.environ.get("DEM_WORKERS") or os.cpu_count() or 1))
-    workers = min(workers, len(rows)) if rows else 1
+    workers = min(workers, len(distinct)) if distinct else 1
     try:
         if workers > 1:
             with multiprocessing.Pool(processes=workers) as pool:
-                for tile_data, z, x, y in pool.imap(_reencode_tile, rows, chunksize=4):
-                    db.execute(
-                        "UPDATE tiles SET tile_data = ? WHERE zoom_level = ? AND tile_column = ? AND tile_row = ?",
-                        (tile_data, z, x, y),
-                    )
+                for tile_data, rowid in pool.imap_unordered(_reencode_tile, distinct, chunksize=4):
+                    store(tile_data, rowid)
         else:
-            for row in rows:
-                tile_data, z, x, y = _reencode_tile(row)
-                db.execute(
-                    "UPDATE tiles SET tile_data = ? WHERE zoom_level = ? AND tile_column = ? AND tile_row = ?",
-                    (tile_data, z, x, y),
-                )
+            for row in distinct:
+                store(*_reencode_tile(row))
     except ValueError as err:
         db.close()
         sys.exit(str(err))
@@ -73,10 +93,13 @@ def main():
         ("bounds", f"{w:.6f},{s:.6f},{e:.6f},{n:.6f}"),
         ("center", f"{(w + e) / 2:.6f},{(s + n) / 2:.6f},{min_z}"),
     ])
+    # go-pmtiles convert reads the tiles back one at a time by zoom/column/row.
+    # Without an index each read scans the table; VACUUM only made those scans
+    # cheaper, by packing the table. Add the index the MBTiles spec suggests.
+    db.execute("CREATE UNIQUE INDEX IF NOT EXISTS tile_index ON tiles (zoom_level, tile_column, tile_row)")
     db.commit()
-    db.execute("VACUUM")
     db.close()
-    print(f"DEM: {len(rows)} tiles re-encoded as Terrarium WebP")
+    print(f"DEM: {len(rows)} tiles ({len(distinct)} distinct) re-encoded as Terrarium WebP")
 
 
 if __name__ == "__main__":

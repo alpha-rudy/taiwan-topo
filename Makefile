@@ -234,8 +234,8 @@ DEM_MIN_ZOOM ?= 6
 # the size.
 DEM_MAX_ZOOM ?= 12
 # Built DEMs are kept here, outside BUILD_DIR (which every build wipes), keyed by
-# the content of their inputs, so a build only re-runs the ~50 min DEM pipeline
-# when the HGT, the DEM tools or the zoom range changed. Reusing the same file
+# the content of their inputs, so a build only re-runs the DEM pipeline when
+# the HGT, the DEM tools or the zoom range changed. Reusing the same file
 # also keeps its dem_version, so apps don't re-download an unchanged DEM.
 # Empty disables the cache.
 DEM_CACHE_DIR ?= $(DOWNLOAD_DIR)/dem-cache
