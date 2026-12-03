@@ -464,6 +464,9 @@ legend_check:
 
 # Every region is published into the same remote directory, so only Taiwan's list
 # is plain md5sum.txt; the others carry the region, as <region>_topo.html does.
+# It lists every file install puts in INSTALL_DIR, subfolders included (one line
+# per file, path relative to INSTALL_DIR), so a mirror can tell from it what a
+# release holds and check what it copied with md5sum -c (#163).
 MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 
 .PHONY: install
@@ -473,7 +476,10 @@ MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 # instead of hosting them. Its glyphs/ also gets the ranges a browser does not
 # draw with its own font (PMTILES_WEB_GLYPH_RANGES); the zip keeps Latin only.
 # Its files.json lists every file in it with size and MD5 (tools/folder-files.py),
-# for mirrors, which cannot list a directory on the sites they copy from.
+# for mirrors, which cannot list a directory on the sites they copy from. A folder
+# that could not be finished (glyphs, files.json) is left out of the release, as a
+# failed PMTiles build is: the copy already published stays whole, rather than new
+# files beside the old files.json (#163).
 # rudymap_regions.json lists every region's files and the shared themes and
 # styles (tools/generate_regions.py, read from the suites), published with
 # Taiwan's release, the one that builds the PMTiles style (only its build has
@@ -502,14 +508,18 @@ install:
 	-cp -r $(BUILD_DIR)/*.cpkg $(INSTALL_DIR)
 	-cp $(BUILD_DIR)/*.pmtiles $(INSTALL_DIR)
 	-cp $(BUILD_DIR)/dem/*.pmtiles $(INSTALL_DIR)
-	-[ -f $(PMTILES_STYLE_ZIP) ] && cp -r $(BUILD_DIR)/pmtiles_style $(INSTALL_DIR)/rudymap_pmtiles_style && \
+	if [ -f $(PMTILES_STYLE_ZIP) ]; then \
+		{ cp -r $(BUILD_DIR)/pmtiles_style $(INSTALL_DIR)/rudymap_pmtiles_style && \
 		python3 $(TOOLS_DIR)/pmtiles-web-glyphs.py $(INSTALL_DIR)/rudymap_pmtiles_style/glyphs $(GLYPHS_DIR) $(PMTILES_WEB_GLYPH_RANGES) && \
-		python3 $(TOOLS_DIR)/folder-files.py $(INSTALL_DIR)/rudymap_pmtiles_style
+		python3 $(TOOLS_DIR)/folder-files.py $(INSTALL_DIR)/rudymap_pmtiles_style; } || \
+		{ echo "rudymap_pmtiles_style/ left out of this release"; rm -rf $(INSTALL_DIR)/rudymap_pmtiles_style; }; \
+	fi
 	if [ -f $(PMTILES_STYLE_ZIP) ]; then python3 $(TOOLS_DIR)/generate_regions.py -o $(INSTALL_DIR)/rudymap_regions.json; fi
 	-cp $(BUILD_DIR)/legend.html $(BUILD_DIR)/legend_detail.pdf $(BUILD_DIR)/legend_compact.pdf $(BUILD_DIR)/legend_onepage.pdf $(INSTALL_DIR)
 	-cp -r $(BUILD_DIR)/legend_samples $(INSTALL_DIR)
-	cd $(INSTALL_DIR) && md5sum *.zip *.exe *.html *.xml > $(MD5SUM_FILE)
-	-cd $(INSTALL_DIR) && md5sum *.pmtiles >> $(MD5SUM_FILE)
+	set -o pipefail; cd $(INSTALL_DIR) && find . -type f ! -path ./$(MD5SUM_FILE) ! -path ./$(MD5SUM_FILE).tmp -print0 | \
+		LC_ALL=C sort -z | xargs -0r md5sum | $(SED_CMD) 's|  \./|  |' > $(MD5SUM_FILE).tmp && \
+		mv $(MD5SUM_FILE).tmp $(MD5SUM_FILE)
 
 .PHONY: exps
 exps:
