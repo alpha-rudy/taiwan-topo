@@ -475,6 +475,9 @@ MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 # sprites from there through the balancer, the way it reads the archives,
 # instead of hosting them. Its glyphs/ also gets the ranges a browser does not
 # draw with its own font (PMTILES_WEB_GLYPH_RANGES); the zip keeps Latin only.
+# Its styles name the glyphs, sprites and archives by absolute URLs under the
+# balancer (PMTILES_WEB_BASE, tools/pmtiles-web-style.py), so a page can load
+# style.json as it is; the zip keeps relative paths, for apps.
 # Its files.json lists every file in it with size and MD5 (tools/folder-files.py),
 # for mirrors, which cannot list a directory on the sites they copy from. A folder
 # that could not be finished (glyphs, files.json) is left out of the release, as a
@@ -511,6 +514,7 @@ install:
 	if [ -f $(PMTILES_STYLE_ZIP) ]; then \
 		{ cp -r $(BUILD_DIR)/pmtiles_style $(INSTALL_DIR)/rudymap_pmtiles_style && \
 		python3 $(TOOLS_DIR)/pmtiles-web-glyphs.py $(INSTALL_DIR)/rudymap_pmtiles_style/glyphs $(GLYPHS_DIR) $(PMTILES_WEB_GLYPH_RANGES) && \
+		python3 $(TOOLS_DIR)/pmtiles-web-style.py $(INSTALL_DIR)/rudymap_pmtiles_style $(PMTILES_WEB_BASE) && \
 		python3 $(TOOLS_DIR)/folder-files.py $(INSTALL_DIR)/rudymap_pmtiles_style; } || \
 		{ echo "rudymap_pmtiles_style/ left out of this release"; rm -rf $(INSTALL_DIR)/rudymap_pmtiles_style; }; \
 	fi
@@ -1377,6 +1381,7 @@ $(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_style/moiosm
 PMTILES_STYLE_ZIP := $(BUILD_DIR)/rudymap_pmtiles_style.zip
 PMTILES_STYLE_GLYPH_RANGES := 0-255
 PMTILES_WEB_GLYPH_RANGES := $(ROOT_DIR)/styles/pmtiles_style/web-glyph-ranges.txt
+PMTILES_WEB_BASE := https://rudymap.tw/v1
 .PHONY: pmtiles_style_zip
 pmtiles_style_zip: $(PMTILES_STYLE_ZIP)
 $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE_PAPER) $(GLYPHS) \
