@@ -13,8 +13,9 @@ absolute URLs under BASE (the balancer's /v1):
 
 Only the folder install publishes is changed; the style zip keeps relative
 paths, for an app that unpacks it beside the archives. A reference that is
-neither absolute nor one of the above stops the run before any file is
-written: a style the page cannot load is worse than no folder.
+neither absolute nor one of the above (a relative tiles, video urls or
+GeoJSON data URL) stops the run before any file is written: a style the page
+cannot load is worse than no folder.
 
 Usage: pmtiles-web-style.py STYLE_DIR BASE
 """
@@ -47,8 +48,12 @@ def rewrite(style, folder_url, base):
             source["url"] = "pmtiles://" + base + "/" + url[len("pmtiles://"):]
         elif url and not ABSOLUTE.match(url):
             bad.append("%s url %s" % (name, url))
-        for key in ("tiles", "data"):
+        # tiles and a video's urls are lists of URLs; GeoJSON data is a URL only
+        # when it is a string (inline GeoJSON is an object, left as it is)
+        for key in ("tiles", "urls", "data"):
             values = source.get(key)
+            if key == "data" and not isinstance(values, str):
+                continue
             values = [values] if isinstance(values, str) else values or []
             bad += ["%s %s %s" % (name, key, v) for v in values
                     if isinstance(v, str) and not ABSOLUTE.match(v)]
@@ -60,6 +65,8 @@ def main(argv):
         sys.exit(__doc__)
     style_dir, base = argv
     base = base.rstrip("/")
+    if not re.match(r"^https?://[^/]+", base):
+        sys.exit("BASE must be an absolute http(s) URL with a host: " + base)
     folder_url = base + "/" + os.path.basename(os.path.normpath(style_dir))
     styles = {}
     for f in sorted(os.listdir(style_dir)):
