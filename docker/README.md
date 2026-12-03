@@ -20,8 +20,8 @@ make SUITE=taiwan mapsforge
 ## Optional: a second copy on Cloudflare R2
 
 `build.sh` uploads each drop to Dropbox (`rudybox:Apps/share-mapdata/`). When
-the build machine's rclone config also has a remote named `rudyr2`, it copies
-the same files to `rudyr2:share-mapdata/` (daily drops to
+the build machine's rclone config also has a remote named `rudyr2`, it first copies
+the same local files to `rudyr2:share-mapdata/` (daily drops to
 `rudyr2:share-mapdata/drops/`), the bucket behind data.rudymap.tw, so new
 mirrors can sync from there instead of Dropbox. Without that remote nothing
 changes; a failed R2 upload is reported in the log and does not fail the build.

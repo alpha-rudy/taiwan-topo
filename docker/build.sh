@@ -13,7 +13,9 @@ export RCLONE_OPTS="--checksum --transfers 1 --checkers 1 --tpslimit 12 --low-le
 # that sync from there instead of Dropbox. Only when this machine's rclone
 # config has a remote named rudyr2 (see docker/README.md); without it the build
 # does what it did before. Dropbox stays the release: a failed R2 upload is
-# reported and does not fail the build.
+# reported and does not fail the build. R2 goes first, as it takes the upload
+# faster; Dropbox is still copied from the same local files, so both keep the
+# files' own modification times, which the mirrors compare.
 upload_r2() {
     if rclone listremotes | grep -qx 'rudyr2:'; then
         copy_list_last "rudyr2:share-mapdata/$1" || echo "R2 upload to share-mapdata/$1 failed"
@@ -49,15 +51,15 @@ if [[ "${TARGET}" == *"suites"* ]]; then
     ./tools/docker-make INSTALL_DIR=/workspace/${INSTALL_DIR} ${TARGET}
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
-    copy_list_last rudybox:Apps/share-mapdata/
     upload_r2
+    copy_list_last rudybox:Apps/share-mapdata/
     echo "Completed with weekly drop."
 elif [ "${TARGET}" == "daily" ]; then
     ./tools/docker-make INSTALL_DIR=/workspace/${INSTALL_DIR} ${TARGET}
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
-    copy_list_last rudybox:Apps/share-mapdata/drops/
     upload_r2 drops/
+    copy_list_last rudybox:Apps/share-mapdata/drops/
     echo "Completed with daily drop."
 elif [ "${TARGET}" == "world" ]; then
     # every overseas region, in the order suites/batches.mk lists them
@@ -66,8 +68,8 @@ elif [ "${TARGET}" == "world" ]; then
     for i in ${REGIONS}; do
     	./tools/docker-make ${i}_suites
         cd install-${i}
-        copy_list_last rudybox:Apps/share-mapdata/
         upload_r2
+        copy_list_last rudybox:Apps/share-mapdata/
 	cd ..
     done
     echo "Completed with weekly world drop."
