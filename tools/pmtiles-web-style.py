@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 ABSOLUTE = re.compile(r"^[a-z][a-z0-9+.-]*://", re.I)
 
@@ -65,7 +66,8 @@ def main(argv):
         sys.exit(__doc__)
     style_dir, base = argv
     base = base.rstrip("/")
-    if not re.match(r"^https?://[^/]+", base):
+    u = urllib.parse.urlsplit(base)
+    if u.scheme not in ("http", "https") or not u.hostname:
         sys.exit("BASE must be an absolute http(s) URL with a host: " + base)
     folder_url = base + "/" + os.path.basename(os.path.normpath(style_dir))
     styles = {}
