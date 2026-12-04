@@ -83,8 +83,9 @@ $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 		--copy-zip "$(GTS_STYLE)" "mapthemes/" "*"
 
 .PHONY: carto_all
-carto_all: $(CARTO_ALL).zip
-$(CARTO_ALL).zip: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
+carto_all: $(CARTO_PKGS)
+$(CARTO_PKGS) &: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py \
+		$(wildcard $(ROOT_DIR)/auto-install/carto/$(REGION)/*.json)
 	$(LOG_STEP)
 	$(call require,NAME_CARTO REGION)
 	set -e; \
