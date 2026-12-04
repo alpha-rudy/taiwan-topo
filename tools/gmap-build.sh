@@ -15,7 +15,7 @@
 # The rest comes from the environment, set by GMAP_BUILD_ENV in mk/garmin.mk:
 #   ROOT_DIR TOOLS_DIR SED_CMD JAVACMD_OPTIONS MKGMAP_JAR MKGMAP_JOBS
 #   TYP TYP_FILE MAPID CODE_PAGE NTL NAME_SHORT NAME_LONG NAME_WORD VERSION
-#   TILES_DIR COMMON_TILES GMAPDEM
+#   TILES_DIR COMMON_TILES GMAPDEM_DIR (the region's HGT files, unzipped)
 #   USE_GMAP_TILE_CACHE GMAP_TILE_CACHE_DIR, and the tile cache key inputs
 #   ELEVATION_FILE BOUNDING_BOX POLY_FILE LEFT BOTTOM RIGHT TOP
 #
@@ -68,7 +68,7 @@ key() {
     printf '%s\n' "$@" | (sha256sum 2>/dev/null || shasum -a 256) | cut -c1-16
 }
 cache_dir=$GMAP_TILE_CACHE_DIR
-cache_key=$(key "$ELEVATION_FILE" "$GMAPDEM" "$style_name" "$dem_cfg" "$CODE_PAGE" "$NTL" \
+cache_key=$(key "$ELEVATION_FILE" "$GMAPDEM_DIR" "$style_name" "$dem_cfg" "$CODE_PAGE" "$NTL" \
     "$BOUNDING_BOX" "$POLY_FILE" "$LEFT" "$BOTTOM" "$RIGHT" "$TOP")
 nodem_key=$(key "$ELEVATION_FILE" "$style_name" "$CODE_PAGE" "$NTL" \
     "$BOUNDING_BOX" "$POLY_FILE" "$LEFT" "$BOTTOM" "$RIGHT" "$TOP")
@@ -148,7 +148,7 @@ elif [ -n "$dem_cfg" ] && [ "$USE_GMAP_TILE_CACHE" = "1" ]; then
 fi
 "$SED_CMD" -e "s|input-file: \(.*\)|input-file: $TILES_DIR/\1|g" < "$TILES_DIR/template.args" >> mkgmap.cfg
 if [ -n "$dem_cfg" ]; then
-    ln -s "$GMAPDEM" ./moi-hgt.zip
+    ln -s "$GMAPDEM_DIR" ./moi-hgt
     "$SED_CMD" "/__dem_section__/ r $ROOT_DIR/mkgmaps/$dem_cfg" -i mkgmap.cfg
 fi
 java ${java_opts[@]+"${java_opts[@]}"} -jar "$MKGMAP_JAR" \

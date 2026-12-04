@@ -40,6 +40,19 @@ MAP_PC := $(MAP_HIDEM)
 MAP_HAND := $(MAP_LODEM)
 endif
 
+# The HGT files of GMAPDEM, unzipped: mkgmap memory-maps the .hgt files of a
+# directory, but reads those in a zip into its heap.
+ifneq ($(GMAPDEM),)
+GMAPDEM_DIR := $(BUILD_DIR)/$(REGION)/$(basename $(notdir $(GMAPDEM)))
+GMAPDEM_UNZIPPED := $(GMAPDEM_DIR)/.unzipped
+$(GMAPDEM_UNZIPPED): $(GMAPDEM)
+	$(LOG_STEP)
+	rm -rf $(GMAPDEM_DIR)
+	mkdir -p $(GMAPDEM_DIR)
+	unzip -q $< -d $(GMAPDEM_DIR)
+	touch $@
+endif
+
 COMMON_TILES := $(COMMON_TILES_DIR)/.COMMON_TILES.done
 TILES := $(TILES_DIR)/.TILES.done
 GMAP_INPUT := $(BUILD_DIR)/$(REGION).o5m
@@ -130,7 +143,7 @@ $(TILES): $(COMMON_TILES)
 #      in it (style_files in mk/helpers.mk)
 # $5 = style name (e.g., $(HR_STYLE))
 # $6 = DEM config file (gmapdem_camp.cfg, gmapdem.cfg, or empty for no DEM)
-# $7 = extra dependencies (e.g., $(GMAPDEM) or empty)
+# $7 = extra dependencies (e.g., $(GMAPDEM_UNZIPPED) or empty)
 # $8 = pc (index, TDB and overview, for gmap / NSIS) or handheld (tiles only,
 #      for gmapsupp)
 #
@@ -144,7 +157,7 @@ GMAP_BUILD_ENV = \
 	JAVACMD_OPTIONS="$(JAVACMD_OPTIONS)" MKGMAP_JAR="$(MKGMAP_JAR)" MKGMAP_JOBS="$(MKGMAP_JOBS)" \
 	TYP="$(TYP)" TYP_FILE="$(TYP_FILE)" MAPID="$(MAPID)" CODE_PAGE="$(CODE_PAGE)" NTL="$(NTL)" \
 	NAME_SHORT="$(NAME_SHORT)" NAME_LONG="$(NAME_LONG)" NAME_WORD="$(NAME_WORD)" VERSION="$(VERSION)" \
-	TILES_DIR="$(TILES_DIR)" COMMON_TILES="$(COMMON_TILES)" GMAPDEM="$(GMAPDEM)" \
+	TILES_DIR="$(TILES_DIR)" COMMON_TILES="$(COMMON_TILES)" GMAPDEM_DIR="$(GMAPDEM_DIR)" \
 	USE_GMAP_TILE_CACHE="$(USE_GMAP_TILE_CACHE)" GMAP_TILE_CACHE_DIR="$(BUILD_DIR)/$(REGION)/gmap_tile_cache" \
 	ELEVATION_FILE="$(ELEVATION_FILE)" BOUNDING_BOX="$(BOUNDING_BOX)" POLY_FILE="$(POLY_FILE)" \
 	LEFT="$(LEFT)" BOTTOM="$(BOTTOM)" RIGHT="$(RIGHT)" TOP="$(TOP)"
@@ -166,10 +179,10 @@ endef
 # Parameters: target_name, done_file, output_dir, style_dir, style_name, dem_config, extra_deps
 
 # map_hidem: High-resolution map with DEM (camping config)
-$(eval $(call MAP_BUILD,map_hidem,$(MAP_HIDEM),$(MAP_HIDEM_DIR),$(HR_STYLE_DIR),$(HR_STYLE),gmapdem_camp.cfg,$(GMAPDEM),pc))
+$(eval $(call MAP_BUILD,map_hidem,$(MAP_HIDEM),$(MAP_HIDEM_DIR),$(HR_STYLE_DIR),$(HR_STYLE),gmapdem_camp.cfg,$(GMAPDEM_UNZIPPED),pc))
 
 # map_lodem: Low-resolution map with DEM (standard config)
-$(eval $(call MAP_BUILD,map_lodem,$(MAP_LODEM),$(MAP_LODEM_DIR),$(LR_STYLE_DIR),$(LR_STYLE),gmapdem.cfg,$(GMAPDEM),handheld))
+$(eval $(call MAP_BUILD,map_lodem,$(MAP_LODEM),$(MAP_LODEM_DIR),$(LR_STYLE_DIR),$(LR_STYLE),gmapdem.cfg,$(GMAPDEM_UNZIPPED),handheld))
 
 # map_nodem_hr: High-resolution map without DEM
 $(eval $(call MAP_BUILD,map_nodem_hr,$(MAP_NODEM_HR),$(MAP_NODEM_HR_DIR),$(HR_STYLE_DIR),$(HR_STYLE),,,pc))
