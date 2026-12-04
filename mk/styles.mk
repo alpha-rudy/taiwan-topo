@@ -27,19 +27,6 @@ STYLE_LEGEND_PDF := $(ROOT_DIR)/docs/legend/legend_detail.pdf
 #   $4 resource folder name          $5 theme XML name
 #   $6 / $7 name of the legend PDF / PNG it carries, or empty for none
 STYLE_DOCS = $(if $1,$(STYLE_LEGEND_PDF)) $(if $2,docs/MOI_OSM.png)
-# Every file and directory under styles/, listed by one find and sorted, so
-# that the order does not follow the file system's; $(call style_files,<dir>)
-# is <dir> and everything in it. Left out: hidden files (editor swap files and
-# locks among them), editor backups (*~) and symlinks, which come and go while
-# one edits; the hidden files tracked in the theme directories are empty
-# .nomedia markers, which the recipes copy anyway. The empty rule below makes a
-# listed file that is gone by the time make checks it (renamed away by an
-# editor's save, a branch switch, or a name with a space, which make splits in
-# two) rebuild the zips that list it, instead of stopping make. (No # in the
-# find: make before 4.3 would read it as the start of a comment.)
-STYLE_TREE := $(sort $(shell find styles \( -name '.*' -o -name '*~' \) -prune -o \( -type f -o -type d \) -print))
-$(STYLE_TREE):
-style_files = $(filter $1 $1/%,$(STYLE_TREE))
 STYLE_RUDY_FILES := $(call style_files,styles/mapsforge_style/moiosm_res) \
 	styles/mapsforge_style/MOI_OSM.xml styles/mapsforge_style/License.txt
 

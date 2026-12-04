@@ -47,7 +47,7 @@ list as it reads it).
 | File | What it holds |
 |---|---|
 | `mk/config.mk` | tool paths, JVM and thread settings, top-level directories |
-| `mk/helpers.mk` | `LOG_STEP`, `hash`, `stamp`, `require`, `UPPER`, `COMMA` |
+| `mk/helpers.mk` | `LOG_STEP`, `hash`, `stamp`, `require`, `style_files`, `UPPER`, `COMMA` |
 | `mk/suite.mk` | `SUITE_BUILD`, loading the suite and its `region.mk`, `suites/batches.mk`, Garmin style presets, `MAP_LANG` / `READING_LANG` |
 | `mk/names.mk` | `VERSION`, map names, region bounds, every output file name |
 | `mk/download.mk` | extracts, contours, sea / bounds, land polygons |
@@ -119,6 +119,8 @@ cache live outside `BUILD_DIR`, which every weekly build wipes
 - `$(call stamp,<dir>,<value>)`: a prerequisite that changes with a value no
   input file carries (`VERSION`, the PMTiles schema code, the attribution), so
   the target is rebuilt when it does.
+- `$(call style_files,styles/<dir>)`: the directory and every file in it, as
+  prerequisites of the theme zips and Garmin maps built from that style.
 - `print-VAR` (a target, in `Makefile`): print a variable's final value.
 
 ## Checking a change to the build rules

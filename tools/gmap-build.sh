@@ -76,12 +76,14 @@ cache_meta=$cache_dir/$cache_key.env
 nodem_meta=$cache_dir/nodem_$nodem_key.env
 
 # Loads a cache record into src_*; true when its tiles are still usable: still
-# there, and built after the region's tiles last changed.
+# there, and built after the region's tiles and the style last changed (the key
+# has only the style's name; a file edited in it makes the tiles stale).
 load_cached() {
     src_dir="" src_mapid="" src_done="" src_ovm=""
     # shellcheck disable=SC1090
     . "$1"
-    [ -n "$src_dir" ] && [ -d "$src_dir" ] && [ -f "$src_done" ] && [ ! "$COMMON_TILES" -nt "$src_done" ]
+    [ -n "$src_dir" ] && [ -d "$src_dir" ] && [ -f "$src_done" ] && [ ! "$COMMON_TILES" -nt "$src_done" ] \
+        && [ -z "$(find "$style_dir" -newer "$src_done" -print -quit)" ]
 }
 
 if [ "$USE_GMAP_TILE_CACHE" = "1" ] && [ "$mode" = handheld ] && [ -f "$cache_meta" ] \

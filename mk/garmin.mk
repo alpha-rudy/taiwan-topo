@@ -126,7 +126,8 @@ $(TILES): $(COMMON_TILES)
 # $1 = target name (e.g., map_hidem)
 # $2 = done file (e.g., $(MAP_HIDEM))
 # $3 = output directory (e.g., $(MAP_HIDEM_DIR))
-# $4 = style directory (e.g., $(HR_STYLE_DIR))
+# $4 = style directory (e.g., $(HR_STYLE_DIR)); the map depends on every file
+#      in it (style_files in mk/helpers.mk)
 # $5 = style name (e.g., $(HR_STYLE))
 # $6 = DEM config file (gmapdem_camp.cfg, gmapdem.cfg, or empty for no DEM)
 # $7 = extra dependencies (e.g., $(GMAPDEM) or empty)
@@ -151,7 +152,7 @@ GMAP_BUILD_ENV = \
 define MAP_BUILD
 .PHONY: $1
 $1: $2
-$2: $$(TILES) $$(TYP_FILE) $4 $7 $$(BOUNDS_ZIP) $$(SEA_ZIP) $$(TOOLS_DIR)/gmap-build.sh
+$2: $$(TILES) $$(TYP_FILE) $4 $(call style_files,$(patsubst $(ROOT_DIR)/%,%,$4)) $7 $$(BOUNDS_ZIP) $$(SEA_ZIP) $$(TOOLS_DIR)/gmap-build.sh
 	$$(LOG_STEP)
 	$$(call require,MAPID)
 	$$(GMAP_BUILD_ENV) $$(TOOLS_DIR)/gmap-build.sh $1 $8 "$3" "$2" "$4" "$5" "$6"
