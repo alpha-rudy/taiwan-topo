@@ -18,7 +18,7 @@ ENV TZ=Asia/Taipei
 RUN echo $TZ > /etc/timezone && apt-get install -y --no-install-recommends tzdata
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && dpkg-reconfigure -f noninteractive tzdata
 
-# i386 libs: tools/jmc*/linux/jmc_cli is a 32-bit binary.
+# i386 libs: tools/jmc-0.8/linux/jmc_cli is a 32-bit binary.
 # openjdk-8 is only for the POI v2 osmosis (JAVA8_HOME); the rest use default-java.
 RUN dpkg --add-architecture i386 && \
     apt-get update && apt-get upgrade -y && \
