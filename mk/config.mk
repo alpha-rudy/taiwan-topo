@@ -7,12 +7,15 @@ SPLITTER_THREADS ?= 8
 # suggestion: 8 balances CPU vs ~21 GiB JVM memory (with -Xmx24G below)
 MKGMAP_JOBS ?= 8
 # finetune options: stay under the 32 GiB HotSpot Compressed OOPs threshold
-# (~21 GiB peak RSS on mkgmap instead of ~53 GiB, and ~5% faster)
-JAVACMD_OPTIONS ?= -Xmx24G -server -Dfile.encoding=UTF-8
+# (~21 GiB peak RSS on mkgmap instead of ~53 GiB, and ~5% faster).
+# -XX:+UseCompactObjectHeaders (JDK 25): 8-byte object headers instead of 12,
+# so the same data takes less heap. Only the image's JDK 25 gets these options;
+# the Java 8 osmosis 0.48.3 (POI_BUILD) sets its own and would reject the flag.
+JAVACMD_OPTIONS ?= -Xmx24G -server -Dfile.encoding=UTF-8 -XX:+UseCompactObjectHeaders
 # gmapsupp only builds the MDR index and packs precompiled .img tiles
 # (~1.4 GiB peak RSS on full Taiwan); cap heap at 4G so background gmapsupp
 # jobs do not contend with a foreground mkgmap MAP_BUILD (-Xmx24G).
-GMAPSUPP_JAVACMD_OPTIONS ?= -Xmx4G -server -Dfile.encoding=UTF-8
+GMAPSUPP_JAVACMD_OPTIONS ?= -Xmx4G -server -Dfile.encoding=UTF-8 -XX:+UseCompactObjectHeaders
 
 # directory variables
 ROOT_DIR := $(shell pwd)
