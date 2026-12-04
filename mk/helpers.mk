@@ -32,6 +32,23 @@ stamp = $1/$(call hash,'$(subst ','\'',$2)').stamp
 # nothing otherwise, and make skips the empty line.
 require = $(foreach v,$1,$(if $(strip $($v)),,$(error $@: $v is not set (SUITE=$(SUITE)))))
 
+# $(call style_files,styles/<dir>): <dir> and every file and directory in it, as
+# prerequisites of what is built from a style: the theme zips (mk/styles.mk) and
+# the Garmin maps (mk/garmin.mk). A directory alone would not do, as editing a
+# file in place leaves the directory's time unchanged. The files under styles/
+# are listed by one find and sorted, so that the order does not follow the file
+# system's. Left out: hidden files (editor swap files and locks among them),
+# editor backups (*~) and symlinks, which come and go while one edits; the
+# hidden files tracked in the theme directories are empty .nomedia markers,
+# which the recipes copy anyway. The empty rule below makes a listed file that
+# is gone by the time make checks it (renamed away by an editor's save, a branch
+# switch, or a name with a space, which make splits in two) rebuild what lists
+# it, instead of stopping make. (No # in the find: make before 4.3 would read it
+# as the start of a comment.)
+STYLE_TREE := $(sort $(shell find styles \( -name '.*' -o -name '*~' \) -prune -o \( -type f -o -type d \) -print))
+$(STYLE_TREE):
+style_files = $(filter $1 $1/%,$(STYLE_TREE))
+
 # $(call UPPER,text): text in upper case (a region's <REGION>_SUITES), in make
 # itself, one letter at a time (upper_), without starting a shell per call.
 UPPER = $(call upper_,$1,a b c d e f g h i j k l m n o p q r s t u v w x y z,A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)
