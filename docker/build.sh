@@ -9,17 +9,28 @@ export PATH=~/bin:$PATH
 export JAVA8_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre
 export RCLONE_OPTS="--checksum --transfers 1 --checkers 1 --tpslimit 12 --low-level-retries 10"
 
-# A second copy of each drop on Cloudflare R2 (data.rudymap.tw), for mirrors
-# that sync from there instead of Dropbox. Only when this machine's rclone
-# config has a remote named rudyr2 (see docker/README.md); without it the build
-# does what it did before. Dropbox stays the release: a failed R2 upload is
-# reported and does not fail the build. R2 goes first, as it takes the upload
-# faster; Dropbox is still copied from the same local files, so both keep the
-# files' own modification times, which the mirrors compare.
+# Each drop goes to Dropbox and, when this machine's rclone config has a remote
+# named rudyr2 (see docker/README.md), to Cloudflare R2 (data.rudymap.tw) too,
+# for mirrors that sync from there instead of Dropbox. Without rudyr2 the
+# build does what it did before. A failed R2 upload is reported and does not
+# fail the build.
 upload_r2() {
     if rclone listremotes | grep -qx 'rudyr2:'; then
         copy_list_last "rudyr2:share-mapdata/$1" || echo "R2 upload to share-mapdata/$1 failed"
     fi
+}
+
+# Upload the current directory to both, side by side and both from these local
+# files: neither waits on the other, and both keep the files' own modification
+# times, which the mirrors compare. Never copy one remote to the other; the copy
+# would take the time of copying. When Dropbox fails, this still waits for R2
+# and then fails the build, so R2 may be newer than Dropbox. It waits for the R2
+# upload only, as the memory log below runs in the background until shutdown.
+publish() {
+    upload_r2 "$1" &
+    local r2=$!
+    copy_list_last "rudybox:Apps/share-mapdata/$1" || { wait "$r2"; return 1; }
+    wait "$r2"
 }
 
 # Copy the current directory with its lists last, each after what it names: first
@@ -51,15 +62,13 @@ if [[ "${TARGET}" == *"suites"* ]]; then
     ./tools/docker-make INSTALL_DIR=/workspace/${INSTALL_DIR} ${TARGET}
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
-    upload_r2
-    copy_list_last rudybox:Apps/share-mapdata/
+    publish
     echo "Completed with weekly drop."
 elif [ "${TARGET}" == "daily" ]; then
     ./tools/docker-make INSTALL_DIR=/workspace/${INSTALL_DIR} ${TARGET}
     cd ${INSTALL_DIR}
     tree -L 1 -H . | sed -e 's,<br>.*href="\./.*/".*</a>.*<br>,<br>,' -e 's,<a .*href="\.".*>\.</a>,,' > files.html
-    upload_r2 drops/
-    copy_list_last rudybox:Apps/share-mapdata/drops/
+    publish drops/
     echo "Completed with daily drop."
 elif [ "${TARGET}" == "world" ]; then
     # every overseas region, in the order suites/batches.mk lists them
@@ -68,8 +77,7 @@ elif [ "${TARGET}" == "world" ]; then
     for i in ${REGIONS}; do
     	./tools/docker-make ${i}_suites
         cd install-${i}
-        upload_r2
-        copy_list_last rudybox:Apps/share-mapdata/
+        publish
 	cd ..
     done
     echo "Completed with weekly world drop."
