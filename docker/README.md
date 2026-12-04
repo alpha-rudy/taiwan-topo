@@ -28,6 +28,17 @@ changes; a failed R2 upload is reported in the log and does not fail the build.
 A failed Dropbox upload fails the build once R2 has finished, so R2 can then
 hold a newer drop than Dropbox.
 
+Both copies of a file show the same modification time, which the mirrors
+compare: the files' times are cut to whole seconds before the upload (Dropbox
+keeps no fraction), and after it any file whose time still differs, such as one
+that `--checksum` skipped on one side only, takes its Dropbox time on R2 (a
+server-side change; on Dropbox it would take a new upload).
+
+`build.sh` takes a lock, so a build that starts while another is running gives
+up. `build.sh world`, and `build.sh <region>_suites ...` for the given regions,
+remove the previous `build*/` and `install*/` (not the downloaded extracts)
+before each region, to keep the disk from filling up.
+
 Setup, once, on the machine whose rclone config holds `rudybox`. The access
 key, secret, account ID and bucket name are sent privately; do not commit them.
 Open the config file (`rclone config file` prints its path) and add:
