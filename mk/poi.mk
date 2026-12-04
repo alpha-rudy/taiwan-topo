@@ -2,7 +2,6 @@
 
 POI_V2_MAPPING := $(ROOT_DIR)/osm_scripts/poi-mapping-v2.xml
 POI_MAPPING := $(ROOT_DIR)/osm_scripts/poi-mapping-v2.xml
-ADDR_MAPPING := $(ROOT_DIR)/osm_scripts/poi-addr-mapping.xml
 
 .PHONY: poi_extract
 poi_extract: $(POI_EXTRACT).osm.pbf
@@ -111,9 +110,6 @@ $(POI_V2): $(POI) $(TOOLS_DIR)/poi-v3-to-v2.py
 else
 $(eval $(call POI_BUILD,poi_v2,$(POI_V2),$(POI_EXTRACT).osm.pbf,$(POI_EXTRACT).osm.pbf $(POI_V2_MAPPING),$(POI_V2_MAPPING),$(OSMOSIS_POI_V2_CMD),,JAVA_HOME=$(JAVA8_HOME) PATH=$(JAVA8_HOME)/bin:$$$$PATH))
 endif
-
-# addr: Address POI database from sed-processed extract using Java 8 osmosis
-$(eval $(call POI_BUILD,addr,$(ADDR),$(REGION_EXTRACT)-sed.osm.pbf,$(REGION_EXTRACT)-sed.osm.pbf $(ADDR_MAPPING),$(ADDR_MAPPING),$(OSMOSIS_POI_V2_CMD),,JAVA_HOME=$(JAVA8_HOME) PATH=$(JAVA8_HOME)/bin:$$$$PATH))
 
 .PHONY: locus_poi
 locus_poi: $(LOCUS_POI)
