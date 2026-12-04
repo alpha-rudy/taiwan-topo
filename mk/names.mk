@@ -87,7 +87,8 @@ PMTILES := $(BUILD_DIR)/$(NAME_MAPSFORGE).pmtiles
 DEM_PMTILES := $(BUILD_DIR)/dem/$(REGION_LOWER)_dem.pmtiles
 
 GTS_ALL := $(BUILD_DIR)/$(NAME_MAPSFORGE)
-CARTO_ALL := $(BUILD_DIR)/carto_all
+# the CartoType packages, made together by carto_all
+CARTO_PKGS := $(foreach p,map style dem upgrade all,$(BUILD_DIR)/$(NAME_CARTO)_$p.cpkg)
 LOCUS_MAP := $(BUILD_DIR)/$(NAME_MAPSFORGE)_locus
 
 # 3600 MiB node bitmap (~30.2e9 bits) covers the whole OSM node id space (~14.2e9),
