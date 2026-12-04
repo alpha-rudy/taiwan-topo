@@ -45,9 +45,6 @@ $(POI_ZIP): $(POI) $(TOOLS_DIR)/zip-pack.py
 # locus_poi_zip: ZIP of Locus-format POI database
 $(eval $(call ZIP_PACKAGE,locus_poi_zip,$(LOCUS_POI_ZIP),$(LOCUS_POI),$(LOCUS_POI)))
 
-# addr_zip: ZIP of address database
-$(eval $(call ZIP_PACKAGE,addr_zip,$(ADDR_ZIP),$(ADDR),$(ADDR)))
-
 # poi_v2_zip: Special handling - swaps POI_V2 into POI filename before zipping
 # This target has unique logic that doesn't fit the standard macro
 .PHONY: poi_v2_zip
