@@ -27,7 +27,7 @@ OSMCONVERT_CMD := $(TOOLS_DIR)/osmconvert-0.8.11/osx/osmconvert
 else
 OSMCONVERT_CMD := $(TOOLS_DIR)/osmconvert-0.8.11/linux/osmconvert64
 endif
-MKGMAP_JAR := $(TOOLS_DIR)/mkgmap-r4924/mkgmap.jar
+MKGMAP_JAR := $(TOOLS_DIR)/mkgmap-r4924-perf/mkgmap.jar
 SPLITTER_JAR := $(TOOLS_DIR)/splitter-r654/splitter.jar
 LOCUS_POI_CONVERTER := python3 $(TOOLS_DIR)/poi_converter-0.6.1/poiconverter.py
 POLIES_DIR := $(ROOT_DIR)/polies
