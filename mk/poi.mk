@@ -1,6 +1,5 @@
 # POI databases: Mapsforge POI v3 (shared by sibling suites) and v2, Locus.
 
-POI_V2_MAPPING := $(ROOT_DIR)/osm_scripts/poi-mapping-v2.xml
 POI_MAPPING := $(ROOT_DIR)/osm_scripts/poi-mapping-v2.xml
 
 .PHONY: poi_extract
@@ -24,18 +23,15 @@ $(POI_EXTRACT).osm.pbf: $(REGION_EXTRACT)-sed.osm.pbf
 # $3 = input file (e.g., $(POI_EXTRACT).osm.pbf)
 # $4 = dependencies (e.g., $(POI_EXTRACT).osm.pbf $(POI_MAPPING))
 # $5 = mapping file (e.g., $(POI_MAPPING))
-# $6 = osmosis command (e.g., $(OSMOSIS_CMD) or $(OSMOSIS_POI_V2_CMD)); the heap
-#      goes in JAVACMD_OPTIONS for the 0.48 launcher and in JAVA_OPTS for the
-#      0.49.2 one
+# $6 = osmosis command ($(OSMOSIS_CMD)); the heap goes in JAVA_OPTS
 # $7 = extra read options (e.g., $(OSMOSIS_BOUNDING) or empty)
-# $8 = java environment prefix (e.g., empty or JAVA_HOME=... PATH=...)
-# $9 = geo-tags mode ("true" or "false"; default "true")
-# $(10) = with geo-tags "false", the file poi-geotag.py reads the boundaries
+# $8 = geo-tags mode ("true" or "false"; default "true")
+# $9 = with geo-tags "false", the file poi-geotag.py reads the boundaries
 #      from (default: $3); an error with geo-tags "true", where the writer
 #      reads them from $3
 #
 define POI_BUILD
-$(if $(10),$(if $(filter false,$9),,$(error POI_BUILD $1: a geotag input needs geo-tags "false")))
+$(if $9,$(if $(filter false,$8),,$(error POI_BUILD $1: a geotag input needs geo-tags "false")))
 .PHONY: $1
 $1: $2
 $2: $4
@@ -45,20 +41,19 @@ $2: $4
 	poi_tmp="$$@.$$$$$$$$.tmp"; \
 	trap 'rm -f "$$$$poi_tmp"' EXIT; \
 	rm -rf "$$@" "$$$$poi_tmp"; \
-	export JAVACMD_OPTIONS="-server -Xmx8G"; \
-	export JAVA_OPTS="$$$$JAVACMD_OPTIONS $$$${JAVA_OPTS:-}"; \
-	$8 sh $6 \
+	export JAVA_OPTS="-server -Xmx8G $$$${JAVA_OPTS:-}"; \
+	sh $6 \
 		--read-pbf-fast workers=$$(MAPWRITER_THREADS) file="$3" \
 		$7 \
 		--poi-writer \
 			all-tags=true \
-			geo-tags=$(if $9,$9,true) \
+			geo-tags=$(if $8,$8,true) \
 			names=false \
 			ways=true \
 			tag-conf-file="$5" \
 			comment="$$(VERSION)  /  (c) Map data: OSM contributors" \
 			file="$$$$poi_tmp"; \
-	$(if $(filter false,$9),python3 $$(TOOLS_DIR)/poi-geotag.py "$(if $(10),$(10),$3)" "$$$$poi_tmp" && )mv "$$$$poi_tmp" "$$@"; \
+	$(if $(filter false,$8),python3 $$(TOOLS_DIR)/poi-geotag.py "$(if $9,$9,$3)" "$$$$poi_tmp" && )mv "$$$$poi_tmp" "$$@"; \
 	trap - EXIT
 endef
 
@@ -66,7 +61,7 @@ endef
 # POI Build Target Instantiations
 #==============================================================================
 # Using the POI_BUILD macro to create POI database targets.
-# Parameters: target, output, input, deps, mapping, osmosis_cmd, extra_opts, java_env,
+# Parameters: target, output, input, deps, mapping, osmosis_cmd, extra_opts,
 # geo_tags, geotag_input (see POI_BUILD above)
 
 # poi: Standard POI v3 database (fast parallel geo-tagging via poi-geotag.py).
@@ -90,7 +85,7 @@ $(POI_WRITER_INPUT): $(POI_EXTRACT).osm.pbf $(POI_MAPPING) $(TOOLS_DIR)/poi-filt
 	python3 $(TOOLS_DIR)/poi-filter-expressions.py $(POI_MAPPING) $< > "$$tmp.expressions"; \
 	osmium tags-filter --expressions="$$tmp.expressions" -f pbf -o "$$tmp" $<; \
 	mv "$$tmp" $@
-$(eval $(call POI_BUILD,poi_shared,$(POI_SHARED),$(POI_WRITER_INPUT),$(POI_WRITER_INPUT) $(POI_EXTRACT).osm.pbf $(POI_MAPPING) $(TOOLS_DIR)/poi-geotag.py $(TOOLS_DIR)/pbf_utils.py,$(POI_MAPPING),$(OSMOSIS_CMD),,,false,$(POI_EXTRACT).osm.pbf))
+$(eval $(call POI_BUILD,poi_shared,$(POI_SHARED),$(POI_WRITER_INPUT),$(POI_WRITER_INPUT) $(POI_EXTRACT).osm.pbf $(POI_MAPPING) $(TOOLS_DIR)/poi-geotag.py $(TOOLS_DIR)/pbf_utils.py,$(POI_MAPPING),$(OSMOSIS_CMD),,false,$(POI_EXTRACT).osm.pbf))
 .PHONY: poi
 poi: $(POI)
 $(POI): $(POI_SHARED)
@@ -98,18 +93,14 @@ $(POI): $(POI_SHARED)
 	mkdir -p $(BUILD_DIR)
 	ln -f $< $@ 2>/dev/null || cp -f $< $@
 
-# poi_v2: POI v2 database converted losslessly from POI v3 (keeps identical
-# data and avoids running legacy Java 8 osmosis-0.48.3 a second time)
-ifeq ($(POI_V2_MAPPING),$(POI_MAPPING))
+# poi_v2: POI v2 database converted losslessly from POI v3 (identical data,
+# and no second POI writer run)
 .PHONY: poi_v2
 poi_v2: $(POI_V2)
 $(POI_V2): $(POI) $(TOOLS_DIR)/poi-v3-to-v2.py
 	$(LOG_STEP)
 	mkdir -p $(BUILD_DIR)
 	python3 $(TOOLS_DIR)/poi-v3-to-v2.py "$<" "$@"
-else
-$(eval $(call POI_BUILD,poi_v2,$(POI_V2),$(POI_EXTRACT).osm.pbf,$(POI_EXTRACT).osm.pbf $(POI_V2_MAPPING),$(POI_V2_MAPPING),$(OSMOSIS_POI_V2_CMD),,JAVA_HOME=$(JAVA8_HOME) PATH=$(JAVA8_HOME)/bin:$$$$PATH))
-endif
 
 .PHONY: locus_poi
 locus_poi: $(LOCUS_POI)

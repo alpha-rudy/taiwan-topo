@@ -9,8 +9,7 @@ MKGMAP_JOBS ?= 8
 # finetune options: stay under the 32 GiB HotSpot Compressed OOPs threshold
 # (~21 GiB peak RSS on mkgmap instead of ~53 GiB, and ~5% faster).
 # -XX:+UseCompactObjectHeaders (JDK 25): 8-byte object headers instead of 12,
-# so the same data takes less heap. Only the image's JDK 25 gets these options;
-# the Java 8 osmosis 0.48.3 (POI_BUILD) sets its own and would reject the flag.
+# so the same data takes less heap.
 JAVACMD_OPTIONS ?= -Xmx24G -server -Dfile.encoding=UTF-8 -XX:+UseCompactObjectHeaders
 # gmapsupp only builds the MDR index and packs precompiled .img tiles
 # (~1.4 GiB peak RSS on full Taiwan); cap heap at 4G so background gmapsupp
@@ -20,7 +19,6 @@ GMAPSUPP_JAVACMD_OPTIONS ?= -Xmx4G -server -Dfile.encoding=UTF-8 -XX:+UseCompact
 # directory variables
 ROOT_DIR := $(shell pwd)
 TOOLS_DIR := $(ROOT_DIR)/tools
-OSMOSIS_POI_V2_CMD := $(TOOLS_DIR)/osmosis-0.48.3-poiv2/bin/osmosis
 OSMOSIS_CMD := $(TOOLS_DIR)/osmosis-0.49.2/bin/osmosis
 ifeq ($(shell uname),Darwin)
 OSMCONVERT_CMD := $(TOOLS_DIR)/osmconvert-0.8.11/osx/osmconvert
