@@ -153,7 +153,10 @@ $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE
 
 # Regenerate paper.json after style.json, MOI_OSM.xml or MOI_OSM_twmap.xml
 # changes. The tool first derives style.json from its own theme, which must
-# give style.json back unchanged, then derives the paper style.
+# give style.json back unchanged, then derives the paper style. The paper
+# theme already sets its labels large (20 where MOI_OSM.xml sets 10), so its
+# labels and symbols keep the theme's own sizes (--scale 1) instead of the
+# 1.5x that style.json draws.
 .PHONY: paper_style
 paper_style:
 	mkdir -p $(BUILD_DIR)
@@ -164,7 +167,7 @@ paper_style:
 		$(PMTILES_STYLE) $(BUILD_DIR)/style-identity.json \
 		|| { echo "style.json does not derive back from MOI_OSM.xml unchanged" >&2; exit 1; }
 	python3 $(TOOLS_DIR)/pmtiles-style-variant.py --mapping $(TAG_MAPPING) --hide hillshade \
-		--sprite sprite-paper/sprite \
+		--scale 1 --sprite sprite-paper/sprite \
 		$(ROOT_DIR)/styles/mapsforge_style/MOI_OSM.xml $(PMTILES_STYLE) \
 		$(ROOT_DIR)/styles/twmap_style/MOI_OSM_twmap.xml $(PMTILES_PAPER_STYLE)
 
