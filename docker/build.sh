@@ -20,7 +20,6 @@ REMOTE_R2=rudyr2:share-mapdata
 LOCK_FILE=/tmp/taiwan-topo-build.lock
 
 export PATH=~/bin:$PATH
-export JAVA8_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre
 export RCLONE_OPTS="--checksum --transfers 1 --checkers 1 --tpslimit 12 --low-level-retries 10"
 
 usage() {

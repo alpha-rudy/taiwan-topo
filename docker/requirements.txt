@@ -1,7 +1,7 @@
 # Pure-Python packages that Ubuntu 26.04 does not ship (or ships too old).
 # Pinned so a rebuild produces the same image; bump versions deliberately.
 #
-# Do NOT list packages owned by apt here (numpy, rasterio, GDAL, lxml, osmium,
+# Do NOT list packages owned by apt here (numpy, rasterio, GDAL, osmium,
 # requests, click, tqdm, unidecode, ...). The Dockerfile installs with a
 # constraints file pinning every apt-owned distribution, so pip fails fast
 # instead of trying to replace them.

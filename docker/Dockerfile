@@ -19,14 +19,12 @@ RUN echo $TZ > /etc/timezone && apt-get install -y --no-install-recommends tzdat
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && dpkg-reconfigure -f noninteractive tzdata
 
 # i386 libs: tools/jmc-0.8/linux/jmc_cli is a 32-bit binary.
-# openjdk-8 is only for the POI v2 osmosis (JAVA8_HOME); the rest use default-java.
 RUN dpkg --add-architecture i386 && \
     apt-get update && apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
         7zip \
         aria2 \
         bash \
-        bzip2 \
         curl \
         default-jre-headless \
         gdal-bin \
@@ -37,18 +35,15 @@ RUN dpkg --add-architecture i386 && \
         locales \
         make \
         nsis \
-        openjdk-8-jre-headless \
         osmctools \
         osmium-tool \
         python3-gdal \
-        python3-lxml \
         python3-pip \
         python3-rasterio \
         python3-requests \
         python3-tqdm \
         python3-unidecode \
         pyosmium \
-        ssh \
         sudo \
         tilemaker \
         tree \
@@ -57,8 +52,8 @@ RUN dpkg --add-architecture i386 && \
         zstd \
     && rm -rf /var/lib/apt/lists/*
 
-# Python packages: apt owns the compiled stack (numpy, GDAL, rasterio, lxml,
-# osmium), pip only adds the pinned pure-Python packages in requirements.txt.
+# Python packages: apt owns the compiled stack (numpy, GDAL, rasterio, osmium),
+# pip only adds the pinned pure-Python packages in requirements.txt.
 # pip cannot uninstall apt packages ("installed by debian"), and the apt
 # bindings are built against Debian's numpy ABI, so pip must never replace
 # them. Pin every apt-owned distribution as a constraint (except the packaging
@@ -81,7 +76,6 @@ ARG GROUP_ID=1000
 
 # default-java follows default-jre (OpenJDK 25 on 26.04).
 ENV JAVA_HOME=/usr/lib/jvm/default-java
-ENV JAVA8_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 
 RUN locale-gen en_US.UTF-8
 ENV LANG=en_US.UTF-8
