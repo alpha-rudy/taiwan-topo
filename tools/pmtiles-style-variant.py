@@ -27,7 +27,7 @@ unchanged (make paper_style checks this first).
 
 Usage: pmtiles-style-variant.py <main theme> <main style.json> <sibling theme>
            <out style.json> [--mapping tag-mapping.xml] [--sprite URL]
-           [--hide LAYER]... [--lua-needs OUT.json] [--report]
+           [--hide LAYER]... [--lua-needs OUT.json] [--scale F] [--report]
 """
 import argparse
 import copy
@@ -370,6 +370,30 @@ def derive_filter(flt, old_tests, new_tests, keep):
     return out
 
 
+def rescale(layers, f):
+    """Labels and symbols drawn at f times the size they have at SCALE: text
+    sizes and halos, icon images (<stem>-<px>, which the sprite renders at px),
+    icon offsets and the spacing of line symbols, which follows their
+    repeat-gap. Contour label spacing (130 px, set by the main style) and the
+    em-based text offsets stay as they are."""
+    def size(v):
+        return round(v * f, 3)
+
+    for lay in layers:
+        lo, pa = lay.get("layout") or {}, lay.get("paint") or {}
+        if "text-size" in lo:
+            lo["text-size"] = size(lo["text-size"])
+        if "text-halo-width" in pa:
+            pa["text-halo-width"] = size(pa["text-halo-width"])
+        if "icon-image" in lo:
+            stem, px = re.fullmatch(r"(.+)-(\d+)", lo["icon-image"]).groups()
+            lo["icon-image"] = "%s-%d" % (stem, round(int(px) * f))
+            if "icon-offset" in lo:
+                lo["icon-offset"] = [size(v) for v in lo["icon-offset"]]
+            if "symbol-spacing" in lo:
+                lo["symbol-spacing"] = size(lo["symbol-spacing"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("main_theme")
@@ -382,6 +406,9 @@ def main():
     ap.add_argument("--lua-needs", help="write the (key, value) -> zoom the tiles must carry for the sibling's points")
     ap.add_argument("--hide", action="append", default=[],
                     help="layer id to hide by default (e.g. hillshade, which the sibling theme does not draw)")
+    ap.add_argument("--scale", type=float, default=SCALE,
+                    help="draw labels and symbols at this multiple of the sibling theme's sizes "
+                         "(default %g, as style.json draws the main theme)" % SCALE)
     o = ap.parse_args()
 
     _, _, A = all_rows(o.main_theme)
@@ -673,6 +700,8 @@ def main():
                                     "rather than editing it." % os.path.basename(o.theme))
     s["metadata"]["taiwan-topo:style-cats"] = style_cats
     s["metadata"]["taiwan-topo:overlays"] = keep_ovs
+    if o.scale != SCALE:
+        rescale(out, o.scale / SCALE)
     s["layers"] = out
     if o.sprite:
         s["sprite"] = o.sprite
