@@ -370,24 +370,34 @@ def derive_filter(flt, old_tests, new_tests, keep):
     return out
 
 
-def rescale(layers, f):
-    """Labels and symbols drawn at f times the size they have at SCALE: text
-    sizes and halos, icon images (<stem>-<px>, which the sprite renders at px),
-    icon offsets and the spacing of line symbols, which follows their
-    repeat-gap. Contour label spacing (130 px, set by the main style) and the
-    em-based text offsets stay as they are."""
+def rescale(layers, scale, rows):
+    """Labels and symbols of the layers drawn from theme instructions (ids
+    <kind>-<n> or <kind>-x<m>) at scale times the theme size instead of SCALE
+    times: text sizes and halos, icon images (<stem>-<px>, which the sprite
+    renders at px, recomputed from the theme's symbol height), icon offsets and
+    the spacing of line symbols, which follows their repeat-gap. Layers of the
+    main style's own (poi-other's fixed 10 px names), contour label spacing
+    (130 px) and the em-based text offsets stay as they are."""
+    f = scale / SCALE
+    heights = {icon_name(r["attrs"]): float(r["attrs"].get("symbol-height", r["attrs"].get("symbol-width", 20)))
+               for r in rows if r["instr"] in ("symbol", "lineSymbol") and r["attrs"].get("src")}
+
     def size(v):
         return round(v * f, 3)
 
     for lay in layers:
+        if not re.fullmatch(r"[a-z]+-x?\d+", lay["id"]):
+            continue
         lo, pa = lay.get("layout") or {}, lay.get("paint") or {}
         if "text-size" in lo:
             lo["text-size"] = size(lo["text-size"])
         if "text-halo-width" in pa:
             pa["text-halo-width"] = size(pa["text-halo-width"])
         if "icon-image" in lo:
-            stem, px = re.fullmatch(r"(.+)-(\d+)", lo["icon-image"]).groups()
-            lo["icon-image"] = "%s-%d" % (stem, round(int(px) * f))
+            name = lo["icon-image"]
+            if name not in heights:
+                sys.exit("%s: icon %s is drawn by no symbol of either theme" % (lay["id"], name))
+            lo["icon-image"] = "%s-%d" % (name.rsplit("-", 1)[0], round(heights[name] * scale))
             if "icon-offset" in lo:
                 lo["icon-offset"] = [size(v) for v in lo["icon-offset"]]
             if "symbol-spacing" in lo:
@@ -701,7 +711,7 @@ def main():
     s["metadata"]["taiwan-topo:style-cats"] = style_cats
     s["metadata"]["taiwan-topo:overlays"] = keep_ovs
     if o.scale != SCALE:
-        rescale(out, o.scale / SCALE)
+        rescale(out, o.scale, A + B)
     s["layers"] = out
     if o.sprite:
         s["sprite"] = o.sprite
