@@ -18,6 +18,10 @@ MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 # that could not be finished (glyphs, files.json) is left out of the release, as a
 # failed PMTiles build is: the copy already published stays whole, rather than new
 # files beside the old files.json (#163).
+# The theme zips (STYLE_ZIPS) are Taiwan's only: every region builds them for its
+# own packages, but all regions upload into one directory, where each region's
+# copy, stamped with the day it was built, would replace the last one and no
+# longer match the other regions' md5sum lists (#165).
 # rudymap_regions.json lists every region's files and the shared themes and
 # styles (tools/generate_regions.py, read from the suites), published with
 # Taiwan's release, the one that builds the PMTiles style (only its build has
@@ -47,6 +51,7 @@ install:
 		cat docs/$(REGION)/gts/index.html | $(SED_CMD) -e "s|__version__|$(VERSION)|g" > $(INSTALL_DIR)/gts/index.html; \
 	fi
 	cp -r $(BUILD_DIR)/{*.zip,*.exe} $(INSTALL_DIR)
+	$(if $(filter-out taiwan,$(SUITE)),rm -f $(addprefix $(INSTALL_DIR)/,$(notdir $(STYLE_ZIPS))))
 	-cp hgt/$(SUITE)_hgt*.zip $(INSTALL_DIR)
 	-cp -r $(BUILD_DIR)/*.cpkg $(INSTALL_DIR)
 	-cp $(BUILD_DIR)/*.pmtiles $(INSTALL_DIR)

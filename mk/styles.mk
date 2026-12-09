@@ -91,5 +91,11 @@ MAPSFORGE_STYLE := $(mapsforge_style_VAR)
 HS_STYLE := $(hs_style_VAR)
 LITE_STYLE := $(lite_style_VAR)
 
+STYLE_TARGETS := mapsforge_style lite_style hs_style locus_style twmap_style bn_style dn_style tn_style extra_style
+# Every theme zip. Every region builds the same themes, and every region's page
+# links the one copy Taiwan's release publishes: only Taiwan installs them
+# (install in mk/install.mk), so that no region's upload replaces them (#165).
+STYLE_ZIPS := $(foreach t,$(STYLE_TARGETS),$($t_VAR))
+
 .PHONY: styles
-styles: mapsforge_style lite_style hs_style locus_style twmap_style bn_style dn_style tn_style extra_style
+styles: $(STYLE_TARGETS)
