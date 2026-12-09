@@ -7,7 +7,10 @@
 # character needs its range in the zip, or the app draws nothing for it.
 #
 # These are the ranges outside that rule that hold at least one character of
-# the labels' text keys (name, ref) in a region's archive. They were computed
+# the labels' text keys (name, ref) in a region's archive, after the Arabic
+# shaping MapLibre Native applies before it loads glyphs (u_shapeArabic, which
+# turns Arabic letters into the presentation forms in 64256-64511 and
+# 65024-65279; 1536-1791 stays for what it leaves unshaped). They were computed
 # on 2026-12-09 from the 18 overseas regions' published archives: every zoom
 # for regions up to 150 MB, zoom 13 and below for the larger ones. Emoji
 # (outside the BMP, and not in Noto Sans) and variation selectors are left
@@ -33,3 +36,4 @@
 9728-9983
 9984-10239
 64256-64511
+65024-65279

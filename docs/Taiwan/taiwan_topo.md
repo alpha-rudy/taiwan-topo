@@ -215,7 +215,7 @@
   > 每週隨正式版同步產出向量圖磚、風格檔（含原版與紙本風格）與 Terrarium 高程圖磚。
 * 台灣向量圖磚 (MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
-* PMTiles 風格主題包（含 style.json、paper.json、圖示與英數字型）
+* PMTiles 風格主題包（含 style.json、paper.json、圖示與字型）
   > [[自動分流]](https://rudymap.tw/v1/rudymap_pmtiles_style.zip)
 * 台灣 DEM 高程圖磚 (taiwan_dem.pmtiles)
   > [[自動分流]](https://rudymap.tw/v1/taiwan_dem.pmtiles)
