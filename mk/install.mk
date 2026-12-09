@@ -12,7 +12,7 @@ MD5SUM_FILE = $(if $(filter taiwan,$(SUITE)),md5sum.txt,$(SUITE)_md5sum.txt)
 # pages: a browser cannot read a zip, so a page loads style.json and its
 # sprites from there through the balancer, the way it reads the archives,
 # instead of hosting them. Its glyphs/ also gets the ranges a browser does not
-# draw with its own font (PMTILES_WEB_GLYPH_RANGES); the zip keeps Latin only.
+# draw with its own font (PMTILES_WEB_GLYPH_RANGES), more than the zip needs.
 # Its files.json lists every file in it with size and MD5 (tools/folder-files.py),
 # for mirrors, which cannot list a directory on the sites they copy from. A folder
 # that could not be finished (glyphs, files.json) is left out of the release, as a

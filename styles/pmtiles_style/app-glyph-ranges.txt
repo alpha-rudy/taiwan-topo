@@ -1,0 +1,35 @@
+# Glyph ranges the PMTiles style zip carries for offline apps.
+#
+# MapLibre Native draws a set of CJK blocks with the phone's own font:
+# Hangul, Kana, CJK ideographs and symbols, Kangxi radicals, CJK compatibility,
+# and half- and full-width forms (util::i18n::allowsFixedWidthGlyphGeneration,
+# the same rule in Android SDK 13.7.1, iOS 7.0.0 and master). Every other
+# character needs its range in the zip, or the app draws nothing for it.
+#
+# These are the ranges outside that rule that hold at least one character of
+# the labels' text keys (name, ref) in a region's archive. They were computed
+# on 2026-12-09 from the 18 overseas regions' published archives: every zoom
+# for regions up to 150 MB, zoom 13 and below for the larger ones. Emoji
+# (outside the BMP, and not in Noto Sans) and variation selectors are left
+# out. Recompute when a region is added: a range missing here leaves those
+# characters blank in an app, and does not fail the tile.
+0-255
+256-511
+512-767
+768-1023
+1024-1279
+1280-1535
+1536-1791
+2304-2559
+2816-3071
+3584-3839
+4096-4351
+7680-7935
+8192-8447
+8448-8703
+8704-8959
+9216-9471
+9472-9727
+9728-9983
+9984-10239
+64256-64511

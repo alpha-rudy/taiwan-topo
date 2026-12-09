@@ -128,18 +128,19 @@ $(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_style/moiosm
 # and the hillshade for a region without a DEM. What differs per region (the
 # DEM's credit and content version) is in each archive's metadata instead.
 # An offline app draws CJK text with the phone's own font, so the zip carries
-# only the Latin glyphs (0-255: digits, ASCII, Latin-1) of each fontstack,
-# with the fonts' SIL OFL license as glyphs/LICENSE.txt.
+# each fontstack's other ranges the regions' names use (Latin, Cyrillic,
+# Georgian, Devanagari and the like, see PMTILES_STYLE_GLYPH_RANGES), with the
+# fonts' SIL OFL license as glyphs/LICENSE.txt.
 # version.txt and each style's metadata "taiwan-topo:version" hold VERSION, as
 # the archive's metadata "version" does (tools/pmtiles-style-pack.py); the
 # version stamp rebuilds the zip once a day, as it does the map data.
 PMTILES_STYLE_ZIP := $(BUILD_DIR)/rudymap_pmtiles_style.zip
-PMTILES_STYLE_GLYPH_RANGES := 0-255
+PMTILES_STYLE_GLYPH_RANGES := $(ROOT_DIR)/styles/pmtiles_style/app-glyph-ranges.txt
 PMTILES_WEB_GLYPH_RANGES := $(ROOT_DIR)/styles/pmtiles_style/web-glyph-ranges.txt
 .PHONY: pmtiles_style_zip
 pmtiles_style_zip: $(PMTILES_STYLE_ZIP)
 $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE_PAPER) $(GLYPHS) \
-		styles/mapsforge_style/License.txt styles/pmtiles_style/glyphs-LICENSE.txt \
+		styles/mapsforge_style/License.txt styles/pmtiles_style/glyphs-LICENSE.txt $(PMTILES_STYLE_GLYPH_RANGES) \
 		$(TOOLS_DIR)/pmtiles-style-pack.py $(VERSION_STAMP) $(PMTILES_SCHEMA_STAMP)
 	$(LOG_STEP)
 	-rm -f $@
