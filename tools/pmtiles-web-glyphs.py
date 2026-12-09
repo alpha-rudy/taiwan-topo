@@ -4,10 +4,10 @@
 Copies each range listed in RANGES_FILE (one "start-end" per line, "#" starts
 a comment) of every fontstack already in OUT_GLYPHS_DIR (the ones the styles
 name, put there by pmtiles-style-pack.py) from GLYPHS_DIR. Only the folder
-install publishes gets them; the style zip keeps its Latin ranges, since an
-app draws the rest with the phone's own font. A range missing from GLYPHS_DIR
+install publishes gets them; the style zip keeps fewer ranges, since an app
+draws more of the CJK blocks with the phone's own font. A range missing from GLYPHS_DIR
 stops the run before anything is copied: a page that cannot read one range
-fails the whole tile, so the folder is left with the Latin ranges only rather
+fails the whole tile, so the folder is left with the zip's ranges only rather
 than with some of the rest.
 
 Usage: pmtiles-web-glyphs.py OUT_GLYPHS_DIR GLYPHS_DIR RANGES_FILE
