@@ -31,6 +31,8 @@ DEFAULT_OUT = os.path.join(ROOT, 'docs', 'taginfo.json')
 MAPPING_NS = '{http://mapsforge.org/tag-mapping}'
 
 SITE_URL = 'https://rudymap.tw'
+# rudymap.tw redirects to the kcwu mirror, not to GitHub Pages: serve the file raw.
+DATA_URL = 'https://raw.githubusercontent.com/alpha-rudy/taiwan-topo/master/docs/taginfo.json'
 
 PROJECT = {
     'name': 'Taiwan TOPO',
@@ -149,7 +151,7 @@ def build():
 
     return {
         'data_format': 1,
-        'data_url': SITE_URL + '/taginfo.json',
+        'data_url': DATA_URL,
         'project': PROJECT,
         'tags': tags,
     }
