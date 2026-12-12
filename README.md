@@ -100,6 +100,27 @@ docker run --rm \
   * Mapsforge map
 * `mapsforge_style`
   * Mapsforge style
+* `taginfo`
+  * regenerate `docs/taginfo.json`, see [Taginfo](#taginfo)
+
+## Taginfo
+
+魯地圖登記在 [Taginfo Projects](https://taginfo.openstreetmap.org/projects)（#65），讓 OSM 社群查得到地圖讀了哪些 tag。taginfo 每天從 GitHub 抓 `docs/taginfo.json`：
+
+    https://raw.githubusercontent.com/alpha-rudy/taiwan-topo/master/docs/taginfo.json
+
+所以**更新 taginfo 只要 commit 並 push 到 master**，不用再去 taginfo-projects 開 PR。只有這個網址變了（repo 或分支改名、改由別的網站提供）才要去改 [taginfo-projects](https://github.com/taginfo/taginfo-projects) 的 `project_list.txt`。
+
+`docs/taginfo.json` 由 `tools/generate_taginfo.py` 從 `osm_scripts/tag-mapping.xml` 產生：
+
+* **自動：** `make taginfo` 在 tag-mapping.xml 或產生器變動時重新產生，`make daily` 每天會先跑它。看到 `git status` 裡 `docs/taginfo.json` 有修改，檢查內容後 commit、push 即可。daily build 開始前會重置工作目錄，所以這個修改只留到下一次 daily build；沒 commit 的話，之後每次 daily 都會再產生一次。
+* **手動：** 產生器不讀 `osm_scripts/process_osm.py` 和 precompiled 圖層，下列情況要自己改 `tools/generate_taginfo.py`，再跑 `make taginfo`：
+  * process_osm.py 開始讀新的 OSM tag → 加進 `EXTRA_TAGS`
+  * process_osm.py 或 precompiled 圖層造出新的 tag，又寫進了 tag-mapping.xml → 加進 `SYNTHETIC_KEYS` 或 `SYNTHETIC_TAGS`，免得把不是 OSM 的 tag 報給 taginfo
+
+The maps are listed on [Taginfo Projects](https://taginfo.openstreetmap.org/projects) (#65), which fetches `docs/taginfo.json` from the raw GitHub URL above every day: **committing and pushing it to master updates taginfo**. Only a new URL needs a change to `project_list.txt` in [taginfo-projects](https://github.com/taginfo/taginfo-projects).
+
+`make taginfo` (also run by `make daily`) regenerates the file from `osm_scripts/tag-mapping.xml` when the mapping or `tools/generate_taginfo.py` changes; review the diff, then commit and push. The generator does not read `osm_scripts/process_osm.py` or the precompiled layers: when process_osm.py starts reading an OSM tag, add it to `EXTRA_TAGS`; when the build makes up a tag that the mapping lists, add it to `SYNTHETIC_KEYS` / `SYNTHETIC_TAGS`.
 
 ## 給 App 開發者 / For app developers
 

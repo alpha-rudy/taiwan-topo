@@ -49,7 +49,7 @@ distclean:
 suites: taiwan_suites
 
 .PHONY: daily
-daily:
+daily: taginfo
 	$(MAKE) BUILD_DIR=$(ROOT_DIR)/build-taiwan styles
 	$(MAKE) BUILD_DIR=$(ROOT_DIR)/build-taiwan SUITE=taiwan mapsforge_zip poi_zip poi_v2_zip locus_poi_zip
 	$(MAKE) BUILD_DIR=$(ROOT_DIR)/build-taiwan SUITE=taiwan_bc_dem gmap nsis

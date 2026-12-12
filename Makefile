@@ -68,6 +68,7 @@ help:
 	@echo '  world_suites           every overseas region (WORLD_REGIONS in suites/batches.mk)'
 	@echo '  daily                  the Taiwan daily drop'
 	@echo '  styles                 all Mapsforge theme zips'
+	@echo '  taginfo                docs/taginfo.json, the OSM tags we read (also run by daily)'
 	@echo ''
 	@echo 'Cleaning (each distclean* also removes <BUILD_DIR>* and <INSTALL_DIR>*):'
 	@echo '  clean                  remove <BUILD_DIR>-<SUITE> and <INSTALL_DIR>-<SUITE>'

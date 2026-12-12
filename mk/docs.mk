@@ -88,3 +88,16 @@ legend_check:
 		--out-dir $(BUILD_DIR) \
 		--version "$(VERSION)" \
 		--no-pdf --check-coverage
+
+# Taginfo project file: the OSM tags the maps read, listed on
+# https://taginfo.openstreetmap.org/projects (taginfo fetches it from GitHub
+# daily). Regenerated whenever the tag mapping or the generator changes; it
+# lands in the work tree, and the change reaches taginfo once committed and
+# pushed. See "Taginfo" in README.md.
+TAGINFO_JSON := $(ROOT_DIR)/docs/taginfo.json
+
+.PHONY: taginfo
+taginfo: $(TAGINFO_JSON)
+$(TAGINFO_JSON): $(TAG_MAPPING) $(TOOLS_DIR)/generate_taginfo.py
+	$(LOG_STEP)
+	python3 $(TOOLS_DIR)/generate_taginfo.py -o $@
