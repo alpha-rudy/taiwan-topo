@@ -1,0 +1,4428 @@
+{
+  "data_format": 1,
+  "data_url": "https://rudymap.tw/taginfo.json",
+  "project": {
+    "name": "Taiwan TOPO",
+    "description": "Hiking and topographic maps of Taiwan and other mountain regions for Garmin, Mapsforge and PMTiles apps.",
+    "project_url": "https://github.com/alpha-rudy/taiwan-topo",
+    "doc_url": "https://rudymap.tw/",
+    "contact_name": "Rudy Chung",
+    "contact_email": "rudyboy.tw@gmail.com"
+  },
+  "tags": [
+    {
+      "key": "access",
+      "value": "destination",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "access",
+      "value": "no",
+      "object_types": [
+        "way"
+      ],
+      "description": "Closed trails are labelled as closed"
+    },
+    {
+      "key": "access",
+      "value": "private",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "addr:housenumber",
+      "object_types": [
+        "node",
+        "way"
+      ],
+      "description": "House numbers"
+    },
+    {
+      "key": "admin_level",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "cable_car",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "chair_lift",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "drag_lift",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "gondola",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "goods",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "magic_carpet",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "mixed_lift",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aerialway",
+      "value": "rope_tow",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "aerodrome",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "airport",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "apron",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "gate",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "helipad",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "runway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "taxiway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "aeroway",
+      "value": "terminal",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "atm",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "bank",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "bar",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "bench",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "bicycle_rental",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "biergarten",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "bus_station",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "cafe",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "charging_station",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "cinema",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "college",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "doctors",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "drinking_water",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "embassy",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "fast_food",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "ferry_terminal",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "fire_station",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "fountain",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "fuel",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "grave_yard",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "hospital",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "kindergarten",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "library",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "marketplace",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "parking",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "pharmacy",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "place_of_worship",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "police",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "post_box",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "post_office",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "pub",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "recycling",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "restaurant",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "school",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "shelter",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "shower",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "telephone",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "theatre",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "toilets",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "amenity",
+      "value": "university",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "area",
+      "value": "yes",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "area:highway",
+      "value": "pedestrian",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "block",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "bollard",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "border_control",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "chain",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "checkpoint",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "city_wall",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "cycle_barrier",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "fence",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "gate",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "kissing_gate",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "lift_gate",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "retaining_wall",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "stile",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "turnstile",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "barrier",
+      "value": "wall",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "border_type",
+      "value": "contiguous",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "border_type",
+      "value": "eez",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "boundary",
+      "value": "administrative",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "boundary",
+      "value": "maritime",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "boundary",
+      "value": "national_park",
+      "object_types": [
+        "area",
+        "node",
+        "relation",
+        "way"
+      ]
+    },
+    {
+      "key": "boundary",
+      "value": "protected_area",
+      "object_types": [
+        "area",
+        "node",
+        "relation",
+        "way"
+      ]
+    },
+    {
+      "key": "brand",
+      "object_types": [
+        "node",
+        "way"
+      ],
+      "description": "Bicycle rental brand (YouBike, Moovo)"
+    },
+    {
+      "key": "bridge",
+      "value": "movable",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "bridge",
+      "value": "yes",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "church",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "commercial",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "embassy",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "farm_auxiliary",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "government",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "gym",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "hangar",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "hospital",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "hotel",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "library",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "museum",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "office",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "roof",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "ruins",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "service",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "sports",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "temple",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "train_station",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "university",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "wall",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "building",
+      "value": "yes",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "capital",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "checkpoint:type",
+      "value": "stamp",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "cycleway",
+      "value": "lane",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "distance",
+      "object_types": [
+        "node"
+      ],
+      "description": "Distance shown on trail markers"
+    },
+    {
+      "key": "drinking_water",
+      "value": "no",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "drinking_water",
+      "value": "yes",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "ele",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ],
+      "description": "Elevation added to summit labels"
+    },
+    {
+      "key": "emergency",
+      "value": "defibrillator",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "emergency",
+      "value": "landing_site",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "emergency",
+      "value": "phone",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "emergency",
+      "value": "portable_altitude_chamber",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "gauge",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "biofuel",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "biomass",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "coal",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "diesel",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "gas",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "gasoline",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "geothermal",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "hydro",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "nuclear",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "oil",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "solar",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "tidal",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "waste",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "wave",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "generator:source",
+      "value": "wind",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "bridleway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "bus_guideway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "bus_stop",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "byway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "construction",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "cycleway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "emergency_access_point",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "footway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "ford",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "living_street",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "milestone",
+      "object_types": [
+        "node"
+      ],
+      "description": "Trail distance markers"
+    },
+    {
+      "key": "highway",
+      "value": "mini_roundabout",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "motorway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "motorway_junction",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "motorway_link",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "passing_place",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "path",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "pedestrian",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "primary",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "primary_link",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "raceway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "residential",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "road",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "secondary",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "secondary_link",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "service",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "services",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "steps",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "tertiary",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "tertiary_link",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "track",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "traffic_signals",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "trailhead",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "trunk",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "trunk_link",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "turning_circle",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "highway",
+      "value": "unclassified",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "archaeological_site",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "castle",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "memorial",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "monument",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "ruins",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "wayside_cross",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "historic",
+      "value": "wayside_shrine",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "information",
+      "value": "board",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "information",
+      "value": "guidepost",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "information",
+      "value": "mobile",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "information",
+      "value": "office",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "information",
+      "value": "route_marker",
+      "object_types": [
+        "node"
+      ],
+      "description": "Trail distance markers"
+    },
+    {
+      "key": "information",
+      "value": "terminal",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "internet_access:operator",
+      "object_types": [
+        "node"
+      ],
+      "description": "Carriers at mobile signal spots"
+    },
+    {
+      "key": "landuse",
+      "value": "allotments",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "basin",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "brownfield",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "cemetery",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "commercial",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "construction",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "farm",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "farmland",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "farmyard",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "forest",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "grass",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "greenfield",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "industrial",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "landfill",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "meadow",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "military",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "orchard",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "quarry",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "railway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "recreation_ground",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "reservoir",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "residential",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "retail",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "village_green",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "vineyard",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "landuse",
+      "value": "wood",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leaf_type",
+      "value": "broadleaved",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leaf_type",
+      "value": "leafless",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leaf_type",
+      "value": "mixed",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leaf_type",
+      "value": "needleleaved",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "common",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "dog_park",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "garden",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "golf_course",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "nature_reserve",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "park",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "picnic_table",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "pitch",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "playground",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "slipway",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "sports_centre",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "stadium",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "swimming_pool",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "leisure",
+      "value": "water_park",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "location",
+      "value": "underground",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "lock",
+      "value": "yes",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "communications_tower",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "dyke",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "embankment",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "groyne",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "lighthouse",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "mast",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "pier",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "pipeline",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "piste:halfpipe",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "reservoir_covered",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "summit_board",
+      "object_types": [
+        "node"
+      ],
+      "description": "Summit boards, labelled with rank and elevation"
+    },
+    {
+      "key": "man_made",
+      "value": "surveillance",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "survey_point",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "tower",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "water_well",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "man_made",
+      "value": "windmill",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "memorial",
+      "value": "plaque",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "memorial",
+      "value": "statue",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "memorial",
+      "value": "stolperstein",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "memorial",
+      "value": "stone",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "memorial",
+      "value": "war_memorial",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "military",
+      "value": "airfield",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "military",
+      "value": "barracks",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "military",
+      "value": "naval_base",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "mountain_pass",
+      "value": "yes",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "name",
+      "description": "Labels"
+    },
+    {
+      "key": "name:en",
+      "description": "Labels of the English maps"
+    },
+    {
+      "key": "name:zh",
+      "description": "Labels of the Chinese maps"
+    },
+    {
+      "key": "natural",
+      "value": "bay",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "beach",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "canyon",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "cape",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "cave_entrance",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "cliff",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "coastline",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "crater",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "crevasse",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "desert",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "fell",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "fjord",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "geyser",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "glacier",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "gorge",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "grassland",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "heath",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "hot_spring",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "marsh",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "mountain_area",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "mountain_range",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "peak",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "peninsula",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "rapids",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "rock",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "sand",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "scree",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "scrub",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "shingle",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "spring",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "tree",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "valley",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "volcano",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "water",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "waterfall",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "wetland",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "natural",
+      "value": "wood",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "icn",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "lcn",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "mtb",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "ncn",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "rcn",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "ucn",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "台灣高鐵",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "新北捷運",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "桃園機場捷運",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "臺中捷運",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "臺北捷運",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "臺灣鐵路",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "臺鐵",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "network",
+      "value": "高雄捷運",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "oneway",
+      "value": "-1",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "oneway",
+      "value": "no",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "oneway",
+      "value": "yes",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:difficulty",
+      "value": "advanced",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:difficulty",
+      "value": "easy",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:difficulty",
+      "value": "expert",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:difficulty",
+      "value": "freeride",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:difficulty",
+      "value": "intermediate",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:difficulty",
+      "value": "novice",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:grooming",
+      "value": "backcountry",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:grooming",
+      "value": "classic",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "downhill",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "hike",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "ice_skate",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "nordic",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "playground",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "skitour",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "sled",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "sleigh",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "piste:type",
+      "value": "snow_park",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "archipelago",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "city",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "country",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "county",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "farm",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "hamlet",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "island",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "islet",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "isolated_dwelling",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "locality",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "neighbourhood",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "ocean",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "quarter",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "sea",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "state",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "suburb",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "town",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "place",
+      "value": "village",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "power",
+      "value": "generator",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "power",
+      "value": "line",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "power",
+      "value": "minor_line",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "power",
+      "value": "plant",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "power",
+      "value": "station",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "power",
+      "value": "tower",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "protect_class",
+      "object_types": [
+        "area",
+        "node",
+        "relation",
+        "way"
+      ],
+      "description": "protect_class=1 drawn as strict reserve"
+    },
+    {
+      "key": "railway",
+      "value": "abandoned",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "crossing",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "disused",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "funicular",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "halt",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "level_crossing",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "light_rail",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "miniature",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "narrow_gauge",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "platform",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "preserved",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "rail",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "station",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "subway",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "tram",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "railway",
+      "value": "tram_stop",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "ref",
+      "description": "Road numbers, summit board ranks"
+    },
+    {
+      "key": "religion",
+      "value": "buddhist",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "religion",
+      "value": "christian",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "religion",
+      "value": "hindu",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "religion",
+      "value": "jewish",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "religion",
+      "value": "muslim",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "religion",
+      "value": "shinto",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "reservation",
+      "value": "members_only",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "route",
+      "value": "ferry",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "route",
+      "value": "hiking",
+      "object_types": [
+        "relation"
+      ],
+      "description": "Hiking routes, drawn on their member ways"
+    },
+    {
+      "key": "sac_scale",
+      "value": "alpine_hiking",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sac_scale",
+      "value": "demanding_alpine_hiking",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sac_scale",
+      "value": "demanding_mountain_hiking",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sac_scale",
+      "value": "difficult_alpine_hiking",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sac_scale",
+      "value": "hiking",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sac_scale",
+      "value": "mountain_hiking",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "service",
+      "value": "alley",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "shelter",
+      "value": "yes",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "shelter_type",
+      "value": "basic_hut",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shelter_type",
+      "value": "lean_to",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shelter_type",
+      "value": "picnic_shelter",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shelter_type",
+      "value": "public_transport",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shelter_type",
+      "value": "rock_shelter",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shelter_type",
+      "value": "weather_shelter",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "bakery",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "beverages",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "bicycle",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "books",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "butcher",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "car",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "chemist",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "convenience",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "doityourself",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "hairdresser",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "laundry",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "mall",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "organic",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "sports",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "supermarket",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "shop",
+      "value": "travel_agency",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "sport",
+      "value": "climbing",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "sport",
+      "value": "golf",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sport",
+      "value": "shooting",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sport",
+      "value": "soccer",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "sport",
+      "value": "swimming",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "sport",
+      "value": "tennis",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "station",
+      "value": "light_rail",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "station",
+      "value": "subway",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "summit:cross",
+      "value": "yes",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "surface",
+      "value": "asphalt",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "surface",
+      "value": "compacted",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "surface",
+      "value": "gravel",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "surface",
+      "value": "unpaved",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_aero",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_cgs",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_japan1",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_japan2",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_kaohsiung",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_new",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_old",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_port",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_reservoir",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_sinica",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_tainan",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_taipower",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "bm_water",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "farm_bureau",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "farm_hengchun",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_aero",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_boundary",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_exfo",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_exfo_JP",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_monopoly",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_mountain",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_suppl",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_trig",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "forest_trig_aero",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "hsinchu_water",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "kaohsiung",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "keelung",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "kinmen",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "miaoli",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "miaoli_old",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "military_zone",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "military_zone_A",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "mine",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "mine_suppl",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "navy_suppl_JP",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "navy_suppl_TW",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "navy_trig_JP",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "navy_trig_TW",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "penghu",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "polygon_IT",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "polygon_TW",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "replica",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "riverbank",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "satellite_1st",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "satellite_2nd",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "satellite_3rd",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "satellite_4th",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "satellite_gps",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "sectionstake",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "sinica_trig",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_CE",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_CS",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_FB",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_FB2",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_GO",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_GO2",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_IA",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_IA2",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_TW",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_UN",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_declination",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_eclipse",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_noname",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_port",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_taipower",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "suppl_taisho",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "taipei",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "taipei_tax",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "taipeic",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "taiwanp",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_1st",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_1st_IC",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_2nd",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_2nd_CS",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_2nd_IC",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_2nd_MC",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_2nd_RE",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_3rd",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_3rd_CS",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_3rd_IC",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_3rd_MC",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "trig_3rd_RE",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "water_boundary",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "water_reservoir",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "water_suppl",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "water_taipei",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "survey_point",
+      "value": "water_trig",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "alpine_hut",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "apartment",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "attraction",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "camp_site",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "caravan_site",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "chalet",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "hostel",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "hotel",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "information",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "museum",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "picnic_site",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "viewpoint",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "wilderness_hut",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tourism",
+      "value": "zoo",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tower",
+      "value": "communication",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tower",
+      "value": "observation",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tower",
+      "value": "windmill",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "tracktype",
+      "value": "grade1",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "tracktype",
+      "value": "grade2",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "tracktype",
+      "value": "grade3",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "tracktype",
+      "value": "grade4",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "tracktype",
+      "value": "grade5",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "trail_visibility",
+      "value": "bad",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "trail_visibility",
+      "value": "excellent",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "trail_visibility",
+      "value": "good",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "trail_visibility",
+      "value": "horrible",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "trail_visibility",
+      "value": "intermediate",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "trail_visibility",
+      "value": "no",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "tunnel",
+      "value": "no",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "tunnel",
+      "value": "yes",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "vending",
+      "value": "bicycle_tube",
+      "object_types": [
+        "node"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "canal",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "dam",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "dock",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "drain",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "lock_gate",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "rapids",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "river",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "riverbank",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "stream",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "water_point",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "waterfall",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "waterway",
+      "value": "weir",
+      "object_types": [
+        "area",
+        "node",
+        "way"
+      ]
+    },
+    {
+      "key": "wood",
+      "value": "coniferous",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "wood",
+      "value": "deciduous",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    },
+    {
+      "key": "wood",
+      "value": "mixed",
+      "object_types": [
+        "area",
+        "way"
+      ]
+    }
+  ]
+}
