@@ -2579,6 +2579,11 @@ def _local(name: str) -> tuple[str, str]:
     return "", name
 
 
+def _clean_style(style: str) -> str:
+    """A style attribute without empty declarations, which vector_graphics fails on ("fill:red; ")."""
+    return ";".join(d.strip() for d in style.split(";") if d.strip())
+
+
 def _inline_svg_image(img: ET.Element, n: int) -> ET.Element | None:
     """The <g> that draws an <image> whose href is an SVG data URI, with the icon's own elements.
 
@@ -2612,7 +2617,7 @@ def _inline_svg_image(img: ET.Element, n: int) -> ET.Element | None:
     for k, v in icon.attrib.items():
         ns, local = _local(k)
         if not ns and local not in _SVG_ROOT_PLACEMENT:
-            g.set(local, v)
+            g.set(local, _clean_style(v) if local == "style" else v)
     # drop editor metadata and foreign elements and attributes; rename ids and their references
     ids: set[str] = set()
     kept: list[ET.Element] = []
@@ -2638,6 +2643,8 @@ def _inline_svg_image(img: ET.Element, n: int) -> ET.Element | None:
             v = el.attrib.pop(k)
             if ns == _XLINK_NS and local == "href":
                 el.set("href", ref(v))
+            elif not ns and local == "style":
+                el.set("style", _clean_style(ref(v)))
             elif not ns:
                 el.set(local, f"i{n}-{v}" if local == "id" else ref(v))
         for sub in el:
