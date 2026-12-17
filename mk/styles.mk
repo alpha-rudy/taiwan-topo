@@ -26,7 +26,10 @@ STYLE_LEGEND_PDF := $(ROOT_DIR)/docs/legend/legend_detail.pdf
 #   $3 variant: styles/$3/derive.sed, and the build subdirectory
 #   $4 resource folder name          $5 theme XML name
 #   $6 / $7 name of the legend PDF / PNG it carries, or empty for none
-STYLE_DOCS = $(if $1,$(STYLE_LEGEND_PDF)) $(if $2,docs/MOI_OSM.png)
+#
+# A zip that carries the PDF legend also carries legend.json and its swatches
+# (LEGEND_JSON, in mk/pmtiles.mk).
+STYLE_DOCS = $(if $1,$(STYLE_LEGEND_PDF) $(LEGEND_JSON)) $(if $2,docs/MOI_OSM.png)
 STYLE_RUDY_FILES := $(call style_files,styles/mapsforge_style/moiosm_res) \
 	styles/mapsforge_style/MOI_OSM.xml styles/mapsforge_style/License.txt
 
@@ -43,7 +46,7 @@ $$($1_VAR): $$(call style_files,$3) $$(call STYLE_DOCS,$6,$7) $$(VERSION_STAMP)
 	cp -a $3 $$(BUILD_DIR)/$4
 	cat $3/$5 | \
 		$$(SED_CMD) -e "s/__version__/$$(VERSION)/g" > $$(BUILD_DIR)/$4/$5
-	$(if $6,cp $$(STYLE_LEGEND_PDF) $$(BUILD_DIR)/$4/$6)
+	$(if $6,cp $$(STYLE_LEGEND_PDF) $$(BUILD_DIR)/$4/$6 && cp -R $$(LEGEND_JSON_FILES) $$(BUILD_DIR)/$4/)
 	$(if $7,cp docs/MOI_OSM.png $$(BUILD_DIR)/$4/$7)
 	$(if $(filter dir,$8),cd $$(BUILD_DIR) && $$(ZIP_CMD) $$@ $4/,cd $$(BUILD_DIR)/$4 && $$(ZIP_CMD) $$@ *)
 endef
@@ -68,7 +71,7 @@ $$($1_VAR): $$(STYLE_RUDY_FILES) $$(call style_files,styles/$3) $$(call STYLE_DO
 			-e "s,file:/moiosm_res,file:/$4,g" \
 			-f styles/$3/derive.sed \
 		> $$(BUILD_DIR)/$3/$5
-	$(if $6,cp $$(STYLE_LEGEND_PDF) $$(BUILD_DIR)/$3/$6)
+	$(if $6,cp $$(STYLE_LEGEND_PDF) $$(BUILD_DIR)/$3/$6 && cp -R $$(LEGEND_JSON_FILES) $$(BUILD_DIR)/$3/)
 	$(if $7,cp docs/MOI_OSM.png $$(BUILD_DIR)/$3/$7)
 	cd $$(BUILD_DIR)/$3 && $$(ZIP_CMD) $$@ *
 endef
