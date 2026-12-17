@@ -1,0 +1,42 @@
+# legend.json：給 App 讀的圖例
+
+魯地圖的樣式 zip 裡，PDF 圖例旁邊有一份 `legend.json`，另有 `legend/` 目錄，裡面每項一張 SVG 圖示。App 可以拿它們做自己的圖例畫面。
+
+- **在哪裡**：Mapsforge 樣式 zip（含 hs、Lite、Locus 版）與 `rudymap_pmtiles_style.zip` 都有，跟主題 XML 或 `style.json` 放在同一層。每次發版都由 `tools/build_legend.py --json-dir` 重新產生，內容跟樣式同版。
+- **涵蓋哪一套樣式**：圖例描述的是魯地圖主題 `MOI_OSM.xml`。向量版的 `style.json` 是從同一份主題轉出來的，所以兩版共用這一份，每一項另外標出向量版有沒有畫。
+- **語言**：文字目前只有繁體中文，語言寫在頂層的 `language`。
+
+## 頂層
+
+| 欄位 | 內容 |
+|---|---|
+| `format` | 固定是 `"rudymap-legend"` |
+| `format_version` | 格式版本，目前是 `1`。只加欄位不會升版；改名、刪欄位或改變既有欄位的意思才會升版 |
+| `version` | 樣式的版本，跟同一個 zip 裡的樣式相同 |
+| `theme` | 圖例依據的主題檔，`"MOI_OSM.xml"` |
+| `language` | 文字的語言，`"zh-Hant"` |
+| `categories` | 分類，依顯示順序排列：`id`、`name`、`description` |
+| `colors`、`shapes` | `items` 裡 `colors`、`shapes` 各個值的名稱：`id`、`name` |
+| `items` | 圖例項目，依顯示順序排列 |
+
+## 每一項（`items`）
+
+| 欄位 | 內容 |
+|---|---|
+| `id` | 項目代號 |
+| `category` | 所屬分類的 `id` |
+| `name`、`description` | 名稱與說明 |
+| `geometry` | `point`、`line` 或 `area` |
+| `match` | 地圖檔裡被畫成這個符號的資料：`element` 是 `node` 或 `way`；`closed` 是 `yes`（面）、`no`（線）或 `any`；`tags` 是標籤。大多是 OSM 原本的標籤，有些是建置時加的（例如 `zl`、`highlight`、`survey_point`），不一定能在 OSM 上直接查到 |
+| `search_terms` | 搜尋用的別名 |
+| `core` | 是否列入登山常用的速查表 |
+| `min_zoom` | 從這一級縮放開始畫 |
+| `layers` | 主題選單裡控制這一項的圖層：`id`、`name`，以及預設是否開啟（`default_on`）。預設關閉的項目，使用者要先在主題選單打開該圖層才看得到 |
+| `vector` | 向量版 `style.json` 有沒有畫：`drawn` 是 `yes`、`partial`（只畫了一部分）或 `no`；`note` 是 `partial`、`no` 的原因，`yes` 時為 `null` |
+| `swatch` | 圖示的路徑，相對於 `legend.json`，例如 `legend/poi_trailhead.svg`。圖示跟網頁版圖例是同一張，136×74，帶淺色底 |
+| `colors`、`shapes` | 用顏色、形狀找符號時的分類，值的名稱見頂層 |
+| `example` | 實景範例位置：`place`、`lat`、`lon`、`zoom`；沒有範例時為 `null` |
+
+## 圖示的 SVG
+
+圖示只用常見的 SVG 寫法，App 端的 SVG 套件也畫得出來（Flutter 的 `vector_graphics` 編譯器逐張驗證過）：沒有內嵌 SVG 的 data URI，沒有 `<textPath>`、`paint-order`、`<style>`、filter、mask、marker。文字用 `sans-serif`，字寬依各平台的系統字型而略有不同。
