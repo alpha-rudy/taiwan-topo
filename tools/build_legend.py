@@ -2563,6 +2563,86 @@ def render_pdf_onepage_html(
     )
 
 
+LEGEND_JSON_FORMAT_VERSION = 1
+
+
+def write_legend_json(
+    out_dir: Path,
+    categories: list[dict[str, Any]],
+    entries: list[LegendEntry],
+    pmtiles_diffs: list[PmtilesDiffItem],
+    export_spec: PmtilesExportSpec | None,
+    version: str,
+) -> Path:
+    """Write the legend as data for apps: out_dir/legend.json, and each item's swatch as
+    out_dir/legend/<id>.svg (the picture the web legend shows, standalone)."""
+    diff_by_id = {d.id: d for d in pmtiles_diffs}
+    swatch_dir = out_dir / "legend"
+    if swatch_dir.is_dir():
+        shutil.rmtree(swatch_dir)
+    swatch_dir.mkdir(parents=True)
+    items: list[dict[str, Any]] = []
+    for e in entries:
+        # whether the PMTiles style draws it: not at all when its features are not in the
+        # vector tiles or no style.json layer draws its rules, partly when some are missing
+        d = diff_by_id.get(e.id)
+        if export_spec is not None and not export_spec.is_exported(e.geom, e.tags):
+            vector = {"drawn": "no", "note": "向量圖磚未收錄這類資料"}
+        elif d is None:
+            vector = {"drawn": "yes", "note": None}
+        elif d.diff_kind == "partial":
+            vector = {"drawn": "partial", "note": d.reason}
+        else:
+            vector = {"drawn": "no", "note": d.reason}
+        (swatch_dir / f"{e.id}.svg").write_text(e.svg_detail, encoding="utf-8")
+        example = None
+        if e.example:
+            example = {k: e.example[k] for k in ("place", "lat", "lon", "zoom") if k in e.example}
+        items.append(
+            {
+                "id": e.id,
+                "category": e.category,
+                "name": e.name,
+                "description": e.desc,
+                "geometry": e.geom,
+                # a map-file feature the theme draws this way: OSM tags, some of them set by the
+                # build (zl, highlight, survey_point...); name is only the swatch's sample label
+                "match": {
+                    "element": e.e,
+                    "closed": e.closed,
+                    "tags": {k: v for k, v in e.tags.items() if k != "name"},
+                },
+                "search_terms": e.aliases,
+                "core": e.compact,
+                "min_zoom": e.zoom_min,
+                "layers": [
+                    {"id": o.cat, "name": o.name_zh, "default_on": o.enabled_default} for o in e.overlays
+                ],
+                "vector": vector,
+                "swatch": f"legend/{e.id}.svg",
+                "colors": e.colors,
+                "shapes": e.shapes,
+                "example": example,
+            }
+        )
+    doc = {
+        "format": "rudymap-legend",
+        "format_version": LEGEND_JSON_FORMAT_VERSION,
+        "version": version,
+        "theme": "MOI_OSM.xml",
+        "language": "zh-Hant",
+        "categories": [
+            {"id": c["id"], "name": c["name"], "description": c.get("desc", "")} for c in categories
+        ],
+        "colors": [{"id": k, "name": n} for k, n, _ in COLOR_META],
+        "shapes": [{"id": k, "name": n} for k, n in SHAPE_META],
+        "items": items,
+    }
+    out = out_dir / "legend.json"
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
 def print_html_to_pdf(html_path: Path, pdf_path: Path) -> None:
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if not chrome:
@@ -2605,6 +2685,11 @@ def main() -> None:
     parser.add_argument("--no-pdf", action="store_true", help="Skip generating PDF files")
     parser.add_argument("--check-coverage", action="store_true", help="Report MOI_OSM.xml rule coverage")
     parser.add_argument("--dump-meta", type=Path, help="Optional JSON path to dump evaluated legend metadata")
+    parser.add_argument(
+        "--json-dir",
+        type=Path,
+        help="Also write legend.json and its swatches (legend/<id>.svg) here, for apps",
+    )
     args = parser.parse_args()
 
     categories, entries, covered_srcs, all_theme_srcs, uncataloged = build_entries(
@@ -2744,6 +2829,10 @@ def main() -> None:
         print(f"Wrote {detail_pdf} ({detail_pdf.stat().st_size // 1024} KB)")
         print(f"Wrote {compact_pdf} ({compact_pdf.stat().st_size // 1024} KB)")
         print(f"Wrote {onepage_pdf} ({onepage_pdf.stat().st_size // 1024} KB)")
+
+    if args.json_dir:
+        out = write_legend_json(args.json_dir, categories, entries, pmtiles_diffs, export_spec, args.version)
+        print(f"Wrote {out} ({out.stat().st_size // 1024} KB, {len(entries)} swatches)")
 
     if args.dump_meta:
         meta = [
