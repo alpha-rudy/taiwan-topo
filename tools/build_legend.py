@@ -2752,8 +2752,9 @@ def write_legend_json(
             old = None
         if isinstance(old, dict) and old.get("format") == "rudymap-legend":
             for it in old.get("items", []):
-                name = Path(str(it.get("swatch", ""))).name
-                if name.endswith(".svg") and (swatch_dir / name).is_file():
+                rel = str(it.get("swatch", ""))
+                name = rel.removeprefix("legend/")
+                if rel.startswith("legend/") and "/" not in name and name.endswith(".svg") and (swatch_dir / name).is_file():
                     (swatch_dir / name).unlink()
     swatch_dir.mkdir(parents=True, exist_ok=True)
     items: list[dict[str, Any]] = []
