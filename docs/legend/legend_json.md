@@ -27,11 +27,11 @@
 | `category` | 所屬分類的 `id` |
 | `name`、`description` | 名稱與說明 |
 | `geometry` | `point`、`line` 或 `area` |
-| `match` | 地圖檔裡被畫成這個符號的資料：`element` 是 `node` 或 `way`；`closed` 是 `yes`（面）、`no`（線）或 `any`；`tags` 是標籤。大多是 OSM 原本的標籤，有些是建置時加的（例如 `zl`、`highlight`、`survey_point`），不一定能在 OSM 上直接查到 |
+| `match` | 地圖檔裡被畫成這個符號的資料：`element` 是 `node` 或 `way`；`closed` 是 `yes`（面）、`no`（線）或 `any`；`tags` 是標籤，值是 `*` 表示要有這個標籤、值不拘 (例如山屋要有 `name` 才畫)。大多是 OSM 原本的標籤，有些是建置時加的（例如 `zl`、`highlight`、`survey_point`），不一定能在 OSM 上直接查到 |
 | `search_terms` | 搜尋用的別名 |
 | `core` | 是否列入登山常用的速查表 |
-| `min_zoom` | 從這一級縮放開始畫 |
-| `layers` | 主題選單裡控制這一項的圖層：`id`、`name`，以及預設是否開啟（`default_on`）。預設關閉的項目，使用者要先在主題選單打開該圖層才看得到 |
+| `min_zoom` | 符合 `match` 的地物從這一級縮放開始畫 (不算文字)。同一種地物在不同縮放可能畫成不同樣子，所以不一定是圖示上的這個樣子 |
+| `layers` | 主題選單裡控制這一項的圖層：`id` 是主題 XML 裡 `<layer id>` (預設樣式 `elmt-hiking` 底下的 overlay，例如 `elmt-surveypoint-h`)、`name`，以及預設是否開啟（`default_on`）。預設關閉的項目，使用者要先在主題選單打開該圖層才看得到 |
 | `vector` | 向量版 `style.json` 有沒有畫：`drawn` 是 `yes`、`partial`（只畫了一部分）或 `no`；`note` 是 `partial`、`no` 的原因，`yes` 時為 `null` |
 | `swatch` | 圖示的路徑，相對於 `legend.json`，例如 `legend/poi_trailhead.svg`。圖示跟網頁版圖例是同一張，136×74，帶淺色底 |
 | `colors`、`shapes` | 用顏色、形狀找符號時的分類，值的名稱見頂層 |

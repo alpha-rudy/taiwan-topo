@@ -85,6 +85,7 @@ class OverlayInfo:
     cat: str
     name_zh: str
     enabled_default: bool
+    layer: str = ""
 
 
 @dataclass
@@ -112,6 +113,8 @@ class LegendEntry:
     shapes: list[str] = field(default_factory=list)
     zoom_min: int = 0
     overlays: list[OverlayInfo] = field(default_factory=list)
+    # whether a drawing rule needs a name (any value), not just the swatch's sample label
+    name_required: bool = False
     matched_srcs: set[str] = field(default_factory=set)
     matched_count: int = 0
     taiwan_count: int | None = None
@@ -145,7 +148,7 @@ def parse_stylemenu_overlays(root: ET.Element, style_id: str = "elmt-hiking") ->
         for cat_el in lay.findall("cat"):
             cid = cat_el.get("id", "")
             if cid and cid not in result:
-                result[cid] = OverlayInfo(cat=cid, name_zh=label, enabled_default=enabled)
+                result[cid] = OverlayInfo(cat=cid, name_zh=label, enabled_default=enabled, layer=lid)
     return result
 
 
@@ -1331,6 +1334,8 @@ class PmtilesExportSpec:
     water_natural: set[str]
     hiking_networks: set[str]
     cycle_networks: set[str]
+    highway_area: set[str] = field(default_factory=set)
+    area_access: set[str] = field(default_factory=set)
 
     def is_exported(self, geom: str, tags: dict[str, str]) -> bool:
         """Return True if process.lua exports this feature type into PMTiles."""
@@ -1354,6 +1359,13 @@ class PmtilesExportSpec:
                 return True
             if "building" in clean:
                 return True
+            # highway areas and their access textures (process.lua's highway_area_zoom)
+            if clean.get("area:highway") in self.tm_ways.get("area:highway", set()):
+                return True
+            if tags.get("area") in self.tm_ways.get("area", set()) and (
+                clean.get("highway") in self.highway_area or clean.get("access") in self.area_access
+            ):
+                return True
             # military areas: process.lua's own feature, not the land cover table;
             # the theme's two rules: landuse=military without a military tag, or a
             # kept military value without a landuse
@@ -1366,9 +1378,7 @@ class PmtilesExportSpec:
                 if v in self.landcover.get(k, set()) and v in self.tm_ways.get(k, set()):
                     return True
             return False
-        # line
-        if "oneway" in clean:
-            return False
+        # line (oneway is an attribute of the highway it is on)
         if "contour_ext" in clean:
             return True
         if clean.get("hknetwork") in self.hiking_networks or clean.get("highlight") == "yes":
@@ -1469,6 +1479,8 @@ def parse_pmtiles_export_spec(process_lua_path: Path, tag_mapping_path: Path) ->
         water_natural=_extract_lua_flat_set(lua_txt, "water_natural"),
         hiking_networks=_extract_lua_flat_set(lua_txt, "hiking_networks"),
         cycle_networks=_extract_lua_flat_set(lua_txt, "cycle_networks"),
+        highway_area=_extract_lua_flat_set(lua_txt, "highway_area_values"),
+        area_access=_extract_lua_flat_set(lua_txt, "area_access_values"),
     )
 
 
@@ -1972,6 +1984,14 @@ def build_entries(
         )
         entry.matched_count = len(matched)
         entry.zoom_min = min_zoom
+        if "name" in tags:
+            unnamed, _ = match_rows(
+                rows, active_cats, e, closed, {k: v for k, v in tags.items() if k != "name"},
+                zoom, extra_cats, set(overlay_map.keys()),
+            )
+            def _drawn(rs: list[dict[str, Any]]) -> int:
+                return sum(1 for r in rs if r["instr"] not in ("caption", "pathText"))
+            entry.name_required = _drawn(unnamed) < _drawn(matched)
 
         # Collect overlay layers required by matched visual instructions
         seen_ov: set[str] = set()
@@ -2722,9 +2742,20 @@ def write_legend_json(
     out_dir/legend/<id>.svg (the picture the web legend shows, standalone)."""
     diff_by_id = {d.id: d for d in pmtiles_diffs}
     swatch_dir = out_dir / "legend"
-    if swatch_dir.is_dir():
-        shutil.rmtree(swatch_dir)
-    swatch_dir.mkdir(parents=True)
+    # remove only the swatches a previous legend.json here wrote, never the directory:
+    # out_dir may be any directory, docs/ included
+    old_json = out_dir / "legend.json"
+    if old_json.is_file():
+        try:
+            old = json.loads(old_json.read_text(encoding="utf-8"))
+        except ValueError:
+            old = None
+        if isinstance(old, dict) and old.get("format") == "rudymap-legend":
+            for it in old.get("items", []):
+                name = Path(str(it.get("swatch", ""))).name
+                if name.endswith(".svg") and (swatch_dir / name).is_file():
+                    (swatch_dir / name).unlink()
+    swatch_dir.mkdir(parents=True, exist_ok=True)
     items: list[dict[str, Any]] = []
     for e in entries:
         # whether the PMTiles style draws it: not at all when its features are not in the
@@ -2750,17 +2781,25 @@ def write_legend_json(
                 "description": e.desc,
                 "geometry": e.geom,
                 # a map-file feature the theme draws this way: OSM tags, some of them set by the
-                # build (zl, highlight, survey_point...); name is only the swatch's sample label
+                # build (zl, highlight, survey_point...). name's value is only the swatch's sample
+                # label: kept as "*" (any value) when a drawing rule needs one, dropped otherwise
                 "match": {
                     "element": e.e,
                     "closed": e.closed,
-                    "tags": {k: v for k, v in e.tags.items() if k != "name"},
+                    "tags": {
+                        k: ("*" if k == "name" else v)
+                        for k, v in e.tags.items()
+                        if k != "name" or e.name_required
+                    },
                 },
                 "search_terms": e.aliases,
                 "core": e.compact,
                 "min_zoom": e.zoom_min,
+                # the theme menu's <layer id>s (style elmt-hiking) that switch it on and off
                 "layers": [
-                    {"id": o.cat, "name": o.name_zh, "default_on": o.enabled_default} for o in e.overlays
+                    {"id": o.layer, "name": o.name_zh, "default_on": o.enabled_default}
+                    for i, o in enumerate(e.overlays)
+                    if o.layer not in {p.layer for p in e.overlays[:i]}
                 ],
                 "vector": vector,
                 "swatch": f"legend/{e.id}.svg",
