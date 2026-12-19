@@ -2798,10 +2798,13 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
         elif e.geom == "area" and e.tags.get("natural") == "water":
             ids = {"water"} & set(order)
         elif e.tags.get("network") in ("lcn", "rcn", "ncn", "icn", "mtb"):
-            # the vector edition draws cycle routes from their own source, on the road or track
-            # line the road or track item already names
-            out[e.id] = [lid for lid in order if lid == "cycle-route"]
-            continue
+            # the vector edition draws cycle routes from their own source; a route on a track or
+            # road keeps only that, the line being the track or road item's, while a cycleway
+            # is a line of its own as well
+            ids = {"cycle-route"} & set(order)
+            if e.tags.get("highway") != "cycleway":
+                out[e.id] = sorted(ids)
+                continue
         variants = [e.tags]
         if "zl" in e.tags and e.tags["zl"].isdigit():
             variants = [{**e.tags, "zl": z} for z in zl_tiers(e)]
