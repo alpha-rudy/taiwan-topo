@@ -2797,11 +2797,17 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
             ids = {lid for lid in order if lid.startswith("contour-") and level in lid.split("-")}
         elif e.geom == "area" and e.tags.get("natural") == "water":
             ids = {"water"} & set(order)
-        if e.tags.get("network") in ("lcn", "rcn", "ncn", "icn", "mtb"):
-            ids |= {"cycle-route"} & set(order)
+        elif e.tags.get("network") in ("lcn", "rcn", "ncn", "icn", "mtb"):
+            # the vector edition draws cycle routes from their own source, on the road or track
+            # line the road or track item already names
+            out[e.id] = [lid for lid in order if lid == "cycle-route"]
+            continue
         variants = [e.tags]
         if "zl" in e.tags and e.tags["zl"].isdigit():
             variants = [{**e.tags, "zl": z} for z in zl_tiers(e)]
+        if e.tags.get("oneway") == "yes":
+            # the tiles carry oneway=-1 too, drawn against the way's direction
+            variants += [{**t, "oneway": "-1"} for t in variants]
         values = {str(v) for v in e.tags.values()}
         for tags in variants:
             mrows, _ = match_rows(rows_any_zoom, active_cats, e.e, e.closed, tags, 0, e.extra_cats, all_ov_cats)
