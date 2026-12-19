@@ -85,6 +85,7 @@ class OverlayInfo:
     cat: str
     name_zh: str
     enabled_default: bool
+    layer: str = ""
 
 
 @dataclass
@@ -112,6 +113,8 @@ class LegendEntry:
     shapes: list[str] = field(default_factory=list)
     zoom_min: int = 0
     overlays: list[OverlayInfo] = field(default_factory=list)
+    # whether a drawing rule needs a name (any value), not just the swatch's sample label
+    name_required: bool = False
     matched_srcs: set[str] = field(default_factory=set)
     matched_count: int = 0
     taiwan_count: int | None = None
@@ -145,7 +148,7 @@ def parse_stylemenu_overlays(root: ET.Element, style_id: str = "elmt-hiking") ->
         for cat_el in lay.findall("cat"):
             cid = cat_el.get("id", "")
             if cid and cid not in result:
-                result[cid] = OverlayInfo(cat=cid, name_zh=label, enabled_default=enabled)
+                result[cid] = OverlayInfo(cat=cid, name_zh=label, enabled_default=enabled, layer=lid)
     return result
 
 
@@ -1331,6 +1334,8 @@ class PmtilesExportSpec:
     water_natural: set[str]
     hiking_networks: set[str]
     cycle_networks: set[str]
+    highway_area: set[str] = field(default_factory=set)
+    area_access: set[str] = field(default_factory=set)
 
     def is_exported(self, geom: str, tags: dict[str, str]) -> bool:
         """Return True if process.lua exports this feature type into PMTiles."""
@@ -1354,6 +1359,13 @@ class PmtilesExportSpec:
                 return True
             if "building" in clean:
                 return True
+            # highway areas and their access textures (process.lua's highway_area_zoom)
+            if clean.get("area:highway") in self.tm_ways.get("area:highway", set()):
+                return True
+            if tags.get("area") in self.tm_ways.get("area", set()) and (
+                clean.get("highway") in self.highway_area or clean.get("access") in self.area_access
+            ):
+                return True
             # military areas: process.lua's own feature, not the land cover table;
             # the theme's two rules: landuse=military without a military tag, or a
             # kept military value without a landuse
@@ -1366,9 +1378,7 @@ class PmtilesExportSpec:
                 if v in self.landcover.get(k, set()) and v in self.tm_ways.get(k, set()):
                     return True
             return False
-        # line
-        if "oneway" in clean:
-            return False
+        # line (oneway is an attribute of the highway it is on)
         if "contour_ext" in clean:
             return True
         if clean.get("hknetwork") in self.hiking_networks or clean.get("highlight") == "yes":
@@ -1469,6 +1479,8 @@ def parse_pmtiles_export_spec(process_lua_path: Path, tag_mapping_path: Path) ->
         water_natural=_extract_lua_flat_set(lua_txt, "water_natural"),
         hiking_networks=_extract_lua_flat_set(lua_txt, "hiking_networks"),
         cycle_networks=_extract_lua_flat_set(lua_txt, "cycle_networks"),
+        highway_area=_extract_lua_flat_set(lua_txt, "highway_area_values"),
+        area_access=_extract_lua_flat_set(lua_txt, "area_access_values"),
     )
 
 
@@ -1972,6 +1984,14 @@ def build_entries(
         )
         entry.matched_count = len(matched)
         entry.zoom_min = min_zoom
+        if "name" in tags:
+            unnamed, _ = match_rows(
+                rows, active_cats, e, closed, {k: v for k, v in tags.items() if k != "name"},
+                zoom, extra_cats, set(overlay_map.keys()),
+            )
+            def _drawn(rs: list[dict[str, Any]]) -> int:
+                return sum(1 for r in rs if r["instr"] not in ("caption", "pathText"))
+            entry.name_required = _drawn(unnamed) < _drawn(matched)
 
         # Collect overlay layers required by matched visual instructions
         seen_ov: set[str] = set()
@@ -2563,6 +2583,250 @@ def render_pdf_onepage_html(
     )
 
 
+LEGEND_JSON_FORMAT_VERSION = 1
+
+_SVG_NS = "http://www.w3.org/2000/svg"
+_XLINK_NS = "http://www.w3.org/1999/xlink"
+# Attributes of an icon's root <svg> that place it rather than paint it.
+_SVG_ROOT_PLACEMENT = {"width", "height", "viewBox", "version", "x", "y", "id", "enable-background", "preserveAspectRatio"}
+
+
+def _local(name: str) -> tuple[str, str]:
+    """(namespace, local name) of an ElementTree tag or attribute name."""
+    if name.startswith("{"):
+        ns, _, local = name[1:].partition("}")
+        return ns, local
+    return "", name
+
+
+def _clean_style(style: str) -> str:
+    """A style attribute without empty declarations, which vector_graphics fails on ("fill:red; ")."""
+    return ";".join(d.strip() for d in style.split(";") if d.strip())
+
+
+def _inline_svg_image(img: ET.Element, n: int) -> ET.Element | None:
+    """The <g> that draws an <image> whose href is an SVG data URI, with the icon's own elements.
+
+    Its ids get the prefix i<n>- so that icons in one swatch cannot collide."""
+    href = img.get("href") or img.get(f"{{{_XLINK_NS}}}href") or ""
+    m = re.match(r"data:image/svg\+xml;base64,(.*)$", href, re.S)
+    if not m:
+        return None
+    icon = ET.fromstring(base64.b64decode(m.group(1)))
+    vb = [float(v) for v in re.split(r"[\s,]+", icon.get("viewBox", "").strip()) if v]
+    if len(vb) != 4:
+        vb = [0.0, 0.0, _parse_float_px(icon.get("width"), 1.0), _parse_float_px(icon.get("height"), 1.0)]
+    x, y = float(img.get("x", "0")), float(img.get("y", "0"))
+    w, h = float(img.get("width", vb[2])), float(img.get("height", vb[3]))
+    if img.get("preserveAspectRatio", "").strip() == "none":
+        sx, sy = w / vb[2], h / vb[3]
+        tx, ty = x - vb[0] * sx, y - vb[1] * sy
+    else:  # xMidYMid meet, the default and all the legend writes
+        sx = sy = min(w / vb[2], h / vb[3])
+        tx = x + (w - vb[2] * sx) / 2 - vb[0] * sx
+        ty = y + (h - vb[3] * sy) / 2 - vb[1] * sy
+    # an image shows only its own box: the outer group clips to it, in the image's coordinates
+    outer = ET.Element(f"{{{_SVG_NS}}}g")
+    if img.get("transform"):
+        outer.set("transform", img.get("transform"))
+    clip = ET.SubElement(outer, f"{{{_SVG_NS}}}clipPath", {"id": f"i{n}-box"})
+    ET.SubElement(clip, f"{{{_SVG_NS}}}rect", {"x": f"{x:g}", "y": f"{y:g}", "width": f"{w:g}", "height": f"{h:g}"})
+    clipped = ET.SubElement(outer, f"{{{_SVG_NS}}}g", {"clip-path": f"url(#i{n}-box)"})
+    g = ET.SubElement(clipped, f"{{{_SVG_NS}}}g")
+    g.set("transform", f"translate({tx:.4g},{ty:.4g}) scale({sx:.6g},{sy:.6g})")
+    for k, v in icon.attrib.items():
+        ns, local = _local(k)
+        if not ns and local not in _SVG_ROOT_PLACEMENT:
+            g.set(local, _clean_style(v) if local == "style" else v)
+    # drop editor metadata and foreign elements and attributes; rename ids and their references
+    ids: set[str] = set()
+    kept: list[ET.Element] = []
+    for child in list(icon):
+        if _local(child.tag)[0] == _SVG_NS and _local(child.tag)[1] != "metadata":
+            kept.append(child)
+    for child in kept:
+        for el in child.iter():
+            if el.get("id"):
+                ids.add(el.get("id"))
+
+    def ref(v: str) -> str:
+        v = re.sub(r"url\(#([^)]+)\)", lambda r: f"url(#i{n}-{r.group(1)})" if r.group(1) in ids else r.group(0), v)
+        if v.startswith("#") and v[1:] in ids:
+            v = f"#i{n}-{v[1:]}"
+        return v
+
+    def clean(el: ET.Element) -> None:
+        for sub in [s for s in el if _local(s.tag)[0] != _SVG_NS or _local(s.tag)[1] == "metadata"]:
+            el.remove(sub)
+        for k in list(el.attrib):
+            ns, local = _local(k)
+            v = el.attrib.pop(k)
+            if ns == _XLINK_NS and local == "href":
+                el.set("href", ref(v))
+            elif not ns and local == "style":
+                el.set("style", _clean_style(ref(v)))
+            elif not ns:
+                el.set(local, f"i{n}-{v}" if local == "id" else ref(v))
+        for sub in el:
+            clean(sub)
+
+    for child in kept:
+        clean(child)
+        g.append(child)
+    return outer
+
+
+def _halo_text(text: ET.Element) -> list[ET.Element]:
+    """A <text> drawn stroke first (paint-order="stroke"), as two: the stroke, then the fill."""
+    if text.get("paint-order") != "stroke" or not text.get("stroke"):
+        return [text]
+    text.attrib.pop("paint-order")
+    under = ET.fromstring(ET.tostring(text))
+    under.set("fill", text.get("stroke"))
+    text.attrib.pop("stroke")
+    text.attrib.pop("stroke-width", None)
+    return [under, text]
+
+
+def app_swatch_svg(svg: str) -> str:
+    """A legend swatch an app's SVG renderer can draw, as it is drawn here.
+
+    Renderers built for apps (Flutter's vector_graphics among them) draw no SVG given as an
+    <image> data URI, no <textPath> and no paint-order. So each embedded icon becomes its own
+    elements, a label along the sample line is set at the line's midpoint turned along it, and
+    a haloed label is drawn as two texts."""
+    ET.register_namespace("", _SVG_NS)
+    ET.register_namespace("xlink", _XLINK_NS)
+    root = ET.fromstring(svg)
+    paths = {el.get("id"): el.get("d", "") for el in root.iter(f"{{{_SVG_NS}}}path") if el.get("id")}
+    n = 0
+    for parent in list(root.iter()):
+        # last child first, so replacing one with two keeps the earlier indices
+        for i, child in reversed(list(enumerate(parent))):
+            tag = _local(child.tag)[1]
+            new: list[ET.Element] = [child]
+            if tag == "image":
+                g = _inline_svg_image(child, n)
+                if g is not None:
+                    new, n = [g], n + 1
+            elif tag == "text":
+                tp = child.find(f"{{{_SVG_NS}}}textPath")
+                if tp is not None:
+                    nums = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", paths.get((tp.get("href") or "#")[1:], ""))]
+                    if len(nums) == 8:  # M p0 C p1, p2, p3: the swatch's sample line
+                        p = [(nums[k], nums[k + 1]) for k in range(0, 8, 2)]
+                        x, y, ang = _bezier_point_angle(p[0], p[1], p[2], p[3], 0.5)
+                        child.remove(tp)
+                        child.text = tp.text
+                        child.set("x", f"{x:.1f}")
+                        child.set("y", f"{y:.1f}")
+                        child.set("text-anchor", tp.get("text-anchor", "middle"))
+                        child.set("transform", f"rotate({ang:.1f} {x:.1f} {y:.1f})")
+                new = [t for c in new for t in (_halo_text(c) if _local(c.tag)[1] == "text" else [c])]
+            if new != [child]:
+                parent.remove(child)
+                for k, el in enumerate(new):
+                    parent.insert(i + k, el)
+    return ET.tostring(root, encoding="unicode")
+
+
+def write_legend_json(
+    out_dir: Path,
+    categories: list[dict[str, Any]],
+    entries: list[LegendEntry],
+    pmtiles_diffs: list[PmtilesDiffItem],
+    export_spec: PmtilesExportSpec | None,
+    version: str,
+) -> Path:
+    """Write the legend as data for apps: out_dir/legend.json, and each item's swatch as
+    out_dir/legend/<id>.svg (the picture the web legend shows, standalone)."""
+    diff_by_id = {d.id: d for d in pmtiles_diffs}
+    swatch_dir = out_dir / "legend"
+    # remove only the swatches a previous legend.json here wrote, never the directory:
+    # out_dir may be any directory, docs/ included
+    old_json = out_dir / "legend.json"
+    if old_json.is_file():
+        try:
+            old = json.loads(old_json.read_text(encoding="utf-8"))
+        except ValueError:
+            old = None
+        if isinstance(old, dict) and old.get("format") == "rudymap-legend":
+            for it in old.get("items", []):
+                rel = str(it.get("swatch", ""))
+                name = rel.removeprefix("legend/")
+                if rel.startswith("legend/") and "/" not in name and name.endswith(".svg") and (swatch_dir / name).is_file():
+                    (swatch_dir / name).unlink()
+    swatch_dir.mkdir(parents=True, exist_ok=True)
+    items: list[dict[str, Any]] = []
+    for e in entries:
+        # whether the PMTiles style draws it: not at all when its features are not in the
+        # vector tiles or no style.json layer draws its rules, partly when some are missing
+        d = diff_by_id.get(e.id)
+        if export_spec is not None and not export_spec.is_exported(e.geom, e.tags):
+            vector = {"drawn": "no", "note": "向量圖磚未收錄這類資料"}
+        elif d is None:
+            vector = {"drawn": "yes", "note": None}
+        elif d.diff_kind == "partial":
+            vector = {"drawn": "partial", "note": d.reason}
+        else:
+            vector = {"drawn": "no", "note": d.reason}
+        (swatch_dir / f"{e.id}.svg").write_text(app_swatch_svg(e.svg_detail), encoding="utf-8")
+        example = None
+        if e.example:
+            example = {k: e.example[k] for k in ("place", "lat", "lon", "zoom") if k in e.example}
+        items.append(
+            {
+                "id": e.id,
+                "category": e.category,
+                "name": e.name,
+                "description": e.desc,
+                "geometry": e.geom,
+                # a map-file feature the theme draws this way: OSM tags, some of them set by the
+                # build (zl, highlight, survey_point...). name's value is only the swatch's sample
+                # label: kept as "*" (any value) when a drawing rule needs one, dropped otherwise
+                "match": {
+                    "element": e.e,
+                    "closed": e.closed,
+                    "tags": {
+                        k: ("*" if k == "name" else v)
+                        for k, v in e.tags.items()
+                        if k != "name" or e.name_required
+                    },
+                },
+                "search_terms": e.aliases,
+                "core": e.compact,
+                "min_zoom": e.zoom_min,
+                # the theme menu's <layer id>s (style elmt-hiking) that switch it on and off
+                "layers": [
+                    {"id": o.layer, "name": o.name_zh, "default_on": o.enabled_default}
+                    for i, o in enumerate(e.overlays)
+                    if o.layer not in {p.layer for p in e.overlays[:i]}
+                ],
+                "vector": vector,
+                "swatch": f"legend/{e.id}.svg",
+                "colors": e.colors,
+                "shapes": e.shapes,
+                "example": example,
+            }
+        )
+    doc = {
+        "format": "rudymap-legend",
+        "format_version": LEGEND_JSON_FORMAT_VERSION,
+        "version": version,
+        "theme": "MOI_OSM.xml",
+        "language": "zh-Hant",
+        "categories": [
+            {"id": c["id"], "name": c["name"], "description": c.get("desc", "")} for c in categories
+        ],
+        "colors": [{"id": k, "name": n} for k, n, _ in COLOR_META],
+        "shapes": [{"id": k, "name": n} for k, n in SHAPE_META],
+        "items": items,
+    }
+    out = out_dir / "legend.json"
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
 def print_html_to_pdf(html_path: Path, pdf_path: Path) -> None:
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if not chrome:
@@ -2605,6 +2869,11 @@ def main() -> None:
     parser.add_argument("--no-pdf", action="store_true", help="Skip generating PDF files")
     parser.add_argument("--check-coverage", action="store_true", help="Report MOI_OSM.xml rule coverage")
     parser.add_argument("--dump-meta", type=Path, help="Optional JSON path to dump evaluated legend metadata")
+    parser.add_argument(
+        "--json-dir",
+        type=Path,
+        help="Also write legend.json and its swatches (legend/<id>.svg) here, for apps",
+    )
     args = parser.parse_args()
 
     categories, entries, covered_srcs, all_theme_srcs, uncataloged = build_entries(
@@ -2744,6 +3013,10 @@ def main() -> None:
         print(f"Wrote {detail_pdf} ({detail_pdf.stat().st_size // 1024} KB)")
         print(f"Wrote {compact_pdf} ({compact_pdf.stat().st_size // 1024} KB)")
         print(f"Wrote {onepage_pdf} ({onepage_pdf.stat().st_size // 1024} KB)")
+
+    if args.json_dir:
+        out = write_legend_json(args.json_dir, categories, entries, pmtiles_diffs, export_spec, args.version)
+        print(f"Wrote {out} ({out.stat().st_size // 1024} KB, {len(entries)} swatches)")
 
     if args.dump_meta:
         meta = [

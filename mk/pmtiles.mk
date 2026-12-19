@@ -119,6 +119,37 @@ $(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_style/moiosm
 	$(LOG_STEP)
 	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_STYLE) $(ROOT_DIR)/styles/mapsforge_style/moiosm_res $(SPRITE_DIR)
 
+# The legend as data for apps (tools/build_legend.py --json-dir): legend.json
+# and a swatch per item, legend/<id>.svg, the picture the web legend shows. It
+# is the Rudy theme's legend (MOI_OSM.xml) and says for each item whether
+# style.json draws it too, so one copy goes into the Mapsforge theme zips that
+# carry the PDF legend and into the PMTiles style zip (LEGEND_JSON_FILES).
+# Unlike the PDF it needs no Chrome, so it is built with each release. The
+# HTML pages the tool also writes stay in LEGEND_JSON_DIR. It reads no
+# archive: the legend's Taiwan counts are for the web page, so --pmtiles names
+# a file that is never there rather than letting the tool pick up a build's.
+LEGEND_JSON_DIR := $(BUILD_DIR)/legend_json
+LEGEND_JSON := $(LEGEND_JSON_DIR)/legend.json
+LEGEND_JSON_FILES := $(LEGEND_JSON) $(LEGEND_JSON_DIR)/legend
+$(LEGEND_JSON): $(ROOT_DIR)/docs/legend/catalog.toml $(call style_files,styles/mapsforge_style) \
+		$(PMTILES_STYLE) $(PMTILES_PROCESS) \
+		$(TAG_MAPPING) $(TOOLS_DIR)/build_legend.py $(TOOLS_DIR)/pmtiles_theme.py $(VERSION_STAMP)
+	$(LOG_STEP)
+	mkdir -p $(LEGEND_JSON_DIR)
+	python3 $(TOOLS_DIR)/build_legend.py --no-pdf \
+		--catalog docs/legend/catalog.toml \
+		--theme styles/mapsforge_style/MOI_OSM.xml \
+		--res-dir styles/mapsforge_style/moiosm_res \
+		--templates-dir docs/legend \
+		--samples-dir $(LEGEND_JSON_DIR)/samples \
+		--pmtiles $(LEGEND_JSON_DIR)/none.pmtiles \
+		--pmtiles-style $(PMTILES_STYLE) \
+		--process-lua $(PMTILES_PROCESS) \
+		--tag-mapping $(TAG_MAPPING) \
+		--out-dir $(LEGEND_JSON_DIR) \
+		--json-dir $(LEGEND_JSON_DIR) \
+		--version "$(VERSION)"
+
 # The PMTiles styles in one zip, shared by every region as the Mapsforge theme
 # zip is: style.json and paper.json with their sprites. Built with Taiwan's
 # archive each week, so a style and the tiles it draws match.
@@ -141,7 +172,7 @@ PMTILES_WEB_GLYPH_RANGES := $(ROOT_DIR)/styles/pmtiles_style/web-glyph-ranges.tx
 pmtiles_style_zip: $(PMTILES_STYLE_ZIP)
 $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE_PAPER) $(GLYPHS) \
 		styles/mapsforge_style/License.txt styles/pmtiles_style/glyphs-LICENSE.txt $(PMTILES_STYLE_GLYPH_RANGES) \
-		$(TOOLS_DIR)/pmtiles-style-pack.py $(VERSION_STAMP) $(PMTILES_SCHEMA_STAMP)
+		$(TOOLS_DIR)/pmtiles-style-pack.py $(VERSION_STAMP) $(PMTILES_SCHEMA_STAMP) $(LEGEND_JSON)
 	$(LOG_STEP)
 	-rm -f $@
 	rm -rf $(BUILD_DIR)/pmtiles_style
@@ -150,6 +181,7 @@ $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE
 	PMTILES_SCHEMA='$(PMTILES_SCHEMA)' python3 $(TOOLS_DIR)/pmtiles-style-pack.py $(BUILD_DIR)/pmtiles_style "$(VERSION)" $(GLYPHS_DIR) \
 		$(PMTILES_STYLE_GLYPH_RANGES) $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE)
 	cp styles/pmtiles_style/glyphs-LICENSE.txt $(BUILD_DIR)/pmtiles_style/glyphs/LICENSE.txt
+	cp -R $(LEGEND_JSON_FILES) $(BUILD_DIR)/pmtiles_style/
 	cd $(BUILD_DIR)/pmtiles_style && $(ZIP_CMD) $@ *
 
 # Regenerate paper.json after style.json, MOI_OSM.xml or MOI_OSM_twmap.xml
