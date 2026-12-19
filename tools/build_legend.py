@@ -2730,6 +2730,41 @@ def app_swatch_svg(svg: str) -> str:
     return ET.tostring(root, encoding="unicode")
 
 
+def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: list[LegendEntry]) -> dict[str, list[str]]:
+    """Each entry's style.json layer ids, in style order: the layers that draw the theme
+    rules it matches at any zoom (labels included). style.json is derived from the same
+    theme, so a layer named <prefix>-<n> draws rule n and <prefix>-x<m> instruction m.
+    Contour lines and lakes are drawn by named layers and are mapped by name."""
+    if not pmtiles_style_path.is_file():
+        return {}
+    style = json.loads(pmtiles_style_path.read_text(encoding="utf-8"))
+    order = [str(lay.get("id", "")) for lay in style.get("layers", [])]
+    by_rule: dict[tuple[str, int], list[str]] = {}
+    for lid in order:
+        m = re.fullmatch(r"[a-z_]+-(x?)(\d+)", lid)
+        if m:
+            by_rule.setdefault((m.group(1), int(m.group(2))), []).append(lid)
+    root, active_cats, rows = pt.all_rows(str(theme_path), style_id="elmt-hiking")
+    all_ov_cats = set(parse_stylemenu_overlays(root, style_id="elmt-hiking").keys())
+    rows_any_zoom = [{**r, "zmin": 0, "zmax": 99} for r in rows]
+    out: dict[str, list[str]] = {}
+    for e in entries:
+        ids: set[str] = set()
+        level = {"elevation_major": "major", "elevation_medium": "medium", "elevation_minor": "minor"}.get(
+            e.tags.get("contour_ext", "")
+        )
+        if level:
+            ids = {lid for lid in order if lid.startswith("contour-") and level in lid.split("-")}
+        elif e.geom == "area" and e.tags.get("natural") == "water":
+            ids = {"water"} & set(order)
+        mrows, _ = match_rows(rows_any_zoom, active_cats, e.e, e.closed, e.tags, 0, e.extra_cats, all_ov_cats)
+        for r in mrows:
+            key = ("", r["n"]) if r["n"] is not None else ("x", r["m"])
+            ids.update(by_rule.get(key, []))
+        out[e.id] = [lid for lid in order if lid in ids]
+    return out
+
+
 def write_legend_json(
     out_dir: Path,
     categories: list[dict[str, Any]],
@@ -2737,6 +2772,7 @@ def write_legend_json(
     pmtiles_diffs: list[PmtilesDiffItem],
     export_spec: PmtilesExportSpec | None,
     version: str,
+    style_layers: dict[str, list[str]] | None = None,
 ) -> Path:
     """Write the legend as data for apps: out_dir/legend.json, and each item's swatch as
     out_dir/legend/<id>.svg (the picture the web legend shows, standalone)."""
@@ -2770,6 +2806,8 @@ def write_legend_json(
             vector = {"drawn": "partial", "note": d.reason}
         else:
             vector = {"drawn": "no", "note": d.reason}
+        # the style.json layers (same zip) that draw it, for telling a tapped feature apart
+        vector["style_layers"] = [] if vector["drawn"] == "no" else (style_layers or {}).get(e.id, [])
         (swatch_dir / f"{e.id}.svg").write_text(app_swatch_svg(e.svg_detail), encoding="utf-8")
         example = None
         if e.example:
@@ -3015,7 +3053,10 @@ def main() -> None:
         print(f"Wrote {onepage_pdf} ({onepage_pdf.stat().st_size // 1024} KB)")
 
     if args.json_dir:
-        out = write_legend_json(args.json_dir, categories, entries, pmtiles_diffs, export_spec, args.version)
+        out = write_legend_json(
+            args.json_dir, categories, entries, pmtiles_diffs, export_spec, args.version,
+            vector_style_layers(args.theme, args.pmtiles_style, entries),
+        )
         print(f"Wrote {out} ({out.stat().st_size // 1024} KB, {len(entries)} swatches)")
 
     if args.dump_meta:
