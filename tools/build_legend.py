@@ -2816,6 +2816,16 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
                     cands = kept or cands
                 ids.update(cands)
         out[e.id] = [lid for lid in order if lid in ids]
+    # An item whose tags hold all of another item's (one-way arrows on a road, the network halo
+    # on a trail) is that item plus what it adds: it keeps only the layers the other lacks, so a
+    # tap on the road or trail line names the road or trail, unless nothing would be left.
+    for e in entries:
+        own = set(out[e.id])
+        for o in entries:
+            if o is not e and o.e == e.e and o.tags.items() < e.tags.items():
+                own -= set(out[o.id])
+        if own:
+            out[e.id] = [lid for lid in out[e.id] if lid in own]
     return out
 
 def write_legend_json(
