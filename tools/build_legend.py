@@ -2730,6 +2730,113 @@ def app_swatch_svg(svg: str) -> str:
     return ET.tostring(root, encoding="unicode")
 
 
+def _layer_classes(flt: Any) -> set[str] | None:
+    """The `class` values a style.json filter admits, read off its `["in", ["get", "class"],
+    ["literal", [...]]]` or `["==", ["get", "class"], v]` clauses; None when it has none."""
+    found: set[str] | None = None
+    if isinstance(flt, list) and flt:
+        if flt[0] in ("in", "==") and len(flt) == 3 and flt[1] == ["get", "class"]:
+            v = flt[2]
+            vals = v[1] if isinstance(v, list) and v and v[0] == "literal" else [v]
+            return {str(x) for x in vals}
+        if flt[0] == "all":
+            for part in flt[1:]:
+                got = _layer_classes(part)
+                if got is not None:
+                    found = got if found is None else found & got
+    return found
+
+
+def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: list[LegendEntry]) -> dict[str, list[str]]:
+    """Each entry's style.json layer ids, in style order: the layers that draw the theme
+    rules it matches at any zoom (labels included). style.json is derived from the same
+    theme, so a layer named <prefix>-<n> draws rule n and <prefix>-x<m> instruction m; where
+    one rule is split into layers by `class`, only those admitting the entry's tag values
+    count. The build writes zl 0-2; an entry with a zl stands for its own tier up to the next
+    entry's of the same tags (zl=0 for 0-1 when another has zl=2, all three when it is alone). Contour lines,
+    lakes and the cycle routes are drawn by named layers and are mapped by name."""
+    if not pmtiles_style_path.is_file():
+        return {}
+    style = json.loads(pmtiles_style_path.read_text(encoding="utf-8"))
+    layers = {str(lay.get("id", "")): lay for lay in style.get("layers", [])}
+    order = list(layers)
+    by_rule: dict[tuple[str, int], list[str]] = {}
+    for lid in order:
+        m = re.fullmatch(r"[a-z_]+-(x?)(\d+)", lid)
+        if m:
+            by_rule.setdefault((m.group(1), int(m.group(2))), []).append(lid)
+    root, active_cats, rows = pt.all_rows(str(theme_path), style_id="elmt-hiking")
+    all_ov_cats = set(parse_stylemenu_overlays(root, style_id="elmt-hiking").keys())
+    rows_any_zoom = [{**r, "zmin": 0, "zmax": 99} for r in rows]
+
+    def same_but_zl(e: LegendEntry) -> tuple[Any, ...]:
+        return (e.e, e.closed, tuple(sorted((k, v) for k, v in e.tags.items() if k not in ("zl", "name", "ele"))))
+
+    # the zl tiers each item stands for: its own up to the next item's of the same tags
+    # (百岳 zl=0 stands for 0-1, 小百岳 zl=2 for 2), all of them for a lone item
+    zl_of: dict[tuple[Any, ...], list[int]] = {}
+    for e in entries:
+        if "zl" in e.tags and e.tags["zl"].isdigit():
+            zl_of.setdefault(same_but_zl(e), []).append(int(e.tags["zl"]))
+
+    def zl_tiers(e: LegendEntry) -> list[str]:
+        tiers = zl_of[same_but_zl(e)]
+        own = int(e.tags["zl"])
+        if len(tiers) == 1:
+            return ["0", "1", "2"]
+        nxt = min([z for z in tiers if z > own], default=3)
+        return [str(z) for z in range(own, nxt)]
+
+    out: dict[str, list[str]] = {}
+    for e in entries:
+        ids: set[str] = set()
+        level = {"elevation_major": "major", "elevation_medium": "medium", "elevation_minor": "minor"}.get(
+            e.tags.get("contour_ext", "")
+        )
+        if level:
+            ids = {lid for lid in order if lid.startswith("contour-") and level in lid.split("-")}
+        elif e.geom == "area" and e.tags.get("natural") == "water":
+            ids = {"water"} & set(order)
+        elif e.tags.get("network") in ("lcn", "rcn", "ncn", "icn", "mtb"):
+            # the vector edition draws cycle routes from their own source; a route on a track or
+            # road keeps only that, the line being the track or road item's, while a cycleway
+            # is a line of its own as well
+            ids = {"cycle-route"} & set(order)
+            if e.tags.get("highway") != "cycleway":
+                out[e.id] = sorted(ids)
+                continue
+        variants = [e.tags]
+        if "zl" in e.tags and e.tags["zl"].isdigit():
+            variants = [{**e.tags, "zl": z} for z in zl_tiers(e)]
+        if e.tags.get("oneway") == "yes":
+            # the tiles carry oneway=-1 too, drawn against the way's direction
+            variants += [{**t, "oneway": "-1"} for t in variants]
+        values = {str(v) for v in e.tags.values()}
+        for tags in variants:
+            mrows, _ = match_rows(rows_any_zoom, active_cats, e.e, e.closed, tags, 0, e.extra_cats, all_ov_cats)
+            for r in mrows:
+                cands = by_rule.get(("", r["n"]) if r["n"] is not None else ("x", r["m"]), [])
+                if len(cands) > 1:
+                    kept = []
+                    for lid in cands:
+                        cls = _layer_classes(layers[lid].get("filter"))
+                        if cls is None or cls & values:
+                            kept.append(lid)
+                    cands = kept or cands
+                ids.update(cands)
+        out[e.id] = [lid for lid in order if lid in ids]
+    # An item whose tags hold all of another item's (one-way arrows on a road, the network halo
+    # on a trail) is that item plus what it adds: it keeps only the layers the other lacks, so a
+    # tap on the road or trail line names the road or trail, unless nothing would be left.
+    for e in entries:
+        own = set(out[e.id])
+        for o in entries:
+            if o is not e and o.e == e.e and o.tags.items() < e.tags.items():
+                own -= set(out[o.id])
+        if own:
+            out[e.id] = [lid for lid in out[e.id] if lid in own]
+    return out
+
 def write_legend_json(
     out_dir: Path,
     categories: list[dict[str, Any]],
@@ -2737,6 +2844,7 @@ def write_legend_json(
     pmtiles_diffs: list[PmtilesDiffItem],
     export_spec: PmtilesExportSpec | None,
     version: str,
+    style_layers: dict[str, list[str]] | None = None,
 ) -> Path:
     """Write the legend as data for apps: out_dir/legend.json, and each item's swatch as
     out_dir/legend/<id>.svg (the picture the web legend shows, standalone)."""
@@ -2770,6 +2878,8 @@ def write_legend_json(
             vector = {"drawn": "partial", "note": d.reason}
         else:
             vector = {"drawn": "no", "note": d.reason}
+        # the style.json layers (same zip) that draw it, for telling a tapped feature apart
+        vector["style_layers"] = [] if vector["drawn"] == "no" else (style_layers or {}).get(e.id, [])
         (swatch_dir / f"{e.id}.svg").write_text(app_swatch_svg(e.svg_detail), encoding="utf-8")
         example = None
         if e.example:
@@ -3015,7 +3125,10 @@ def main() -> None:
         print(f"Wrote {onepage_pdf} ({onepage_pdf.stat().st_size // 1024} KB)")
 
     if args.json_dir:
-        out = write_legend_json(args.json_dir, categories, entries, pmtiles_diffs, export_spec, args.version)
+        out = write_legend_json(
+            args.json_dir, categories, entries, pmtiles_diffs, export_spec, args.version,
+            vector_style_layers(args.theme, args.pmtiles_style, entries),
+        )
         print(f"Wrote {out} ({out.stat().st_size // 1024} KB, {len(entries)} swatches)")
 
     if args.dump_meta:
