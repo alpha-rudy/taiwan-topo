@@ -2752,8 +2752,8 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
     rules it matches at any zoom (labels included). style.json is derived from the same
     theme, so a layer named <prefix>-<n> draws rule n and <prefix>-x<m> instruction m; where
     one rule is split into layers by `class`, only those admitting the entry's tag values
-    count. An entry that is the catalog's only one for its tags but zl stands for every zl
-    tier (the build writes zl 0-2: milestones, emergency access points). Contour lines,
+    count. The build writes zl 0-2; an entry with a zl stands for its own tier up to the next
+    entry's of the same tags (zl=0 for 0-1 when another has zl=2, all three when it is alone). Contour lines,
     lakes and the cycle routes are drawn by named layers and are mapped by name."""
     if not pmtiles_style_path.is_file():
         return {}
@@ -2772,10 +2772,20 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
     def same_but_zl(e: LegendEntry) -> tuple[Any, ...]:
         return (e.e, e.closed, tuple(sorted((k, v) for k, v in e.tags.items() if k not in ("zl", "name", "ele"))))
 
-    zl_siblings: dict[tuple[Any, ...], int] = {}
+    # the zl tiers each item stands for: its own up to the next item's of the same tags
+    # (百岳 zl=0 stands for 0-1, 小百岳 zl=2 for 2), all of them for a lone item
+    zl_of: dict[tuple[Any, ...], list[int]] = {}
     for e in entries:
-        if "zl" in e.tags:
-            zl_siblings[same_but_zl(e)] = zl_siblings.get(same_but_zl(e), 0) + 1
+        if "zl" in e.tags and e.tags["zl"].isdigit():
+            zl_of.setdefault(same_but_zl(e), []).append(int(e.tags["zl"]))
+
+    def zl_tiers(e: LegendEntry) -> list[str]:
+        tiers = zl_of[same_but_zl(e)]
+        own = int(e.tags["zl"])
+        if len(tiers) == 1:
+            return ["0", "1", "2"]
+        nxt = min([z for z in tiers if z > own], default=3)
+        return [str(z) for z in range(own, nxt)]
 
     out: dict[str, list[str]] = {}
     for e in entries:
@@ -2790,8 +2800,8 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
         if e.tags.get("network") in ("lcn", "rcn", "ncn", "icn", "mtb"):
             ids |= {"cycle-route"} & set(order)
         variants = [e.tags]
-        if "zl" in e.tags and zl_siblings.get(same_but_zl(e)) == 1:
-            variants = [{**e.tags, "zl": z} for z in ("0", "1", "2")]
+        if "zl" in e.tags and e.tags["zl"].isdigit():
+            variants = [{**e.tags, "zl": z} for z in zl_tiers(e)]
         values = {str(v) for v in e.tags.values()}
         for tags in variants:
             mrows, _ = match_rows(rows_any_zoom, active_cats, e.e, e.closed, tags, 0, e.extra_cats, all_ov_cats)
