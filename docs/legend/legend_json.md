@@ -46,7 +46,7 @@
 3. 一個圖層同時屬於好幾項時 (例如一般步道和長程登山路線共用同一組線)，拿各項 `match.tags` 跟地物的屬性比，留下最吻合的：地物有這個屬性時值要相同 (`*` 和數字只看有沒有這個屬性)；地物沒有這個屬性時，值等於地物的 `class` 或 `subclass` 也算吻合 (例如 `highway=path` 在圖磚裡是 `class=path`)；其他情況算不吻合。都不吻合時全部留著。
 4. 同一項只列一次，依序列出。
 
-`style_layers` 只對同一版的 `style.json` 有效，兩者的 `version` 對不上時不要用它。預設關閉的圖層沒畫在地圖上，點不到。
+`style_layers` 只對同一版的 `style.json` 有效：`legend.json` 的 `version` 跟 `style.json` 的 `metadata["taiwan-topo:version"]` 不同時不要用它 (`style.json` 頂層的 `version` 是 MapLibre 樣式規格的版本 `8`，不是這個)。預設關閉的圖層沒畫在地圖上，點不到。
 
 ## 圖示的 SVG
 

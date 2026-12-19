@@ -2730,15 +2730,36 @@ def app_swatch_svg(svg: str) -> str:
     return ET.tostring(root, encoding="unicode")
 
 
+def _layer_classes(flt: Any) -> set[str] | None:
+    """The `class` values a style.json filter admits, read off its `["in", ["get", "class"],
+    ["literal", [...]]]` or `["==", ["get", "class"], v]` clauses; None when it has none."""
+    found: set[str] | None = None
+    if isinstance(flt, list) and flt:
+        if flt[0] in ("in", "==") and len(flt) == 3 and flt[1] == ["get", "class"]:
+            v = flt[2]
+            vals = v[1] if isinstance(v, list) and v and v[0] == "literal" else [v]
+            return {str(x) for x in vals}
+        if flt[0] == "all":
+            for part in flt[1:]:
+                got = _layer_classes(part)
+                if got is not None:
+                    found = got if found is None else found & got
+    return found
+
+
 def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: list[LegendEntry]) -> dict[str, list[str]]:
     """Each entry's style.json layer ids, in style order: the layers that draw the theme
     rules it matches at any zoom (labels included). style.json is derived from the same
-    theme, so a layer named <prefix>-<n> draws rule n and <prefix>-x<m> instruction m.
-    Contour lines and lakes are drawn by named layers and are mapped by name."""
+    theme, so a layer named <prefix>-<n> draws rule n and <prefix>-x<m> instruction m; where
+    one rule is split into layers by `class`, only those admitting the entry's tag values
+    count. An entry that is the catalog's only one for its tags but zl stands for every zl
+    tier (the build writes zl 0-2: milestones, emergency access points). Contour lines,
+    lakes and the cycle routes are drawn by named layers and are mapped by name."""
     if not pmtiles_style_path.is_file():
         return {}
     style = json.loads(pmtiles_style_path.read_text(encoding="utf-8"))
-    order = [str(lay.get("id", "")) for lay in style.get("layers", [])]
+    layers = {str(lay.get("id", "")): lay for lay in style.get("layers", [])}
+    order = list(layers)
     by_rule: dict[tuple[str, int], list[str]] = {}
     for lid in order:
         m = re.fullmatch(r"[a-z_]+-(x?)(\d+)", lid)
@@ -2747,6 +2768,15 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
     root, active_cats, rows = pt.all_rows(str(theme_path), style_id="elmt-hiking")
     all_ov_cats = set(parse_stylemenu_overlays(root, style_id="elmt-hiking").keys())
     rows_any_zoom = [{**r, "zmin": 0, "zmax": 99} for r in rows]
+
+    def same_but_zl(e: LegendEntry) -> tuple[Any, ...]:
+        return (e.e, e.closed, tuple(sorted((k, v) for k, v in e.tags.items() if k not in ("zl", "name", "ele"))))
+
+    zl_siblings: dict[tuple[Any, ...], int] = {}
+    for e in entries:
+        if "zl" in e.tags:
+            zl_siblings[same_but_zl(e)] = zl_siblings.get(same_but_zl(e), 0) + 1
+
     out: dict[str, list[str]] = {}
     for e in entries:
         ids: set[str] = set()
@@ -2757,13 +2787,26 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
             ids = {lid for lid in order if lid.startswith("contour-") and level in lid.split("-")}
         elif e.geom == "area" and e.tags.get("natural") == "water":
             ids = {"water"} & set(order)
-        mrows, _ = match_rows(rows_any_zoom, active_cats, e.e, e.closed, e.tags, 0, e.extra_cats, all_ov_cats)
-        for r in mrows:
-            key = ("", r["n"]) if r["n"] is not None else ("x", r["m"])
-            ids.update(by_rule.get(key, []))
+        if e.tags.get("network") in ("lcn", "rcn", "ncn", "icn", "mtb"):
+            ids |= {"cycle-route"} & set(order)
+        variants = [e.tags]
+        if "zl" in e.tags and zl_siblings.get(same_but_zl(e)) == 1:
+            variants = [{**e.tags, "zl": z} for z in ("0", "1", "2")]
+        values = {str(v) for v in e.tags.values()}
+        for tags in variants:
+            mrows, _ = match_rows(rows_any_zoom, active_cats, e.e, e.closed, tags, 0, e.extra_cats, all_ov_cats)
+            for r in mrows:
+                cands = by_rule.get(("", r["n"]) if r["n"] is not None else ("x", r["m"]), [])
+                if len(cands) > 1:
+                    kept = []
+                    for lid in cands:
+                        cls = _layer_classes(layers[lid].get("filter"))
+                        if cls is None or cls & values:
+                            kept.append(lid)
+                    cands = kept or cands
+                ids.update(cands)
         out[e.id] = [lid for lid in order if lid in ids]
     return out
-
 
 def write_legend_json(
     out_dir: Path,
