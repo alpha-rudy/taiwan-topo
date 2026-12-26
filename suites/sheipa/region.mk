@@ -2,7 +2,7 @@
 REGION := Sheipa
 DEM_NAME := MOI
 MAP_LANG := zh
-ELEVATION_FILE = ele_taiwan_10_100_500-2026.pbf
+ELEVATION_FILE = ele_taiwan_10_100_500-2027.pbf
 EXTRACT_FILE := taiwan-latest
 BOUNDING_BOX := true
 LEFT := 120.993
