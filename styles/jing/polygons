@@ -837,7 +837,7 @@ tourism = zoo [0x22 resolution 20]
 # highway = services (wird derzeit nicht unterstützt)
 
 # Weg, Platz oder Straße auf der nur Fußgänger erlaubt sind (z.B. Fußgängerzone). Typisch für Einkaufspassagen.
-highway = pedestrian & area = yes [0x33 resolution 20]
+highway = pedestrian & area = yes [0x33 resolution 22]
 # Wird in "lines" derzeit nicht unterstützt.
 # highway = footway & area = yes [0x33 resolution 20]
 

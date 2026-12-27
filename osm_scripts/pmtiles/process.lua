@@ -87,7 +87,7 @@ local function read_mapping(section)
 end
 
 -- poi_canon maps a raw value to the value Mapsforge stores for it (an
--- equivalent value such as amenity=clinic is stored as hospital).
+-- equivalent value such as amenity=clinic is stored as doctors).
 local poi_mapping, poi_canon = read_mapping("pois")
 local way_mapping, way_canon = read_mapping("ways")
 
@@ -165,9 +165,9 @@ local generic_poi_tag_keys = {
 local generic_poi_theme_zoom = {
     amenity = {
         bar=16, bench=14, bicycle_rental_Moovo=15, bicycle_rental_YouBike=15, biergarten=16,
-        bus_station=14, cafe=16, cinema=14, college=14, doctors=14, drinking_water=14, embassy=14,
+        bus_station=14, cafe=16, cinema=14, college=14, doctors=16, drinking_water=14, embassy=14,
         fast_food=16, ferry_terminal=14, fire_station=14, fountain=14, fuel=14, hospital=14,
-        kindergarten=14, library=14, parking=14, pharmacy=14, place_of_worship=14, police=14,
+        kindergarten=14, library=14, parking=14, pharmacy=16, place_of_worship=14, police=14,
         pub=16, recycling=14, restaurant=16, school=14, shelter=13, shower=14, telephone=14,
         theatre=14, toilets=14, university=14, water_point=14
     },
@@ -191,7 +191,7 @@ local generic_poi_theme_zoom = {
         board=14, guidepost=14, mobile=14, office=14, terminal=14, trail_milestone=15
     },
     emergency = {
-        defibrillator=14, landing_site=14, phone=14, portable_altitude_chamber=14
+        defibrillator=15, landing_site=14, phone=14, portable_altitude_chamber=14
     },
     barrier = {
         block=14, bollard=14, border_control=14, chain=14, cycle_barrier=14, gate=14,
@@ -609,7 +609,7 @@ local generic_area_poi_zoom = {
     sport = { climbing=13, golf=14, shooting=14, soccer=14, tennis=14 },
     climbing = { cl_yes=13 },
     leisure = { golf_course=14, playground=14, slipway=14, sports_centre=14, stadium=14, water_park=14 },
-    amenity = { bar=16, bicycle_rental_Moovo=15, bicycle_rental_YouBike=15, biergarten=16, bus_station=14, cafe=16, college=14, doctors=14, embassy=14, fast_food=16, ferry_terminal=14, fountain=14, fuel=14, hospital=14, kindergarten=14, parking=14, pharmacy=14, place_of_worship=14, police=14, pub=16, recycling=14, restaurant=16, school=14, shower=14, theatre=14, university=14 },
+    amenity = { bar=16, bicycle_rental_Moovo=15, bicycle_rental_YouBike=15, biergarten=16, bus_station=14, cafe=16, college=14, doctors=16, embassy=14, fast_food=16, ferry_terminal=14, fountain=14, fuel=14, hospital=14, kindergarten=14, parking=14, pharmacy=16, place_of_worship=14, police=14, pub=16, recycling=14, restaurant=16, school=14, shower=14, theatre=14, university=14 },
     emergency = { landing_site=14 },
     building = { church=14, embassy=14, library=14, museum=14, ruins=14, temple=14 },
     tourism = { attraction=14, museum=14, picnic_site=14, zoo=14 },
@@ -658,6 +658,19 @@ local function generic_area_poi()
             return
         end
     end
+end
+
+-- First Mapsforge zoom of a road or trail. Mapsforge shows a way from the lowest
+-- zoom-appear of all its tags: walk (process_osm.py) brings trails in before
+-- sidewalks, and members of hiking routes are there from the start, so they
+-- show from 13, where the theme starts to draw them.
+local function highway_zoom(highway, on_hiking_route)
+    local z = way_mapping.highway[highway]
+    if z == nil then return nil end
+    local wz = way_mapping.walk[Find("walk")]
+    if wz ~= nil and wz < z then z = wz end
+    if on_hiking_route and z > 13 then z = 13 end
+    return z
 end
 
 function way_function()
@@ -851,7 +864,7 @@ function way_function()
     -- transportation (roads / trails / rail / aerialway)
     -- roads and trails: only the values tag-mapping.xml keeps, from its
     -- zoom-appear minus one (MapLibre zoom = Mapsforge zoom - 1)
-    local hz = way_mapping.highway[highway]
+    local hz = highway_zoom(highway, in_set(hknet, hiking_networks) or highlight == "yes")
     if hz ~= nil then
         Layer("transportation", false)
         Attribute("class", highway)

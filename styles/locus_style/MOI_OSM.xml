@@ -4766,13 +4766,13 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <caption k="name" symbol-id="s_emergency_phone" position="above" font-style="bold" font-size="10" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="amenity" v="pharmacy">
+    <rule e="any" k="amenity" v="pharmacy" zoom-min="16">
       <symbol id="s_pharmacy" priority="82" src="file:moiosm_res/s_pharmacy.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_pharmacy" position="above" font-style="bold" font-size="10" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="amenity" v="doctors">
+    <rule e="any" k="amenity" v="doctors" zoom-min="16">
       <symbol id="s_doctors" priority="82" src="file:moiosm_res/s_doctors.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_doctors" position="above" font-style="bold" font-size="10" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -4798,7 +4798,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
       </rule>
     </rule>
-    <rule e="any" k="emergency" v="defibrillator">
+    <rule e="any" k="emergency" v="defibrillator" zoom-min="15">
       <symbol id="s_defibrillator" priority="82" src="file:moiosm_res/s_defibrillator.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_defibrillator" position="above" font-style="bold" font-size="10" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>

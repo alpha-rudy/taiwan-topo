@@ -35,6 +35,7 @@ _ADDR_DROP_KEYS = (
 )
 _TOUGH_VIS = frozenset(('bad', 'horrible', 'no'))
 _TOUGH_SAC = frozenset(('demanding_alpine_hiking', 'difficult_alpine_hiking'))
+_HEALTH_CENTRE = ('衛生所', '衛生室')
 _TRAIL_HW = frozenset(('footway', 'path'))
 _SIDEWALK = frozenset(('sidewalk', 'crossing', 'traffic_island', 'access_aisle'))
 _TRAIL_KEYS = ('name', 'hknetwork', 'network', 'sac_scale', 'trail_visibility')
@@ -289,6 +290,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
                 self.handle_bus_platform(tags)
             elif tags.get('amenity') == 'bicycle_rental':
                 self.handle_bicycle_rental(tags)
+            elif tags.get('amenity') in ('clinic', 'doctors'):
+                self.handle_clinic(tags)
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -321,6 +324,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
 
             if tags.get('amenity') == 'bicycle_rental':
                 self.handle_bicycle_rental(tags)
+            elif tags.get('amenity') in ('clinic', 'doctors'):
+                self.handle_clinic(tags)
             elif tags.get('highway') in _TRAIL_HW:
                 if tags.get('access') == 'no':
                     self.handle_no_access_trail(tags)
@@ -347,6 +352,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
         if tags:
             if tags.get('amenity') == 'bicycle_rental':
                 self.handle_bicycle_rental(tags)
+            elif tags.get('amenity') in ('clinic', 'doctors'):
+                self.handle_clinic(tags)
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -550,6 +557,13 @@ class MapsforgeHandler(osmium.SimpleHandler):
         # removes rest
         for k in _ADDR_DROP_KEYS:
             tags.pop(k, None)
+
+    def handle_clinic(self, tags):
+        # Clinics show late to keep cities clear, but a public health centre is
+        # often the only one in a mountain township: keep it with the hospitals.
+        name = tags.get('name', '')
+        if any(x in name for x in _HEALTH_CENTRE):
+            tags['amenity'] = 'hospital'
 
     def handle_walk(self, id, tags):
         # tag-mapping.xml keeps a bare highway=footway from z15 on; this tag

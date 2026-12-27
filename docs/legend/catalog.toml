@@ -1354,24 +1354,24 @@ example = { place = "台北車站／中正大安實景", lat = 25.04792, lon = 1
 [[items]]
 id = "poi_hospital"
 category = "emergency"
-name = "醫院"
-desc = "設有急診或住院醫療服務之醫院（白底洋紅圓框內洋紅十字）。"
+name = "醫院／衛生所"
+desc = "設有急診或住院醫療服務之醫院，以及衛生所、衛生室（白底洋紅圓框內洋紅十字）。"
 compact = true
 geom = "point"
 tags = { amenity = "hospital" }
 shapes = ["cross", "circle"]
-aliases = ["醫院", "急診", "紅十字"]
+aliases = ["醫院", "衛生所", "衛生室", "急診", "紅十字"]
 example = { place = "阿里山鄉香林聯合衛生室（阿里山／奮起湖）", lat = 23.50970, lon = 120.80231, zoom = 16 }
 
 [[items]]
 id = "poi_doctors"
 category = "emergency"
-name = "診所／衛生所"
-desc = "社區診所、山區衛生室或醫療站。"
+name = "診所"
+desc = "社區診所或醫療站。"
 compact = false
 geom = "point"
 tags = { amenity = "doctors" }
-aliases = ["診所", "衛生所", "醫療站"]
+aliases = ["診所", "醫療站"]
 example = { place = "総新國際醫院（桃園機場／中壢）", lat = 25.08064, lon = 121.23790, zoom = 16 }
 
 [[items]]

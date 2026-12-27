@@ -1899,13 +1899,13 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <area fill="#A0E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
       </rule>
     </rule>
-    <rule e="way" k="building" v="*" zoom-max="17">
+    <rule e="way" k="building" v="*" zoom-min="14" zoom-max="17">
       <area fill="#E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
     </rule>
     <rule e="way" k="building" v="*" zoom-min="18">
       <area fill="#A0E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
     </rule>
-    <rule e="way" k="building" v="*">
+    <rule e="way" k="building" v="*" zoom-min="14">
       <rule e="way" k="historic" v="ruins|castle|memorial|monument">
         <line stroke="#734A08" stroke-width="0.1"/>
       </rule>
@@ -3726,11 +3726,11 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     <rule e="way" k="landuse" v="farm|farmyard">
       <caption k="name" font-style="italic" font-family="serif" font-size="22" fill="#888888" stroke="#888888" stroke-width="0.1"/>
     </rule>
-    <rule e="way" k="landuse|leisure|amenity" v="village_green|recreation_ground|grass|military|garden|common|green|dog_park|allotments|cemetery|grave_yard|railway">
+    <rule e="way" k="landuse|leisure|amenity" v="village_green|recreation_ground|grass|military|garden|common|green|dog_park|allotments|cemetery|grave_yard|railway" zoom-min="15">
       <caption k="name" font-style="italic" font-family="serif" font-size="22" fill="#555555" stroke="#DDDDDD" stroke-width="1.7"/>
     </rule>
     <rule e="way" k="boundary" v="~">
-      <rule e="way" k="leisure" v="park">
+      <rule e="way" k="leisure" v="park" zoom-min="15">
         <caption k="name" font-style="italic" font-family="serif" font-size="22" fill="#555555" stroke="#DDDDDD" stroke-width="1.7"/>
       </rule>
     </rule>
@@ -4493,13 +4493,13 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <caption k="name" symbol-id="s_emergency_phone" position="above" font-style="bold" font-size="20" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="amenity" v="pharmacy">
+    <rule e="any" k="amenity" v="pharmacy" zoom-min="16">
       <symbol id="s_pharmacy" priority="82" src="file:moiosm_twmap/s_pharmacy.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_pharmacy" position="above" font-style="bold" font-size="20" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="amenity" v="doctors">
+    <rule e="any" k="amenity" v="doctors" zoom-min="16">
       <symbol id="s_doctors" priority="82" src="file:moiosm_twmap/s_doctors.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_doctors" position="above" font-style="bold" font-size="20" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -4525,7 +4525,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
       </rule>
     </rule>
-    <rule e="any" k="emergency" v="defibrillator">
+    <rule e="any" k="emergency" v="defibrillator" zoom-min="15">
       <symbol id="s_defibrillator" priority="82" src="file:moiosm_twmap/s_defibrillator.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_defibrillator" position="above" font-style="bold" font-size="20" fill="#DA0092" stroke="#E5FFFFFF" stroke-width="2"/>

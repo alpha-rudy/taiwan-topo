@@ -413,14 +413,14 @@
 <osm-tag key='amenity' value='bus_station' zoom-appear='13' />
 <osm-tag key='amenity' value='cafe' zoom-appear='16' />
 <osm-tag key='amenity' value='college' zoom-appear='15' />
-<osm-tag key='amenity' value='doctors' zoom-appear='12' />
+<osm-tag key='amenity' value='doctors' equivalent-values='clinic' zoom-appear='14' />
 <osm-tag key='amenity' value='drinking_water' zoom-appear='13' />
 <osm-tag key='amenity' value='embassy' zoom-appear='13' />
 <osm-tag key='amenity' value='fast_food' zoom-appear='17' />
 <osm-tag key='amenity' value='fountain' zoom-appear='14' />
 <osm-tag key='amenity' value='fuel' zoom-appear='14' />
 <osm-tag key='amenity' value='grave_yard' zoom-appear='13' />
-<osm-tag key='amenity' value='hospital' equivalent-values='clinic' zoom-appear='13' />
+<osm-tag key='amenity' value='hospital' zoom-appear='13' />
 <osm-tag key='amenity' value='kindergarten' zoom-appear='17' />
 <osm-tag key='amenity' value='marketplace' zoom-appear='15' />
 <osm-tag key='amenity' value='parking' zoom-appear='15' />
@@ -868,7 +868,7 @@
 <osm-tag key='amenity' value='bus_station' zoom-appear='13' />
 <osm-tag key='amenity' value='cafe' zoom-appear='16' />
 <osm-tag key='amenity' value='cinema' zoom-appear='17' />
-<osm-tag key='amenity' value='doctors' zoom-appear='12' />
+<osm-tag key='amenity' value='doctors' equivalent-values='clinic' zoom-appear='14' />
 <osm-tag key='amenity' value='drinking_water' zoom-appear='13' />
 <osm-tag key='amenity' value='embassy' zoom-appear='13' />
 <osm-tag key='amenity' value='fast_food' zoom-appear='17' />
@@ -876,7 +876,7 @@
 <osm-tag key='amenity' value='fountain' zoom-appear='14' />
 <osm-tag key='amenity' value='fuel' zoom-appear='14' />
 <osm-tag key='amenity' value='grave_yard' zoom-appear='13' />
-<osm-tag key='amenity' value='hospital' equivalent-values='clinic' zoom-appear='13' />
+<osm-tag key='amenity' value='hospital' zoom-appear='13' />
 <osm-tag key='amenity' value='kindergarten' zoom-appear='17' />
 <osm-tag key='amenity' value='library' zoom-appear='17' />
 <osm-tag key='amenity' value='marketplace' zoom-appear='15' />

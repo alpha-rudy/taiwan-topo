@@ -499,6 +499,12 @@ highway = tertiary_link {set highway = tertiary}
 highway = cycleway & access != * & vehicle != *  {add bicycle = yes}
 highway = footway  & access != *                 {add foot = yes}
 
+# Gehwege und Parkwege spaeter zeigen (wie walk in osm_scripts/process_osm.py):
+# sidewalks and crossings from resolution 23, unnamed footways inside a park
+# from 22; members of hiking routes and tagged trails are left alone
+highway = footway & hknetwork != * & (footway = sidewalk | footway = crossing | footway = traffic_island | footway = access_aisle | path = sidewalk | path = crossing | cycleway = sidewalk | cycleway = crossing) {set walk = sidewalk}
+highway = footway & walk != sidewalk & hknetwork != * & name != * & network != * & sac_scale != * & trail_visibility != * & area != yes & is_in(leisure,park,all) = true {set walk = park}
+
 # official umdefinieren: x = official: x = yes; y, z, ... = no
 foot = official & bicycle != *       {set bicycle = no}
 foot = official & vehicle != *       {set vehicle = no}
@@ -1156,7 +1162,8 @@ highway = fussweg & man_made = dyke            [0x011f05 resolution 24 continue 
 # 0x011f12 = 2 (breit, NoLabel)
 # 0x010e05 = 1 (schmal, NoLabel)
 highway = fussweg [0x011f12 resolution 23-24 continue]
-highway = fussweg [0x010e05 resolution 21-22]
+highway = fussweg & walk = park [0x010e05 resolution 22-22]
+highway = fussweg & walk != sidewalk & walk != park [0x010e05 resolution 21-22]
 
 
 # "radfussweg" verarbeiten:
@@ -1172,7 +1179,8 @@ highway = radfussweg & man_made = dyke            [0x011f05 resolution 24 contin
 # 0x011f1c = 2 (breit, NoLabel)
 # 0x010e10 = 1 (schmal, NoLabel)
 highway = radfussweg [0x011f1c resolution 23-24 continue]
-highway = radfussweg [0x010e10 resolution 21-22]
+highway = radfussweg & walk = park [0x010e10 resolution 22-22]
+highway = radfussweg & walk != sidewalk & walk != park [0x010e10 resolution 21-22]
 
 
 # Ausgeschilderter Reitweg (nur Reiter erlaubt):
