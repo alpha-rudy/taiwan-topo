@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """
-Write one label point per hiking-route way, at the centre of its bounding box.
+Write the label points of the hiking routes.
+
+osm_scripts/route_labels.py picks nodes to carry a route's name, a set for each
+zoom, and tags them route_label; they are copied here with that tag. The ways
+of a route without such nodes, and the ways of highlight=yes, still get one
+point each, at the centre of the way's bounding box.
 
 The Mapsforge theme writes a hiking route's ref as a caption (rules 602 and
 603 of styles/mapsforge_style/MOI_OSM.xml): once per way, level, at the centre
@@ -55,6 +60,8 @@ def label(way):
     if not (in_network or highlight):
         return None
     ref = tags.get("ref")
+    if tags.get("route_label") == "no":  # on nodes instead
+        return None
     if not ref or not unset(tags.get("tunnel")) or not unset(tags.get("area")):
         return None
     lons, lats = [], []
@@ -93,6 +100,15 @@ def main(src, dst):
         features.append(feature)
         if any(not n.location.valid() for n in way.nodes):
             missing += 1
+    nodes = (osmium.FileProcessor(src, osmium.osm.NODE)
+             .with_filter(osmium.filter.KeyFilter("route_label")))
+    for node in nodes:
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [
+                round(node.location.lon, 7), round(node.location.lat, 7)]},
+            "properties": {"route_label": node.tags["route_label"], "ref": node.tags["name"]},
+        })
     with open(dst, "w", encoding="utf-8") as out:
         json.dump({"type": "FeatureCollection", "features": features}, out,
                   ensure_ascii=False, separators=(",", ":"))

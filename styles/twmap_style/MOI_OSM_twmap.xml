@@ -3611,6 +3611,33 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       </rule>
     </rule>
   </rule>
+  <!-- hiking route names, on the nodes route_labels.py picks for each zoom -->
+  <rule cat="h_s_routes" e="node" k="route_label" v="*" zoom-min="11">
+    <rule e="node" k="route_label" v="all">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="11" zoom-min="11" zoom-max="11">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="12" zoom-min="12" zoom-max="12">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="13" zoom-min="13" zoom-max="13">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="14" zoom-min="14" zoom-max="14">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="15" zoom-min="15" zoom-max="15">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="16" zoom-min="16" zoom-max="16">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+    <rule e="node" k="route_label" v="17" zoom-min="17">
+      <caption priority="52" k="name" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+    </rule>
+  </rule>
   <!-- settlements -->
   <rule cat="settlements" e="any" k="*" v="*">
     <rule e="node" k="place" v="city|town|village|hamlet|quarter|neighbourhood|isolated_dwelling|farm">
@@ -5464,7 +5491,9 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </rule>
     <!-- captions -->
     <rule e="way" k="hknetwork" v="lwn|uwn|rwn|nwn|iwn" zoom-min="11">
-      <caption k="ref" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+      <rule e="way" k="route_label" v="~">
+        <caption k="ref" font-style="normal" font-size="16" fill="#CC0048" stroke="#E5FFFFFF" stroke-width="2"/>
+      </rule>
     </rule>
     <!-- hiking nodes -->
     <rule e="node" k="hike_node" v="*">

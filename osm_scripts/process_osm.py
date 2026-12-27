@@ -9,6 +9,7 @@ _TOOLS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'tool
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
+import route_labels
 from pbf_utils import run_parallel_pbf
 
 hknetworks = {}
@@ -20,6 +21,8 @@ trail_worship = set()  # ('n' | 'w' | 'r', id)
 lone_clinics = set()  # the same keys
 labelled_stops = set()  # node ids
 city_hamlets = set()  # node ids
+route_label_nodes = {}  # node id -> (route name, zoom), route_labels.py
+labelled_routes = {}  # name -> name:en of the routes with such nodes
 
 _ADDR_DROP_KEYS = (
     'addr:TW:dataset',
@@ -362,6 +365,15 @@ def _load_near_trails(infile):
     city_hamlets.update(k for k, length in roads.items() if length > dense and k not in trail_hamlets)
 
 
+def _load_route_labels(infile):
+    """Fill route_label_nodes and labelled_routes. Needs hknetworks loaded."""
+    route_label_nodes.update(route_labels.choose(infile, hknetworks))
+    names = {name for name, _ in route_label_nodes.values()}
+    for networks in hknetworks.values():
+        if networks[-1]['name'] in names:
+            labelled_routes[networks[-1]['name']] = networks[-1]['name:en']
+
+
 class HknetworkLoader(osmium.SimpleHandler):
     def relation(self, r):
         if not r.members:
@@ -450,6 +462,14 @@ class MapsforgeHandler(osmium.SimpleHandler):
 
     def node(self, n):
         if len(n.tags) == 0:
+            if n.id in route_label_nodes:
+                name, zoom = route_label_nodes[n.id]
+                self.writer.add_node(n.replace(tags={
+                    'route_label': str(zoom),
+                    'name': name,
+                    'name:en': labelled_routes[name],
+                }))
+                return
             if n.id not in hknetworks:
                 self.writer.add_node(n)
                 return
@@ -730,6 +750,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
             tags['hknetwork'] = network['network']
             tags['ref'] = network['name']
             tags['ref:en'] = network['name:en']
+        if tags['ref'] in labelled_routes:
+            tags['route_label'] = 'no'  # written on nodes instead
 
     def handle_national_park(self, id, tags):
         tags['name'] = national_park[id]['name']
@@ -835,6 +857,7 @@ def main():
         _load_park_walks(infile)
         _load_near_trails(infile)
         _load_lone_clinics(infile)
+        _load_route_labels(infile)
         strip_disused = True
 
     workers = int(os.environ.get('PROCESS_OSM_WORKERS', '0')) or (os.cpu_count() or 1)
