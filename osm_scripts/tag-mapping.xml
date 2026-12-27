@@ -328,6 +328,8 @@
 <osm-tag key='religion' value='buddhist' renderable='false' />
 <osm-tag key='religion' value='hindu' renderable='false' />
 <osm-tag key='religion' value='shinto' renderable='false' />
+<!-- temples and churches near a hiking route or a track, process_osm.py: named from 14, the others from 15 -->
+<osm-tag key='worship' value='trail' renderable='false' />
 <osm-tag key='leaf_type' value='broadleaved' equivalent-values='deciduous, broad_leaved' renderable='false' />
 <osm-tag key='leaf_type' value='needleleaved' equivalent-values='coniferous, needle_leaved' renderable='false' />
 <osm-tag key='leaf_type' value='mixed' renderable='false' />
@@ -828,6 +830,8 @@
 <osm-tag key='religion' value='buddhist' renderable='false' />
 <osm-tag key='religion' value='hindu' renderable='false' />
 <osm-tag key='religion' value='shinto' renderable='false' />
+<!-- temples and churches near a hiking route or a track, process_osm.py: named from 14, the others from 15 -->
+<osm-tag key='worship' value='trail' renderable='false' />
 <!-- attributes_alpine -->
 <osm-tag key='winter_room' value='wr_yes' equivalent-values='yes' renderable='false' />
 <osm-tag key='reservation' value='members_only' renderable='false' />

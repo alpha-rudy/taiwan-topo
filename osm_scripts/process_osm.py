@@ -16,6 +16,7 @@ national_park = {}
 strict_protected = {}
 summit_boards = {}
 park_walks = set()
+trail_worship = set()  # ('n' | 'w' | 'r', id)
 
 _ADDR_DROP_KEYS = (
     'addr:TW:dataset',
@@ -39,6 +40,9 @@ _HEALTH_CENTRE = ('衛生所', '衛生室')
 _TRAIL_HW = frozenset(('footway', 'path'))
 _SIDEWALK = frozenset(('sidewalk', 'crossing', 'traffic_island', 'access_aisle'))
 _TRAIL_KEYS = ('name', 'hknetwork', 'network', 'sac_scale', 'trail_visibility')
+_WORSHIP = (('amenity', 'place_of_worship'), ('building', 'church'), ('building', 'temple'))
+_WORSHIP_ROUTE_M = 150
+_WORSHIP_TRACK_M = 100
 _TOP_BAIYUE = frozenset(('玉山', '北大武山', '雪山主峰'))
 
 
@@ -167,6 +171,65 @@ def _load_park_walks(infile):
             park_walks.add(wid)
 
 
+def _segment_distance(px, py, x1, y1, x2, y2):
+    dx, dy = x2 - x1, y2 - y1
+    sq = dx * dx + dy * dy
+    k = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / sq)) if sq else 0.0
+    return math.hypot(px - x1 - k * dx, py - y1 - k * dy)
+
+
+def _load_trail_worship(infile):
+    """Fill trail_worship: temples and churches near a hiking route or a
+    highway=track, which cities have none of. Plain footways do not tell them
+    apart: nearly every city temple has one. Needs hknetworks loaded."""
+    grid = {}  # 0.01 deg cells -> (key, lon, lat)
+    fp = (
+        osmium.FileProcessor(infile)
+        .with_areas(osmium.filter.TagFilter(*_WORSHIP))
+        .with_filter(osmium.filter.EntityFilter(osmium.osm.NODE | osmium.osm.AREA))
+        .with_filter(osmium.filter.TagFilter(*_WORSHIP))
+    )
+    for o in fp:
+        if isinstance(o, osmium.osm.Area):
+            key = ('w' if o.from_way() else 'r', o.orig_id())
+            pts = [(n.lon, n.lat) for ring in o.outer_rings() for n in ring]
+            if not pts:  # broken geometry
+                continue
+            lon = sum(p[0] for p in pts) / len(pts)
+            lat = sum(p[1] for p in pts) / len(pts)
+        else:
+            key, lon, lat = ('n', o.id), o.location.lon, o.location.lat
+        grid.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((key, lon, lat))
+    if not grid:
+        return
+
+    fp = (
+        osmium.FileProcessor(infile)
+        .with_locations()
+        .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
+        .with_filter(osmium.filter.KeyFilter('highway'))
+    )
+    for w in fp:
+        if w.id in hknetworks:
+            radius = _WORSHIP_ROUTE_M
+        elif w.tags.get('highway') == 'track':
+            radius = _WORSHIP_TRACK_M
+        else:
+            continue
+        pts = [(n.lon, n.lat) for n in w.nodes if n.location.valid()]
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            mx = math.cos(math.radians(y1)) * 111320
+            my = 110540
+            rx, ry = radius / mx, radius / my
+            for cx in range(math.floor((min(x1, x2) - rx) * 100), math.floor((max(x1, x2) + rx) * 100) + 1):
+                for cy in range(math.floor((min(y1, y2) - ry) * 100), math.floor((max(y1, y2) + ry) * 100) + 1):
+                    for key, lon, lat in grid.get((cx, cy), ()):
+                        if key not in trail_worship and _segment_distance(
+                            0, 0, (x1 - lon) * mx, (y1 - lat) * my, (x2 - lon) * mx, (y2 - lat) * my
+                        ) < radius:
+                            trail_worship.add(key)
+
+
 class HknetworkLoader(osmium.SimpleHandler):
     def relation(self, r):
         if not r.members:
@@ -293,6 +356,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
             elif tags.get('amenity') in ('clinic', 'doctors'):
                 self.handle_clinic(tags)
 
+            if ('n', n.id) in trail_worship:
+                tags['worship'] = 'trail'
+
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
 
@@ -332,6 +398,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
                 elif tags.get('trail_visibility') in _TOUGH_VIS or tags.get('sac_scale') in _TOUGH_SAC:
                     self.handle_tough_trail(tags)
 
+            if ('w', w.id) in trail_worship:
+                tags['worship'] = 'trail'
+
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
 
@@ -354,6 +423,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
                 self.handle_bicycle_rental(tags)
             elif tags.get('amenity') in ('clinic', 'doctors'):
                 self.handle_clinic(tags)
+
+            if ('r', r.id) in trail_worship:
+                tags['worship'] = 'trail'
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -624,6 +696,7 @@ def main():
     else:
         _load_metadata_from_file(infile)
         _load_park_walks(infile)
+        _load_trail_worship(infile)
         strip_disused = True
 
     workers = int(os.environ.get('PROCESS_OSM_WORKERS', '0')) or (os.cpu_count() or 1)
