@@ -579,8 +579,8 @@
 <osm-tag key='highway' value='secondary_link' zoom-appear='12' />
 <osm-tag key='highway' value='tertiary' zoom-appear='12' />
 <osm-tag key='highway' value='tertiary_link' zoom-appear='12' />
-<osm-tag key='highway' value='living_street' zoom-appear='13' />
-<osm-tag key='highway' value='residential' zoom-appear='13' />
+<osm-tag key='highway' value='living_street' zoom-appear='14' />
+<osm-tag key='highway' value='residential' zoom-appear='14' />
 <osm-tag key='highway' value='unclassified' zoom-appear='13' />
 <osm-tag key='highway' value='road' zoom-appear='13' />
 <osm-tag key='highway' value='service' zoom-appear='13' />
@@ -588,12 +588,16 @@
 <osm-tag key='highway' value='services' zoom-appear='13' />
 <osm-tag key='highway' value='track' zoom-appear='13' />
 <osm-tag key='highway' value='cycleway' zoom-appear='13' />
-<osm-tag key='highway' value='footway' zoom-appear='13' />
+<!-- a way appears at the lowest zoom of all its tags. process_osm.py adds walk
+     to every footway except sidewalks and crossings, which so wait for 15 -->
+<osm-tag key='highway' value='footway' zoom-appear='15' />
+<osm-tag key='walk' value='trail' zoom-appear='13' />
+<osm-tag key='walk' value='park' zoom-appear='14' />
 <osm-tag key='highway' value='path' zoom-appear='13' />
 <osm-tag key='highway' value='steps' zoom-appear='13' />
 <osm-tag key='highway' value='bridleway' zoom-appear='12' />
-<osm-tag key='highway' value='pedestrian' zoom-appear='13' />
-<osm-tag key='area:highway' value='pedestrian' zoom-appear='13' />
+<osm-tag key='highway' value='pedestrian' zoom-appear='14' />
+<osm-tag key='area:highway' value='pedestrian' zoom-appear='14' />
 <osm-tag key='highway' value='bus_guideway' zoom-appear='13' />
 <osm-tag key='highway' value='byway' zoom-appear='13' />
 <osm-tag key='highway' value='construction' zoom-appear='12' />
@@ -610,26 +614,26 @@
 <osm-tag key='cycleway' value='lane' zoom-appear='13' />
 <!-- buildings -->
 <osm-tag key='building' value='embassy' zoom-appear='14' />
-<osm-tag key="building" value="government" equivalent-values="government_office,prison,police,fire_station" zoom-appear="13"/>
+<osm-tag key="building" value="government" equivalent-values="government_office,prison,police,fire_station" zoom-appear="14"/>
 <osm-tag key='building' value='gym' zoom-appear='15' />
 <osm-tag key='building' value='hangar' zoom-appear='14' />
-<osm-tag key='building' value='hotel' zoom-appear='13' />
+<osm-tag key='building' value='hotel' zoom-appear='14' />
 <osm-tag key='building' value='library' zoom-appear='14' />
 <osm-tag key='building' value='museum' zoom-appear='14' />
-<osm-tag key='building' value='office' equivalent-values='public,civic' zoom-appear='13' />
+<osm-tag key='building' value='office' equivalent-values='public,civic' zoom-appear='14' />
 <osm-tag key='building' value='roof' zoom-appear='14' />
 <osm-tag key='building' value='ruins' zoom-appear='14' />
 <osm-tag key='building' value='service' zoom-appear='15' />
 <osm-tag key='building' value='sports' zoom-appear='15' />
-<osm-tag key='building' value='train_station' equivalent-values='station,transportation' zoom-appear='13' />
+<osm-tag key='building' value='train_station' equivalent-values='station,transportation' zoom-appear='14' />
 <osm-tag key='building' value='university' equivalent-values='school' zoom-appear='14' />
-<osm-tag key='building' value='church' equivalent-values='cathedral,chapel' zoom-appear='13' />
-<osm-tag key='building' value='temple' equivalent-values='' zoom-appear='13' />
-<osm-tag key='building' value='yes' equivalent-values='house,detached,farm,farmhouse,terrace,apartments,residential,dormitory,hut,cabin,tower,storage_tank,castle,semidetached_house,pavilion,unclassified,bungalow,semi,ger,allotment_house,transformer_tower,trullo,parking,stilt_house,duplex,dwelling_house,bunker,bridge' zoom-appear='13' />
-<osm-tag key='building' value='commercial' equivalent-values='industrial,warehouse,retail,manufacture' zoom-appear='13' />
-<osm-tag key='building' value='farm_auxiliary' equivalent-values='barn,greenhouse,shed,stable,garage,garages' zoom-appear='13' />
+<osm-tag key='building' value='church' equivalent-values='cathedral,chapel' zoom-appear='14' />
+<osm-tag key='building' value='temple' equivalent-values='' zoom-appear='14' />
+<osm-tag key='building' value='yes' equivalent-values='house,detached,farm,farmhouse,terrace,apartments,residential,dormitory,hut,cabin,tower,storage_tank,castle,semidetached_house,pavilion,unclassified,bungalow,semi,ger,allotment_house,transformer_tower,trullo,parking,stilt_house,duplex,dwelling_house,bunker,bridge' zoom-appear='14' />
+<osm-tag key='building' value='commercial' equivalent-values='industrial,warehouse,retail,manufacture' zoom-appear='14' />
+<osm-tag key='building' value='farm_auxiliary' equivalent-values='barn,greenhouse,shed,stable,garage,garages' zoom-appear='14' />
 <osm-tag key='building' value='wall' zoom-appear='15' />
-<osm-tag key='building' value='hospital' zoom-appear='13' />
+<osm-tag key='building' value='hospital' zoom-appear='14' />
 <osm-tag key='man_made' value='pier' zoom-appear='12' />
 <osm-tag key='man_made' value='reservoir_covered' zoom-appear='15' />
 <osm-tag key='man_made' value='embankment' zoom-appear='15' />

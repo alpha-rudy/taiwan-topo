@@ -15,6 +15,7 @@ hknetworks = {}
 national_park = {}
 strict_protected = {}
 summit_boards = {}
+park_walks = set()
 
 _ADDR_DROP_KEYS = (
     'addr:TW:dataset',
@@ -35,6 +36,8 @@ _ADDR_DROP_KEYS = (
 _TOUGH_VIS = frozenset(('bad', 'horrible', 'no'))
 _TOUGH_SAC = frozenset(('demanding_alpine_hiking', 'difficult_alpine_hiking'))
 _TRAIL_HW = frozenset(('footway', 'path'))
+_SIDEWALK = frozenset(('sidewalk', 'crossing', 'traffic_island', 'access_aisle'))
+_TRAIL_KEYS = ('name', 'hknetwork', 'network', 'sac_scale', 'trail_visibility')
 _TOP_BAIYUE = frozenset(('玉山', '北大武山', '雪山主峰'))
 
 
@@ -88,6 +91,79 @@ def round_float(value):
         return str(round(float(value)))
     except ValueError:
         return None
+
+
+def is_sidewalk(tags):
+    return (
+        tags.get('footway') in _SIDEWALK
+        or tags.get('path') in ('sidewalk', 'crossing')
+        or tags.get('cycleway') in ('sidewalk', 'crossing')
+    )
+
+
+def _in_rings(x, y, rings):
+    # even-odd rule over all rings, so holes come out by themselves
+    inside = False
+    for ring in rings:
+        x1, y1 = ring[-1]
+        for x2, y2 in ring:
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                inside = not inside
+            x1, y1 = x2, y2
+    return inside
+
+
+def _load_park_walks(infile):
+    """Fill park_walks: footways with no name and no trail tag, at least 90% of
+    whose length is inside one leisure=park. Needs hknetworks loaded."""
+    parks = []
+    walks = []
+    fp = (
+        osmium.FileProcessor(infile)
+        .with_areas(osmium.filter.TagFilter(('leisure', 'park')))
+        .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY | osmium.osm.AREA))
+        .with_filter(osmium.filter.TagFilter(('leisure', 'park'), ('highway', 'footway')))
+    )
+    for o in fp:
+        tags = o.tags
+        if isinstance(o, osmium.osm.Area):
+            if tags.get('leisure') != 'park':
+                continue
+            rings = []
+            for outer in o.outer_rings():
+                rings.append([(n.lon, n.lat) for n in outer])
+                rings.extend([(n.lon, n.lat) for n in inner] for inner in o.inner_rings(outer))
+            parks.append(rings)
+        elif (
+            tags.get('highway') == 'footway'
+            and o.id not in hknetworks
+            and tags.get('area') != 'yes'
+            and not any(k in tags for k in _TRAIL_KEYS)
+            and not is_sidewalk(tags)
+        ):
+            walks.append((o.id, [(n.lon, n.lat) for n in o.nodes if n.location.valid()]))
+
+    grid = {}  # 0.01 deg cells -> parks whose bounding box touches the cell
+    for i, rings in enumerate(parks):
+        xs = [p[0] for ring in rings for p in ring]
+        ys = [p[1] for ring in rings for p in ring]
+        for cx in range(math.floor(min(xs) * 100), math.floor(max(xs) * 100) + 1):
+            for cy in range(math.floor(min(ys) * 100), math.floor(max(ys) * 100) + 1):
+                grid.setdefault((cx, cy), []).append(i)
+
+    for wid, pts in walks:
+        total = 0.0
+        inside = {}
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            length = math.hypot((x2 - x1) * math.cos(math.radians(y1)), y2 - y1)
+            total += length
+            for k in (0.1, 0.3, 0.5, 0.7, 0.9):  # middles of five equal parts
+                x, y = x1 + (x2 - x1) * k, y1 + (y2 - y1) * k
+                for i in grid.get((math.floor(x * 100), math.floor(y * 100)), ()):
+                    if _in_rings(x, y, parks[i]):
+                        inside[i] = inside.get(i, 0.0) + length / 5
+        if inside and max(inside.values()) >= 0.9 * total:
+            park_walks.add(wid)
 
 
 class HknetworkLoader(osmium.SimpleHandler):
@@ -240,6 +316,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
             self.handle_strict_protected(w.id, tags)
 
         if tags:
+            if tags.get('highway') == 'footway':
+                self.handle_walk(w.id, tags)
+
             if tags.get('amenity') == 'bicycle_rental':
                 self.handle_bicycle_rental(tags)
             elif tags.get('highway') in _TRAIL_HW:
@@ -472,6 +551,12 @@ class MapsforgeHandler(osmium.SimpleHandler):
         for k in _ADDR_DROP_KEYS:
             tags.pop(k, None)
 
+    def handle_walk(self, id, tags):
+        # tag-mapping.xml keeps a bare highway=footway from z15 on; this tag
+        # brings the way in earlier. Sidewalks and crossings get none.
+        if not is_sidewalk(tags):
+            tags['walk'] = 'park' if id in park_walks else 'trail'
+
     def handle_tough_trail(self, tags):
         if 'name' in tags:
             tags['name'] = tags['name'] + ' (艱難路線)'
@@ -524,6 +609,7 @@ def main():
         strip_disused = False
     else:
         _load_metadata_from_file(infile)
+        _load_park_walks(infile)
         strip_disused = True
 
     workers = int(os.environ.get('PROCESS_OSM_WORKERS', '0')) or (os.cpu_count() or 1)
