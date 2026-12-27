@@ -66,17 +66,17 @@ EXPLICIT_STYLE_LAYERS: dict[str, list[str]] = {
     "track_grade4": ["trail-401"],
     "track_grade5": ["trail-402"],
     "route_mtb": [],  # mtb_routes overlay is not present in PMTiles style.json
-    "poi_peak_small": ["poi-799"],
+    "poi_peak_small": ["poi-800"],
     "poi_saddle": ["legend-poi-saddle-circle"],
     "trail_closed": ["legend-trail-closed-dash"],
     "border_county": ["legend-border-county-band"],
     "poi_giant_tree": ["legend-poi-giant-tree"],
-    "poi_alpine_hut_private": ["poi-823"],
-    "poi_comm_tower": ["poi-1079", "poi-1081"],
-    "poi_emergency_access": ["poi-898", "poi-900", "poi-902"],
-    "poi_sp_trig_c": ["poi-x1052", "poi-x1054", "poi-x1056"],
-    "poi_sp_forest": ["poi-x1064", "poi-x1066"],
-    "poi_sp_navy_water": ["poi-x1072"],
+    "poi_alpine_hut_private": ["poi-824"],
+    "poi_comm_tower": ["poi-1080", "poi-1082"],
+    "poi_emergency_access": ["poi-899", "poi-901", "poi-903"],
+    "poi_sp_trig_c": ["poi-x1053", "poi-x1055", "poi-x1057"],
+    "poi_sp_forest": ["poi-x1065", "poi-x1067"],
+    "poi_sp_navy_water": ["poi-x1073"],
     "route_hiking_network": [
         "trail-593",
         "trail-594",
@@ -825,7 +825,7 @@ def prepare_style(
     ]
     # Allow poi-823 (private/closed alpine hut) to win symbol collision during legend capture
     for lay in style["layers"]:
-        if lay.get("id") == "poi-823":
+        if lay.get("id") == "poi-824":
             lay.setdefault("layout", {})["icon-allow-overlap"] = True
 
     style["layers"].extend(extra_layers)

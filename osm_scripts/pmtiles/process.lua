@@ -463,6 +463,7 @@ function node_function()
         set_names()
         local cap = poi_canon.capital[Find("capital")]
         if cap ~= nil then Attribute("capital", cap) end
+        if Find("in_city") == "yes" then Attribute("in_city", "yes") end
         local elenum = tonumber(Find("ele"))
         if elenum ~= nil then AttributeNumeric("ele", math.floor(elenum + 0.5)) end
         MinZoom(poi_mapping.place[place] - 1)

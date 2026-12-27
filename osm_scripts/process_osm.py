@@ -19,6 +19,7 @@ park_walks = set()
 trail_worship = set()  # ('n' | 'w' | 'r', id)
 lone_clinics = set()  # the same keys
 labelled_stops = set()  # node ids
+city_hamlets = set()  # node ids
 
 _ADDR_DROP_KEYS = (
     'addr:TW:dataset',
@@ -51,6 +52,13 @@ _WORSHIP_TRACK_M = 100
 _STOP_ROUTE_M = 150
 _STOP_ALONE_M = 500
 _STOP_ALONE_MAX_OTHERS = 3
+_HAMLET_ROUTE_M = 150
+_HAMLET_ROADS_M = 500
+_HAMLET_CITY_ROADS = 12  # km of road per square km
+_ROADS = frozenset((
+    'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street',
+    'primary_link', 'secondary_link',
+))
 _TOP_BAIYUE = frozenset(('玉山', '北大武山', '雪山主峰'))
 
 
@@ -276,11 +284,42 @@ def _load_bus_stops(infile):
     return grid
 
 
+def _load_hamlets(infile):
+    """The named place=hamlet and quarter nodes, (id, lon, lat) by 0.01 deg cell."""
+    grid = {}
+    fp = (
+        osmium.FileProcessor(infile, osmium.osm.NODE)
+        .with_filter(osmium.filter.TagFilter(('place', 'hamlet'), ('place', 'quarter')))
+    )
+    for n in fp:
+        if 'name' in n.tags:
+            lon, lat = n.location.lon, n.location.lat
+            grid.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((n.id, lon, lat))
+    return grid
+
+
+def _add_road_length(pts, grid, roads):
+    """Add the length of the line's segments to roads[key] of the points in
+    grid within _HAMLET_ROADS_M of the segment's middle."""
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        lon, lat = (x1 + x2) / 2, (y1 + y2) / 2
+        mx, my = math.cos(math.radians(lat)) * 111320, 110540
+        rx, ry = _HAMLET_ROADS_M / mx, _HAMLET_ROADS_M / my
+        for cx in range(math.floor((lon - rx) * 100), math.floor((lon + rx) * 100) + 1):
+            for cy in range(math.floor((lat - ry) * 100), math.floor((lat + ry) * 100) + 1):
+                for key, x, y in grid.get((cx, cy), ()):
+                    if math.hypot((x - lon) * mx, (y - lat) * my) < _HAMLET_ROADS_M:
+                        roads[key] = roads.get(key, 0) + math.hypot((x2 - x1) * mx, (y2 - y1) * my)
+
+
 def _load_near_trails(infile):
     """Fill trail_worship: temples and churches near a hiking route or a
     highway=track, which cities have none of. Plain footways do not tell them
     apart: nearly every city temple has one. Add the bus stops near a hiking
-    route to labelled_stops. Needs hknetworks loaded."""
+    route to labelled_stops. Fill city_hamlets: the hamlets and quarters among
+    dense roads, away from hiking routes; in Taiwan old place names all over
+    the cities are place=hamlet, like the mountain villages. Needs hknetworks
+    loaded."""
     worship = {}  # 0.01 deg cells -> (key, lon, lat)
     for key, lon, lat, _ in _points(infile, _WORSHIP):
         worship.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((key, lon, lat))
@@ -288,7 +327,10 @@ def _load_near_trails(infile):
         cell: [(id, lon, lat) for id, lon, lat, _ in found]
         for cell, found in _load_bus_stops(infile).items()
     }
-    if not worship and not stops:
+    hamlets = _load_hamlets(infile)
+    roads = {}  # hamlet -> metres of road around
+    trail_hamlets = set()
+    if not worship and not stops and not hamlets:
         return
 
     fp = (
@@ -299,14 +341,25 @@ def _load_near_trails(infile):
     )
     for w in fp:
         if w.id in hknetworks:
-            targets = ((worship, _WORSHIP_ROUTE_M, trail_worship), (stops, _STOP_ROUTE_M, labelled_stops))
+            targets = (
+                (worship, _WORSHIP_ROUTE_M, trail_worship),
+                (stops, _STOP_ROUTE_M, labelled_stops),
+                (hamlets, _HAMLET_ROUTE_M, trail_hamlets),
+            )
         elif w.tags.get('highway') == 'track':
             targets = ((worship, _WORSHIP_TRACK_M, trail_worship),)
         else:
+            targets = ()
+        is_road = w.tags.get('highway') in _ROADS
+        if not targets and not is_road:
             continue
         pts = [(n.lon, n.lat) for n in w.nodes if n.location.valid()]
         for grid, radius, near in targets:
             _add_near(pts, grid, radius, near)
+        if is_road:
+            _add_road_length(pts, hamlets, roads)
+    dense = _HAMLET_CITY_ROADS * 1000 * math.pi * (_HAMLET_ROADS_M / 1000) ** 2
+    city_hamlets.update(k for k, length in roads.items() if length > dense and k not in trail_hamlets)
 
 
 class HknetworkLoader(osmium.SimpleHandler):
@@ -439,6 +492,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
                 tags['worship'] = 'trail'
             if n.id in labelled_stops:
                 tags['bus_label'] = 'trail'
+            if n.id in city_hamlets:
+                tags['in_city'] = 'yes'
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)

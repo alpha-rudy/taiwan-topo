@@ -3921,7 +3921,12 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
             <caption k="name" priority="99" font-style="italic" font-size="10" fill="#193480" stroke="#E5FFFFFF" stroke-width="2" />
         </rule> -->
     <rule e="node" k="place" v="hamlet|quarter" zoom-min="13">
-      <caption k="name" priority="100" font-style="italic" font-size="10" fill="#193480" stroke="#E5FFFFFF" stroke-width="2"/>
+      <rule e="any" k="in_city" v="yes" zoom-min="14">
+        <caption k="name" priority="100" font-style="italic" font-size="10" fill="#193480" stroke="#E5FFFFFF" stroke-width="2"/>
+      </rule>
+      <rule e="any" k="in_city" v="~">
+        <caption k="name" priority="100" font-style="italic" font-size="10" fill="#193480" stroke="#E5FFFFFF" stroke-width="2"/>
+      </rule>
     </rule>
     <rule e="node" k="place" v="village">
       <rule e="any" k="*" v="*" zoom-min="12" zoom-max="12">
