@@ -422,6 +422,7 @@
 <osm-tag key='amenity' value='grave_yard' zoom-appear='13' />
 <osm-tag key='amenity' value='hospital' zoom-appear='13' />
 <osm-tag key='amenity' value='kindergarten' zoom-appear='17' />
+<osm-tag key='amenity' value='library' zoom-appear='15' />
 <osm-tag key='amenity' value='marketplace' zoom-appear='15' />
 <osm-tag key='amenity' value='parking' zoom-appear='15' />
 <osm-tag key='amenity' value='pharmacy' zoom-appear='13' />
@@ -878,7 +879,7 @@
 <osm-tag key='amenity' value='grave_yard' zoom-appear='13' />
 <osm-tag key='amenity' value='hospital' zoom-appear='13' />
 <osm-tag key='amenity' value='kindergarten' zoom-appear='17' />
-<osm-tag key='amenity' value='library' zoom-appear='17' />
+<osm-tag key='amenity' value='library' zoom-appear='15' />
 <osm-tag key='amenity' value='marketplace' zoom-appear='15' />
 <osm-tag key='amenity' value='parking' zoom-appear='15' />
 <osm-tag key='amenity' value='pharmacy' zoom-appear='13' />

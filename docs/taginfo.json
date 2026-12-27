@@ -367,7 +367,9 @@
       "key": "amenity",
       "value": "library",
       "object_types": [
-        "node"
+        "area",
+        "node",
+        "way"
       ]
     },
     {
