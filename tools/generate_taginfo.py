@@ -55,6 +55,7 @@ SYNTHETIC_KEYS = {
     'hike_node',  # nodes of hiking routes, process_osm.py
     'walk',  # which footways show from which zoom, process_osm.py
     'worship',  # temples and churches named a zoom earlier, process_osm.py
+    'bus_label',  # bus stops named a zoom earlier, process_osm.py
     'cycle_node',
     'is_in',  # process_osm.py marks peaks is_in=taiwan
     'incline_dir',

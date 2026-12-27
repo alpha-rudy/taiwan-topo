@@ -72,7 +72,7 @@ EXPLICIT_STYLE_LAYERS: dict[str, list[str]] = {
     "border_county": ["legend-border-county-band"],
     "poi_giant_tree": ["legend-poi-giant-tree"],
     "poi_alpine_hut_private": ["poi-823"],
-    "poi_comm_tower": ["poi-1077", "poi-1079"],
+    "poi_comm_tower": ["poi-1079", "poi-1081"],
     "poi_emergency_access": ["poi-898", "poi-900", "poi-902"],
     "poi_sp_trig_c": ["poi-x1052", "poi-x1054", "poi-x1056"],
     "poi_sp_forest": ["poi-x1064", "poi-x1066"],

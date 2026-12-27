@@ -18,6 +18,7 @@ summit_boards = {}
 park_walks = set()
 trail_worship = set()  # ('n' | 'w' | 'r', id)
 lone_clinics = set()  # the same keys
+labelled_stops = set()  # node ids
 
 _ADDR_DROP_KEYS = (
     'addr:TW:dataset',
@@ -47,6 +48,9 @@ _LONE_CLINIC_M = 1000
 _LONE_CLINIC_MAX_OTHERS = 2
 _WORSHIP_ROUTE_M = 150
 _WORSHIP_TRACK_M = 100
+_STOP_ROUTE_M = 150
+_STOP_ALONE_M = 500
+_STOP_ALONE_MAX_OTHERS = 3
 _TOP_BAIYUE = frozenset(('玉山', '北大武山', '雪山主峰'))
 
 
@@ -226,14 +230,65 @@ def _load_lone_clinics(infile):
             lone_clinics.add(key)
 
 
-def _load_trail_worship(infile):
+def _add_near(pts, grid, radius, near):
+    """Add to near the keys of the points in grid within radius of the line."""
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        mx = math.cos(math.radians(y1)) * 111320
+        my = 110540
+        rx, ry = radius / mx, radius / my
+        for cx in range(math.floor((min(x1, x2) - rx) * 100), math.floor((max(x1, x2) + rx) * 100) + 1):
+            for cy in range(math.floor((min(y1, y2) - ry) * 100), math.floor((max(y1, y2) + ry) * 100) + 1):
+                for key, lon, lat in grid.get((cx, cy), ()):
+                    if key not in near and _segment_distance(
+                        0, 0, (x1 - lon) * mx, (y1 - lat) * my, (x2 - lon) * mx, (y2 - lat) * my
+                    ) < radius:
+                        near.add(key)
+
+
+def _load_bus_stops(infile):
+    """{(cell x, cell y): [(id, lon, lat, name)]} of the named bus stops, in
+    0.01 deg cells. Fills labelled_stops with those that have at most three
+    other stop names within 500 m, as in the mountains; the two sides of a road
+    share a name. A city stop nearly always has more."""
+    grid = {}
+    fp = (
+        osmium.FileProcessor(infile, osmium.osm.NODE)
+        .with_filter(osmium.filter.TagFilter(('highway', 'bus_stop'), ('highway', 'platform')))
+    )
+    for n in fp:
+        if 'name' not in n.tags or (n.tags['highway'] == 'platform' and n.tags.get('bus') != 'yes'):
+            continue
+        lon, lat = n.location.lon, n.location.lat
+        grid.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((n.id, lon, lat, n.tags['name']))
+    for stops in grid.values():
+        for id, lon, lat, name in stops:
+            mx, my = math.cos(math.radians(lat)) * 111320, 110540
+            rx, ry = _STOP_ALONE_M / mx, _STOP_ALONE_M / my
+            others = {
+                other
+                for cx in range(math.floor((lon - rx) * 100), math.floor((lon + rx) * 100) + 1)
+                for cy in range(math.floor((lat - ry) * 100), math.floor((lat + ry) * 100) + 1)
+                for _, x, y, other in grid.get((cx, cy), ())
+                if other != name and math.hypot((x - lon) * mx, (y - lat) * my) < _STOP_ALONE_M
+            }
+            if len(others) <= _STOP_ALONE_MAX_OTHERS:
+                labelled_stops.add(id)
+    return grid
+
+
+def _load_near_trails(infile):
     """Fill trail_worship: temples and churches near a hiking route or a
     highway=track, which cities have none of. Plain footways do not tell them
-    apart: nearly every city temple has one. Needs hknetworks loaded."""
-    grid = {}  # 0.01 deg cells -> (key, lon, lat)
+    apart: nearly every city temple has one. Add the bus stops near a hiking
+    route to labelled_stops. Needs hknetworks loaded."""
+    worship = {}  # 0.01 deg cells -> (key, lon, lat)
     for key, lon, lat, _ in _points(infile, _WORSHIP):
-        grid.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((key, lon, lat))
-    if not grid:
+        worship.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((key, lon, lat))
+    stops = {
+        cell: [(id, lon, lat) for id, lon, lat, _ in found]
+        for cell, found in _load_bus_stops(infile).items()
+    }
+    if not worship and not stops:
         return
 
     fp = (
@@ -244,23 +299,14 @@ def _load_trail_worship(infile):
     )
     for w in fp:
         if w.id in hknetworks:
-            radius = _WORSHIP_ROUTE_M
+            targets = ((worship, _WORSHIP_ROUTE_M, trail_worship), (stops, _STOP_ROUTE_M, labelled_stops))
         elif w.tags.get('highway') == 'track':
-            radius = _WORSHIP_TRACK_M
+            targets = ((worship, _WORSHIP_TRACK_M, trail_worship),)
         else:
             continue
         pts = [(n.lon, n.lat) for n in w.nodes if n.location.valid()]
-        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            mx = math.cos(math.radians(y1)) * 111320
-            my = 110540
-            rx, ry = radius / mx, radius / my
-            for cx in range(math.floor((min(x1, x2) - rx) * 100), math.floor((max(x1, x2) + rx) * 100) + 1):
-                for cy in range(math.floor((min(y1, y2) - ry) * 100), math.floor((max(y1, y2) + ry) * 100) + 1):
-                    for key, lon, lat in grid.get((cx, cy), ()):
-                        if key not in trail_worship and _segment_distance(
-                            0, 0, (x1 - lon) * mx, (y1 - lat) * my, (x2 - lon) * mx, (y2 - lat) * my
-                        ) < radius:
-                            trail_worship.add(key)
+        for grid, radius, near in targets:
+            _add_near(pts, grid, radius, near)
 
 
 class HknetworkLoader(osmium.SimpleHandler):
@@ -391,6 +437,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
 
             if ('n', n.id) in trail_worship:
                 tags['worship'] = 'trail'
+            if n.id in labelled_stops:
+                tags['bus_label'] = 'trail'
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -730,7 +778,7 @@ def main():
     else:
         _load_metadata_from_file(infile)
         _load_park_walks(infile)
-        _load_trail_worship(infile)
+        _load_near_trails(infile)
         _load_lone_clinics(infile)
         strip_disused = True
 

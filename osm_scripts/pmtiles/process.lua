@@ -153,7 +153,7 @@ local generic_poi_tag_keys = {
     "survey_point", "shelter_type", "via_ferrata_flag", "tower", "sport", "climbing", "leisure",
     "emergency", "highway", "building", "drinking_water", "tourism", "access", "historic",
     "information", "memorial", "shelter", "railway", "network", "station", "ford", "bridge",
-    "barrier", "religion", "worship", "generator:source", "power", "shop"
+    "barrier", "religion", "worship", "bus_label", "generator:source", "power", "shop"
 }
 
 -- Generic POIs the theme draws: (key, value) -> the first Mapsforge zoom of a
