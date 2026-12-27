@@ -1355,7 +1355,7 @@ example = { place = "台北車站／中正大安實景", lat = 25.04792, lon = 1
 id = "poi_hospital"
 category = "emergency"
 name = "醫院／衛生所"
-desc = "設有急診或住院醫療服務之醫院，以及衛生所、衛生室（白底洋紅圓框內洋紅十字）。"
+desc = "設有急診或住院醫療服務之醫院，以及衛生所、衛生室與附近少有其他醫療點的診所（白底洋紅圓框內洋紅十字）。"
 compact = true
 geom = "point"
 tags = { amenity = "hospital" }
