@@ -328,12 +328,12 @@
 <osm-tag key='religion' value='buddhist' renderable='false' />
 <osm-tag key='religion' value='hindu' renderable='false' />
 <osm-tag key='religion' value='shinto' renderable='false' />
-<!-- temples and churches near a hiking route or a track, process_osm.py: named from 14, the others from 15 -->
-<osm-tag key='worship' value='trail' renderable='false' />
 <!-- bus stops near a hiking route or with few others around, process_osm.py: named from 15, the others from 16 -->
 <osm-tag key='bus_label' value='trail' renderable='false' />
-<!-- hamlets and quarters among dense roads, process_osm.py: named from 14, the others from 13 -->
+<!-- hamlets and quarters among dense roads, process_osm.py: named from 16, the others from 13 -->
 <osm-tag key='in_city' value='yes' renderable='false' />
+<!-- roads whose name another way shows nearby, road_labels.py: named from 16 -->
+<osm-tag key='name_rep' value='yes' renderable='false' />
 <!-- the name of this route is on nodes, route_labels.py -->
 <osm-tag key='route_label' value='no' renderable='false' />
 <osm-tag key='leaf_type' value='broadleaved' equivalent-values='deciduous, broad_leaved' renderable='false' />
@@ -598,8 +598,8 @@
 <osm-tag key='highway' value='track' zoom-appear='13' />
 <osm-tag key='highway' value='cycleway' zoom-appear='13' />
 <!-- a way appears at the lowest zoom of all its tags. process_osm.py adds walk
-     to every footway except sidewalks and crossings, which so wait for 15 -->
-<osm-tag key='highway' value='footway' zoom-appear='15' />
+     to every footway except sidewalks and crossings, which so wait for 16 -->
+<osm-tag key='highway' value='footway' zoom-appear='16' />
 <osm-tag key='walk' value='trail' zoom-appear='13' />
 <osm-tag key='walk' value='park' zoom-appear='14' />
 <osm-tag key='highway' value='path' zoom-appear='13' />
@@ -836,11 +836,9 @@
 <osm-tag key='religion' value='buddhist' renderable='false' />
 <osm-tag key='religion' value='hindu' renderable='false' />
 <osm-tag key='religion' value='shinto' renderable='false' />
-<!-- temples and churches near a hiking route or a track, process_osm.py: named from 14, the others from 15 -->
-<osm-tag key='worship' value='trail' renderable='false' />
 <!-- bus stops near a hiking route or with few others around, process_osm.py: named from 15, the others from 16 -->
 <osm-tag key='bus_label' value='trail' renderable='false' />
-<!-- hamlets and quarters among dense roads, process_osm.py: named from 14, the others from 13 -->
+<!-- hamlets and quarters among dense roads, process_osm.py: named from 16, the others from 13 -->
 <osm-tag key='in_city' value='yes' renderable='false' />
 <!-- names of hiking routes by the zoom they are for, route_labels.py -->
 <osm-tag key='route_label' value='all' zoom-appear='11' />

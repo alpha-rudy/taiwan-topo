@@ -597,6 +597,15 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <cat id="pubtrans"/>
       <cat id="aerway"/>
     </layer>
+    <layer id="elmt-youbike" enabled="true">
+      <name lang="de" value="YouBike"/>
+      <name lang="en" value="YouBike"/>
+      <name lang="es" value="YouBike"/>
+      <name lang="fr" value="YouBike"/>
+      <name lang="it" value="YouBike"/>
+      <name lang="zh" value="YouBike 公共自行車"/>
+      <cat id="youbike"/>
+    </layer>
     <layer id="elmt-car-h" enabled="true">
       <name lang="de" value="Auto"/>
       <name lang="en" value="car"/>
@@ -810,6 +819,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <overlay id="elmt-shops-h"/>
       <overlay id="elmt-tourism-h"/>
       <overlay id="elmt-pubtrans-h"/>
+      <overlay id="elmt-youbike"/>
       <overlay id="elmt-car-h"/>
       <overlay id="elmt-buildings-h"/>
       <overlay id="elmt-track"/>
@@ -843,6 +853,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <overlay id="elmt-shops-c"/>
       <overlay id="elmt-tourism-c"/>
       <overlay id="elmt-pubtrans-c"/>
+      <overlay id="elmt-youbike"/>
       <overlay id="elmt-car-c"/>
       <overlay id="elmt-buildings-c"/>
     </layer>
@@ -873,6 +884,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <overlay id="elmt-shops-b"/>
       <overlay id="elmt-tourism-b"/>
       <overlay id="elmt-pubtrans-b"/>
+      <overlay id="elmt-youbike"/>
       <overlay id="elmt-car-b"/>
       <overlay id="elmt-buildings-b"/>
     </layer>
@@ -904,6 +916,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <overlay id="elmt-shops-m"/>
       <overlay id="elmt-tourism-m"/>
       <overlay id="elmt-pubtrans-m"/>
+      <overlay id="elmt-youbike"/>
       <overlay id="elmt-car-m"/>
       <overlay id="elmt-buildings-m"/>
     </layer>
@@ -1418,7 +1431,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <area src="file:moiosm_twmap/p_access-no-bicycle.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke="#222222" stroke-width="0.2"/>
       </rule>
       <rule e="any" k="*" v="*">
-        <rule e="way" k="highway" v="footway|pedestrian|path|track|steps|service|unclassified|residential|road|living_street" zoom-min="13">
+        <rule e="way" k="highway" v="footway|pedestrian|path|track|steps|service|unclassified|residential|road|living_street" zoom-min="14">
           <caption k="name" font-style="bold" font-size="16" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
         </rule>
       </rule>
@@ -1899,7 +1912,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <area fill="#A0E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
       </rule>
     </rule>
-    <rule e="way" k="building" v="*" zoom-min="14" zoom-max="17">
+    <rule e="way" k="building" v="*" zoom-min="15" zoom-max="17">
       <area fill="#E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
     </rule>
     <rule e="way" k="building" v="*" zoom-min="18">
@@ -1967,7 +1980,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
             <line stroke="#3366FF" stroke-width="0.8" stroke-linecap="butt"/>
           </rule>
         </rule>
-        <rule e="way" k="highway" v="service" zoom-min="13">
+        <rule e="way" k="highway" v="service" zoom-min="14">
           <line stroke="#333333" stroke-width="1.6" stroke-linecap="butt"/>
           <line stroke="#F8F8F8" stroke-width="1.2" stroke-linecap="butt"/>
           <line stroke="#222222" stroke-width="0.95" stroke-linecap="butt"/>
@@ -2132,10 +2145,10 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
           </rule>
         </rule>
         <rule e="way" k="highway" v="service">
-          <rule e="any" k="service" v="alley" zoom-min="14">
+          <rule e="any" k="service" v="alley" zoom-min="15">
             <line stroke="#222222" stroke-width="0.63"/>
           </rule>
-          <rule e="any" k="service" v="~" zoom-min="13">
+          <rule e="any" k="service" v="~" zoom-min="14">
             <line stroke="#222222" stroke-width="0.95"/>
           </rule>
         </rule>
@@ -3012,10 +3025,10 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
  -->
       </rule>
       <rule e="way" k="highway" v="service">
-        <rule e="any" k="service" v="alley" zoom-min="14">
+        <rule e="any" k="service" v="alley" zoom-min="15">
           <line stroke="#E0E0E0" stroke-width="0.43"/>
         </rule>
-        <rule e="any" k="service" v="~" zoom-min="13">
+        <rule e="any" k="service" v="~" zoom-min="14">
           <line stroke="#E0E0E0" stroke-width="0.65"/>
         </rule>
       </rule>
@@ -3110,7 +3123,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <!-- ;motorway -->
       </rule>
       <!-- highway surfaces -->
-      <rule e="way" k="highway" v="service" zoom-min="13">
+      <rule e="way" k="highway" v="service" zoom-min="14">
         <rule e="way" k="surface" v="rough_paved">
           <line stroke="#AAAAAA" stroke-width="0.65" stroke-dasharray="2,1" stroke-linecap="butt"/>
           <line stroke="#FFFFFF" stroke-width="0.15" stroke-linecap="butt"/>
@@ -3241,17 +3254,36 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
           </rule>
         </rule>
       </rule>
-      <rule e="way" k="highway" v="track|bridleway|byway|cycleway|service|construction|road|pedestrian|unclassified|residential|living_street|tertiary|tertiary_link" zoom-max="16">
+      <rule e="way" k="highway" v="track|bridleway|byway|cycleway|construction" zoom-max="16">
         <pathText display="always" k="name" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+      </rule>
+      <!-- surplus names of a road cut into pieces (name_rep, road_labels.py) from 16 only -->
+      <rule e="way" k="highway" v="service|road|pedestrian|unclassified|residential|living_street|tertiary|tertiary_link" zoom-max="16">
+        <rule e="way" k="name_rep" v="~" zoom-max="15">
+          <pathText display="always" k="name" repeat-gap="400" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
+        <rule e="way" k="*" v="*" zoom-min="16">
+          <pathText display="always" k="name" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
       </rule>
       <rule e="way" k="highway" v="track|bridleway|byway|cycleway|service|construction|road|pedestrian|unclassified|residential|living_street|tertiary|tertiary_link" zoom-min="17">
         <pathText display="always" k="name" font-style="bold" font-size="16" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
       <rule e="way" k="highway" v="secondary_link|primary_link|trunk_link|motorway_link|secondary|primary|trunk">
-        <pathText display="always" k="name" font-style="bold" font-size="18" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        <rule e="way" k="name_rep" v="~" zoom-max="15">
+          <pathText display="always" k="name" repeat-gap="400" font-style="bold" font-size="18" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
+        <rule e="way" k="*" v="*" zoom-min="16">
+          <pathText display="always" k="name" font-style="bold" font-size="18" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
       </rule>
       <rule e="way" k="highway" v="motorway">
-        <pathText display="always" k="name" font-style="bold" font-size="20" fill="#215E8F" stroke="#E5FFFFFF" stroke-width="2"/>
+        <rule e="way" k="name_rep" v="~" zoom-max="15">
+          <pathText display="always" k="name" repeat-gap="400" font-style="bold" font-size="20" fill="#215E8F" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
+        <rule e="way" k="*" v="*" zoom-min="16">
+          <pathText display="always" k="name" font-style="bold" font-size="20" fill="#215E8F" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
       </rule>
       <rule cat="car" e="any" k="highway" v="tertiary" zoom-min="12">
         <rule cat="hike" e="way" k="hknetwork|name" v="~">
@@ -3650,7 +3682,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
             <caption k="name" priority="99" font-style="italic" font-size="20" fill="#193480" stroke="#E5FFFFFF" stroke-width="2" />
         </rule> -->
     <rule e="node" k="place" v="hamlet|quarter" zoom-min="13">
-      <rule e="any" k="in_city" v="yes" zoom-min="14">
+      <rule e="any" k="in_city" v="yes" zoom-min="16">
         <caption k="name" priority="100" font-style="italic" font-size="20" fill="#193480" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
       <rule e="any" k="in_city" v="~">
@@ -4343,7 +4375,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
   </rule>
   <rule cat="outdoor" e="any" k="*" v="*" zoom-min="13">
     <rule e="any" k="amenity" v="shelter">
-      <rule e="any" k="shelter_type" v="picnic_shelter">
+      <rule e="any" k="shelter_type" v="picnic_shelter" zoom-min="15">
         <symbol id="s_shelter_picnic" priority="86" src="file:moiosm_twmap/s_shelter_picnic.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
         <rule e="any" k="tourism" v="~">
           <caption k="name" symbol-id="s_shelter_picnic" position="above" font-style="bold" font-size="20" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -4357,7 +4389,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
           <caption k="ele" priority="-5" symbol-id="s_shelter_rock" position="below" font-style="bold" font-size="20" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
         </rule>
       </rule>
-      <rule e="any" k="shelter_type" v="~|weather_shelter|lean_to">
+      <rule e="any" k="shelter_type" v="~|weather_shelter|lean_to" zoom-min="15">
         <symbol id="s_shelter" priority="86" src="file:moiosm_twmap/s_shelter.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
         <rule e="any" k="tourism" v="~">
           <caption k="name" symbol-id="s_shelter" position="above" font-style="bold" font-size="20" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -4447,7 +4479,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </rule>
   </rule>
   <!-- sports -->
-  <rule cat="sports" e="any" k="*" v="*" zoom-min="14">
+  <rule cat="sports" e="any" k="*" v="*" zoom-min="15">
     <rule e="any" k="leisure" v="water_park">
       <symbol id="s_swimming_outdoor" priority="63" src="file:moiosm_twmap/s_swimming_outdoor.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
@@ -4589,7 +4621,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
   </rule>
   <!-- amenities -->
   <rule cat="amenities" e="any" k="*" v="*" zoom-min="14">
-    <rule e="any" k="amenity" v="toilets">
+    <rule e="any" k="amenity" v="toilets" zoom-min="15">
       <symbol id="s_toilets" priority="75" src="file:moiosm_twmap/s_toilets.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_toilets" position="above" font-style="bold" font-size="20" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -4601,7 +4633,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <caption k="name" symbol-id="s_shower" position="above" font-style="bold" font-size="20" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="amenity|waterway" v="drinking_water|water_point">
+    <rule e="any" k="amenity|waterway" v="drinking_water|water_point" zoom-min="15">
       <rule e="any" k="drinking_water" v="yes|~">
         <symbol id="s_drinking_water" priority="74" src="file:moiosm_twmap/s_drinking_water.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
         <rule e="any" k="*" v="*">
@@ -4640,7 +4672,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <caption k="ele" priority="-5" symbol-id="s_bench" position="below" font-size="20" font-style="bold" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="leisure" v="playground">
+    <rule e="any" k="leisure" v="playground" zoom-min="15">
       <rule e="any" k="access" v="~|destination">
         <symbol id="s_playground" src="file:moiosm_twmap/s_playground.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
         <rule e="any" k="*" v="*">
@@ -5053,15 +5085,17 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </rule>
   </rule>
   <!-- public transport -->
-  <rule cat="pubtrans" e="any" k="*" v="*" zoom-min="14">
-    <rule e="any" k="amenity" v="bicycle_rental_YouBike" zoom-min="15">
+  <rule cat="youbike" e="any" k="*" v="*" zoom-min="15">
+    <rule e="any" k="amenity" v="bicycle_rental_YouBike">
       <symbol id="s_you_bike" priority="75" src="file:moiosm_twmap/s_you_bike.svg" symbol-scaling="size" symbol-height="15" symbol-width="15"/>
       <caption k="name" symbol-id="s_you_bike" position="above" font-style="bold" font-size="10" fill="#0092DA" stroke="#E5FFFFFF" stroke-width="2"/>
     </rule>
-    <rule e="any" k="amenity" v="bicycle_rental_Moovo" zoom-min="15">
+    <rule e="any" k="amenity" v="bicycle_rental_Moovo">
       <symbol id="s_moovo_bike" priority="75" src="file:moiosm_twmap/s_moovo_bike.svg" symbol-scaling="size" symbol-height="15" symbol-width="15"/>
       <caption k="name" symbol-id="s_moovo_bike" position="above" font-style="bold" font-size="10" fill="#0092DA" stroke="#E5FFFFFF" stroke-width="2"/>
     </rule>
+  </rule>
+  <rule cat="pubtrans" e="any" k="*" v="*" zoom-min="14">
     <!-- stations -->
     <rule cat="nocity" e="any" k="highway" v="bus_stop" zoom-min="15">
       <rule e="any" k="shelter" v="yes">
@@ -5224,7 +5258,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <caption k="name" symbol-id="s_border_control" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule cat="nobike" e="any" k="barrier" v="*">
+    <rule cat="nobike" e="any" k="barrier" v="*" zoom-min="15">
       <rule e="any" k="barrier" v="bollard">
         <symbol src="file:moiosm_twmap/s_bollard.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       </rule>
@@ -5250,7 +5284,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <symbol src="file:moiosm_twmap/s_turnstile.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       </rule>
     </rule>
-    <rule cat="bike" e="any" k="barrier" v="*">
+    <rule cat="bike" e="any" k="barrier" v="*" zoom-min="15">
       <rule e="any" k="barrier" v="lift_gate|chain">
         <symbol priority="72" src="file:moiosm_twmap/s_lift_gate.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       </rule>
@@ -5296,25 +5330,17 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <caption k="name" symbol-id="s_windmill" position="above" font-style="bold" font-size="20" fill="#734A08" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="building" v="church">
+    <rule e="any" k="building" v="church" zoom-min="15">
       <symbol id="s_church" priority="56" src="file:moiosm_twmap/s_church.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-      <rule e="any" k="worship" v="trail" zoom-max="14">
-        <caption k="name" symbol-id="s_church" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-        <caption k="ele" priority="-5" symbol-id="s_church" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-      </rule>
       <rule e="any" k="*" v="*" zoom-min="15">
         <caption k="name" symbol-id="s_church" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
         <caption k="ele" priority="-5" symbol-id="s_church" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
     </rule>
-    <rule e="any" k="amenity" v="place_of_worship">
+    <rule e="any" k="amenity" v="place_of_worship" zoom-min="15">
       <rule e="any" k="historic" v="~">
         <rule e="any" k="religion" v="christian">
           <symbol id="s_church" priority="56" src="file:moiosm_twmap/s_church.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_church" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_church" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_church" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_church" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5322,10 +5348,6 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="any" k="religion" v="jewish">
           <symbol id="s_synagogue" priority="56" src="file:moiosm_twmap/s_synagogue.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_synagogue" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_synagogue" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_synagogue" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_synagogue" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5333,10 +5355,6 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="any" k="religion" v="muslim">
           <symbol id="s_mosque" priority="56" src="file:moiosm_twmap/s_mosque.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_mosque" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_mosque" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_mosque" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_mosque" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5344,10 +5362,6 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="any" k="religion" v="buddhist">
           <symbol id="s_buddhist" priority="56" src="file:moiosm_twmap/s_buddhist.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_buddhist" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_buddhist" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_buddhist" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_buddhist" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5355,10 +5369,6 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="any" k="religion" v="hindu">
           <symbol id="s_hindu" priority="56" src="file:moiosm_twmap/s_hindu.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_hindu" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_hindu" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_hindu" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_hindu" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5366,10 +5376,6 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="any" k="religion" v="shinto">
           <symbol id="s_shinto" priority="56" src="file:moiosm_twmap/s_shinto.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_shinto" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_shinto" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_shinto" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_shinto" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5377,10 +5383,6 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="any" k="religion" v="~">
           <symbol id="s_place_of_worship" priority="56" src="file:moiosm_twmap/s_place_of_worship.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
-          <rule e="any" k="worship" v="trail" zoom-max="14">
-            <caption k="name" symbol-id="s_place_of_worship" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-            <caption k="ele" priority="-5" symbol-id="s_place_of_worship" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
-          </rule>
           <rule e="any" k="*" v="*" zoom-min="15">
             <caption k="name" symbol-id="s_place_of_worship" position="above" font-style="bold" font-size="20" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
             <caption k="ele" priority="-5" symbol-id="s_place_of_worship" position="below" font-size="20" font-style="bold" fill="#666666" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -5388,7 +5390,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
       </rule>
     </rule>
-    <rule e="any" k="amenity" v="kindergarten">
+    <rule e="any" k="amenity" v="kindergarten" zoom-min="15">
       <symbol id="s_kindergarten" src="file:moiosm_twmap/s_kindergarten.svg" symbol-scaling="size" symbol-height="16" symbol-width="16"/>
       <rule e="any" k="*" v="*">
         <caption k="name" symbol-id="s_kindergarten" position="above" font-style="bold" font-size="20" fill="#39AC39" stroke="#E5FFFFFF" stroke-width="2"/>

@@ -86,7 +86,7 @@ $(REGION_EXTRACT)_name.osm.pbf: $(REGION_EXTRACT).osm.pbf $(WIKIDATA_CACHE) osm_
 
 .PHONY: sed
 sed: $(REGION_EXTRACT)-sed.osm.pbf
-$(REGION_EXTRACT)-sed.osm.pbf: $(REGION_EXTRACT)_name.osm.pbf osm_scripts/process_osm.sh osm_scripts/process_osm.py osm_scripts/route_labels.py $(TOOLS_DIR)/pbf_utils.py
+$(REGION_EXTRACT)-sed.osm.pbf: $(REGION_EXTRACT)_name.osm.pbf osm_scripts/process_osm.sh osm_scripts/process_osm.py osm_scripts/route_labels.py osm_scripts/road_labels.py $(TOOLS_DIR)/pbf_utils.py
 	$(LOG_STEP)
 	$(call require,REGION)
 	mkdir -p $(dir $@)

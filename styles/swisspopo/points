@@ -1001,7 +1001,8 @@ amenity = post_office {name "${name}" | "郵局"} [0x2f05 resolution 24]
 amenity = public_building & name = * {name "${name}"} [0x3007 resolution 24]
 
 # Ein Unterstand ist ein überdachter offener Platz als Schutz vor der Witterung. [point, closedway]
-amenity = shelter {name "${name}" | "涼亭"} [0x2b06 resolution 22]
+amenity = shelter & shelter_type = rock_shelter {name "${name}" | "涼亭"} [0x2b06 resolution 22]
+amenity = shelter {name "${name}" | "涼亭"} [0x2b06 resolution 23]
 
 # Öffentliche Toilette / public toilet (z.T. mit Gebühr). [point, closedway]
 amenity = toilets {name "${name}" | "廁所"}  [0x2f0c resolution 24]

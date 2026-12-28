@@ -9,6 +9,7 @@ _TOOLS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'tool
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
+import road_labels
 import route_labels
 from pbf_utils import run_parallel_pbf
 
@@ -17,10 +18,10 @@ national_park = {}
 strict_protected = {}
 summit_boards = {}
 park_walks = set()
-trail_worship = set()  # ('n' | 'w' | 'r', id)
-lone_clinics = set()  # the same keys
+lone_clinics = set()  # ('n' | 'w' | 'r', id)
 labelled_stops = set()  # node ids
 city_hamlets = set()  # node ids
+surplus_names = set()  # way ids, road_labels.py
 route_label_nodes = {}  # node id -> (route name, zoom), route_labels.py
 labelled_routes = {}  # name -> name:en of the routes with such nodes
 
@@ -46,12 +47,9 @@ _HEALTH_CENTRE = ('衛生所', '衛生室')
 _TRAIL_HW = frozenset(('footway', 'path'))
 _SIDEWALK = frozenset(('sidewalk', 'crossing', 'traffic_island', 'access_aisle'))
 _TRAIL_KEYS = ('name', 'hknetwork', 'network', 'sac_scale', 'trail_visibility')
-_WORSHIP = (('amenity', 'place_of_worship'), ('building', 'church'), ('building', 'temple'))
 _MEDICAL = tuple(('amenity', v) for v in ('clinic', 'doctors', 'hospital', 'pharmacy'))
 _LONE_CLINIC_M = 1000
 _LONE_CLINIC_MAX_OTHERS = 2
-_WORSHIP_ROUTE_M = 150
-_WORSHIP_TRACK_M = 100
 _STOP_ROUTE_M = 150
 _STOP_ALONE_M = 500
 _STOP_ALONE_MAX_OTHERS = 3
@@ -316,16 +314,10 @@ def _add_road_length(pts, grid, roads):
 
 
 def _load_near_trails(infile):
-    """Fill trail_worship: temples and churches near a hiking route or a
-    highway=track, which cities have none of. Plain footways do not tell them
-    apart: nearly every city temple has one. Add the bus stops near a hiking
-    route to labelled_stops. Fill city_hamlets: the hamlets and quarters among
-    dense roads, away from hiking routes; in Taiwan old place names all over
-    the cities are place=hamlet, like the mountain villages. Needs hknetworks
-    loaded."""
-    worship = {}  # 0.01 deg cells -> (key, lon, lat)
-    for key, lon, lat, _ in _points(infile, _WORSHIP):
-        worship.setdefault((math.floor(lon * 100), math.floor(lat * 100)), []).append((key, lon, lat))
+    """Add the bus stops near a hiking route to labelled_stops. Fill
+    city_hamlets: the hamlets and quarters among dense roads, away from hiking
+    routes; in Taiwan old place names all over the cities are place=hamlet,
+    like the mountain villages. Needs hknetworks loaded."""
     stops = {
         cell: [(id, lon, lat) for id, lon, lat, _ in found]
         for cell, found in _load_bus_stops(infile).items()
@@ -333,7 +325,7 @@ def _load_near_trails(infile):
     hamlets = _load_hamlets(infile)
     roads = {}  # hamlet -> metres of road around
     trail_hamlets = set()
-    if not worship and not stops and not hamlets:
+    if not stops and not hamlets:
         return
 
     fp = (
@@ -345,12 +337,9 @@ def _load_near_trails(infile):
     for w in fp:
         if w.id in hknetworks:
             targets = (
-                (worship, _WORSHIP_ROUTE_M, trail_worship),
                 (stops, _STOP_ROUTE_M, labelled_stops),
                 (hamlets, _HAMLET_ROUTE_M, trail_hamlets),
             )
-        elif w.tags.get('highway') == 'track':
-            targets = ((worship, _WORSHIP_TRACK_M, trail_worship),)
         else:
             targets = ()
         is_road = w.tags.get('highway') in _ROADS
@@ -508,8 +497,6 @@ class MapsforgeHandler(osmium.SimpleHandler):
             elif tags.get('amenity') in ('clinic', 'doctors'):
                 self.handle_clinic(('n', n.id), tags)
 
-            if ('n', n.id) in trail_worship:
-                tags['worship'] = 'trail'
             if n.id in labelled_stops:
                 tags['bus_label'] = 'trail'
             if n.id in city_hamlets:
@@ -554,8 +541,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
                 elif tags.get('trail_visibility') in _TOUGH_VIS or tags.get('sac_scale') in _TOUGH_SAC:
                     self.handle_tough_trail(tags)
 
-            if ('w', w.id) in trail_worship:
-                tags['worship'] = 'trail'
+            if w.id in surplus_names:
+                tags['name_rep'] = 'yes'
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -579,9 +566,6 @@ class MapsforgeHandler(osmium.SimpleHandler):
                 self.handle_bicycle_rental(tags)
             elif tags.get('amenity') in ('clinic', 'doctors'):
                 self.handle_clinic(('r', r.id), tags)
-
-            if ('r', r.id) in trail_worship:
-                tags['worship'] = 'trail'
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -797,7 +781,7 @@ class MapsforgeHandler(osmium.SimpleHandler):
             tags['amenity'] = 'hospital'
 
     def handle_walk(self, id, tags):
-        # tag-mapping.xml keeps a bare highway=footway from z15 on; this tag
+        # tag-mapping.xml keeps a bare highway=footway from z16 on; this tag
         # brings the way in earlier. Sidewalks and crossings get none.
         if not is_sidewalk(tags):
             tags['walk'] = 'park' if id in park_walks else 'trail'
@@ -858,6 +842,7 @@ def main():
         _load_near_trails(infile)
         _load_lone_clinics(infile)
         _load_route_labels(infile)
+        surplus_names.update(road_labels.surplus_ways(infile))
         strip_disused = True
 
     workers = int(os.environ.get('PROCESS_OSM_WORKERS', '0')) or (os.cpu_count() or 1)

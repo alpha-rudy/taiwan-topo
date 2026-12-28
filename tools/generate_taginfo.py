@@ -54,9 +54,9 @@ SYNTHETIC_KEYS = {
     'hknetwork',  # ways of hiking routes, process_osm.py
     'hike_node',  # nodes of hiking routes, process_osm.py
     'walk',  # which footways show from which zoom, process_osm.py
-    'worship',  # temples and churches named a zoom earlier, process_osm.py
     'bus_label',  # bus stops named a zoom earlier, process_osm.py
-    'in_city',  # hamlets named a zoom later, process_osm.py
+    'in_city',  # hamlets named later, process_osm.py
+    'name_rep',  # roads named later, road_labels.py
     'route_label',  # where hiking route names go, route_labels.py
     'cycle_node',
     'is_in',  # process_osm.py marks peaks is_in=taiwan

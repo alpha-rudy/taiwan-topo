@@ -43,7 +43,7 @@ end
 -- zoom-appear, whichever is later, minus one (paper draws springs from z9)
 local hiking_poi_zoom = {
     tourism = { alpine_hut=12, wilderness_hut=12, camp_site=12, viewpoint=13, information=13 },
-    amenity = { shelter=12, drinking_water=13, toilets=13 },
+    amenity = { shelter=12, drinking_water=14, toilets=14 },
     natural = { spring=12 },
     man_made = { water_well=13 },
     highway = { trailhead=14 },
@@ -153,7 +153,7 @@ local generic_poi_tag_keys = {
     "survey_point", "shelter_type", "via_ferrata_flag", "tower", "sport", "climbing", "leisure",
     "emergency", "highway", "building", "drinking_water", "tourism", "access", "historic",
     "information", "memorial", "shelter", "railway", "network", "station", "ford", "bridge",
-    "barrier", "religion", "worship", "bus_label", "generator:source", "power", "shop"
+    "barrier", "religion", "bus_label", "generator:source", "power", "shop"
 }
 
 -- Generic POIs the theme draws: (key, value) -> the first Mapsforge zoom of a
@@ -165,11 +165,11 @@ local generic_poi_tag_keys = {
 local generic_poi_theme_zoom = {
     amenity = {
         bar=16, bench=14, bicycle_rental_Moovo=15, bicycle_rental_YouBike=15, biergarten=16,
-        bus_station=14, cafe=16, cinema=14, college=14, doctors=16, drinking_water=14, embassy=14,
+        bus_station=14, cafe=16, cinema=14, college=14, doctors=16, drinking_water=15, embassy=14,
         fast_food=16, ferry_terminal=14, fire_station=14, fountain=14, fuel=14, hospital=14,
-        kindergarten=14, library=15, parking=14, pharmacy=16, place_of_worship=14, police=14,
+        kindergarten=15, library=15, parking=14, pharmacy=16, place_of_worship=15, police=14,
         pub=16, recycling=14, restaurant=16, school=14, shelter=13, shower=14, telephone=14,
-        theatre=14, toilets=14, university=14, water_point=14
+        theatre=14, toilets=15, university=14, water_point=15
     },
     tourism = {
         alpine_hut=13, attraction=14, camp_site=13, information=14, museum=14, picnic_site=14,
@@ -184,8 +184,8 @@ local generic_poi_theme_zoom = {
         water_well=14, windmill=14
     },
     leisure = {
-        golf=14, golf_course=14, picnic_site=14, picnic_table=14, playground=14, slipway=14,
-        sports_centre=14, stadium=14, water_park=14
+        golf=15, golf_course=15, picnic_site=14, picnic_table=14, playground=15, slipway=15,
+        sports_centre=15, stadium=15, water_park=15
     },
     information = {
         board=14, guidepost=14, mobile=14, office=14, terminal=14, trail_milestone=15
@@ -194,8 +194,8 @@ local generic_poi_theme_zoom = {
         defibrillator=15, landing_site=14, phone=14, portable_altitude_chamber=14
     },
     barrier = {
-        block=14, bollard=14, border_control=14, chain=14, cycle_barrier=14, gate=14,
-        kissing_gate=14, lift_gate=14, stile=14, turnstile=14
+        block=15, bollard=15, border_control=14, chain=15, cycle_barrier=15, gate=15,
+        kissing_gate=15, lift_gate=15, stile=15, turnstile=15
     },
     aeroway = {
         aerodrome=14, airport=14, gate=9, helipad=14
@@ -221,7 +221,7 @@ local generic_poi_theme_zoom = {
         communication=14, observation=13
     },
     sport = {
-        climbing=13, swimming=14
+        climbing=13, swimming=15
     },
     highway = {
         bus_stop=15, emergency_access_point=14, ford=14, traffic_signals=14
@@ -607,12 +607,12 @@ local generic_area_poi_zoom = {
     shelter_type = { basic_hut=13 },
     via_ferrata_flag = { set=13 },
     tower = { communication=14, observation=13 },
-    sport = { climbing=13, golf=14, shooting=14, soccer=14, tennis=14 },
+    sport = { climbing=13, golf=15, shooting=15, soccer=15, tennis=15 },
     climbing = { cl_yes=13 },
-    leisure = { golf_course=14, playground=14, slipway=14, sports_centre=14, stadium=14, water_park=14 },
-    amenity = { bar=16, bicycle_rental_Moovo=15, bicycle_rental_YouBike=15, biergarten=16, bus_station=14, cafe=16, college=14, doctors=16, embassy=14, fast_food=16, ferry_terminal=14, fountain=14, fuel=14, hospital=14, kindergarten=14, library=15, parking=14, pharmacy=16, place_of_worship=14, police=14, pub=16, recycling=14, restaurant=16, school=14, shower=14, theatre=14, university=14 },
+    leisure = { golf_course=15, playground=15, slipway=15, sports_centre=15, stadium=15, water_park=15 },
+    amenity = { bar=16, bicycle_rental_Moovo=15, bicycle_rental_YouBike=15, biergarten=16, bus_station=14, cafe=16, college=14, doctors=16, embassy=14, fast_food=16, ferry_terminal=14, fountain=14, fuel=14, hospital=14, kindergarten=15, library=15, parking=14, pharmacy=16, place_of_worship=15, police=14, pub=16, recycling=14, restaurant=16, school=14, shower=14, theatre=14, university=14 },
     emergency = { landing_site=14 },
-    building = { church=14, embassy=14, library=15, museum=14, ruins=14, temple=14 },
+    building = { church=15, embassy=14, library=15, museum=14, ruins=14, temple=15 },
     tourism = { attraction=14, museum=14, picnic_site=14, zoo=14 },
     historic = { archaeological_site=14, castle=14, memorial=14, monument=14, ruins=14 },
     information = { office=14 },
@@ -621,7 +621,7 @@ local generic_area_poi_zoom = {
     highway = { ford=14 },
     ford = { fd_yes=14 },
     bridge = { movable=14 },
-    barrier = { block=14 },
+    barrier = { block=15 },
     man_made = { communications_tower=14, tower=14 },
     landuse = { farmyard=14 },
     ["generator:source"] = { coal=14, gas=14, hydro=14, nuclear=14, tidal=14, wind=14 },
@@ -886,7 +886,11 @@ function way_function()
         -- the theme draws arrows along oneway=yes and oneway=-1
         local ow = way_canon.oneway[Find("oneway")]
         if ow == "yes" or ow == "-1" then Attribute("oneway", ow) end
-        MinZoom(hz - 1)
+        -- the name of the road shows nearby on another way, see road_labels.py
+        if Find("name_rep") == "yes" then Attribute("name_rep", "yes") end
+        -- sidewalks and crossings come after the last tile zoom, see landcover
+        MinZoom(math.min(hz - 1, 14))
+        if hz - 1 > 14 then AttributeNumeric("minzoom", hz - 1) end
         return
     end
     -- railways: only the values tag-mapping.xml keeps, as in the Mapsforge map
