@@ -22,8 +22,9 @@ import org.mapsforge.map.rendertheme.rule.RenderThemeFuture;
 
 /**
  * Draw one spot of a .map with a Mapsforge theme, one PNG per zoom level.
- * Usage: Render map theme.xml style|- lat lon zoom[,zoom...] width height scale out-prefix
+ * Usage: Render map theme.xml style|- lat lon zoom[,zoom...] width height scale out-prefix [detail]
  * The map may be several, separated by commas, drawn as one.
+ * detail enlarges text, icons and lines but not the ground, as some apps do.
  * "-" as the style takes the theme's default menu entry with its default layers.
  */
 public class Render {
@@ -36,6 +37,10 @@ public class Render {
         DisplayModel model = new DisplayModel();
         model.setUserScaleFactor(Float.parseFloat(a[8]));
         int size = model.getTileSize();
+        if (a.length > 10) {
+            model.setFixedTileSize(size);
+            model.setUserScaleFactor(Float.parseFloat(a[8]) * Float.parseFloat(a[10]));
+        }
 
         ExternalRenderTheme theme = new ExternalRenderTheme(new File(a[1]), menu -> {
             String id = style.equals("-") ? menu.getDefaultValue() : style;

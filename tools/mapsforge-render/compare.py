@@ -80,6 +80,8 @@ def main():
     ap.add_argument("--style", default="-", help="style menu id; default: the theme's own default")
     ap.add_argument("--size", default="900x1100", help="pixels per side")
     ap.add_argument("--scale", default="2", help="device scale; 2 is close to a phone")
+    ap.add_argument("--detail", default="1",
+                    help="enlarge text, icons and lines but not the ground; 1.3 is close to Cartograph Maps 2 on a Mac")
     ap.add_argument("--out", required=True, help="output prefix")
     ap.add_argument("--place", help="name of the spot, for the info box")
     ap.add_argument("--labels", default="現行,修改後", help="names of the two sides")
@@ -93,7 +95,7 @@ def main():
     for side, theme in (("before", a.before), ("after", a.after)):
         subprocess.run(
             ["java", "-Djava.awt.headless=true", "-Xmx3g", "-cp", f"{HERE}/lib/*", str(HERE / "Render.java"),
-             (a.map_after or a.map) if side == "after" else a.map, str(theme), a.style, lat, lon, a.zoom, w, h, a.scale, f"{a.out}-{side}"],
+             (a.map_after or a.map) if side == "after" else a.map, str(theme), a.style, lat, lon, a.zoom, w, h, a.scale, f"{a.out}-{side}", a.detail],
             check=True)
 
     gap = 12
