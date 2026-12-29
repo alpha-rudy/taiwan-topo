@@ -1,0 +1,70 @@
+From 789e5a153e33752b6f5a0b9f9fa96ba49dd0091b Mon Sep 17 00:00:00 2001
+From: geoneutrino <48556918+geoneutrino@users.noreply.github.com>
+Date: Thu, 19 Nov 2026 17:19:11 +0100
+Subject: [PATCH] Fix scaleGeometry dropping polygons whose ring collapses
+ (#933)
+
+---
+ include/coordinates_geom.h |  1 +
+ src/coordinates_geom.cpp   | 29 +++++++++++++++++++++++++++--
+ 2 files changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/include/coordinates_geom.h b/include/coordinates_geom.h
+index f233ad3e..acf47b9f 100644
+--- a/include/coordinates_geom.h
++++ b/include/coordinates_geom.h
+@@ -28,6 +28,7 @@ class TileBbox {
+ 	std::pair<int,int> scaleLatpLon(double latp, double lon) const;
+ 	void scaleRing(Ring &dst, Ring const &src) const;
+ 	Ring scaleRing(Ring const &src) const;
++	void scaleRingNoBacktrack(Ring &dst, Ring const &src) const;
+ 	void scaleGeometry(MultiPolygon &dst, MultiPolygon const &src) const;
+ 	MultiPolygon scaleGeometry(MultiPolygon const &src) const;
+ 	std::pair<double, double> floorLatpLon(double latp, double lon) const;
+diff --git a/src/coordinates_geom.cpp b/src/coordinates_geom.cpp
+index 16887856..d6c35d86 100644
+--- a/src/coordinates_geom.cpp
++++ b/src/coordinates_geom.cpp
+@@ -50,6 +50,24 @@ void TileBbox::scaleRing(Ring &points, Ring const &src) const {
+ 	}
+ }
+ 
++// Scaling that only drops points repeating their immediate predecessor. Used as
++// a fallback for rings that scaleRing() collapses below 4 points: its
++// backtracking window is positional, so a duplicated FIRST vertex shifts every
++// later vertex by one, the closing vertex then matches that duplicate at j==4,
++// and resize() truncates the whole ring. Without the backtracking there is
++// nothing to mis-align, and the ring survives with its shape intact.
++void TileBbox::scaleRingNoBacktrack(Ring &points, Ring const &src) const {
++	points.clear();
++	points.reserve(src.size());
++	for(auto const &i: src) {
++		auto scaled = scaleLatpLon(i.y(), i.x());
++		if (!points.empty() &&
++		    points.back().x()==scaled.first && points.back().y()==scaled.second)
++			continue;
++		points.push_back(Point(scaled.first,scaled.second));
++	}
++}
++
+ Ring TileBbox::scaleRing(Ring const &src) const {
+ 	Ring points;
+ 	scaleRing(points, src);
+@@ -66,8 +84,15 @@ void TileBbox::scaleGeometry(MultiPolygon &dst, MultiPolygon const &src) const {
+ 
+ 		// Copy the outer ring
+ 		scaleRing(p.outer(), poly.outer());
+-		if (p.outer().size()<4)
+-			continue;
++		if (p.outer().size()<4) {
++			// A collapsed outer ring means the whole feature disappears from the
++			// tile, at any size - so before giving up, retry without the
++			// backtracking that can truncate a ring to two points. Every ring that
++			// already survives is left untouched.
++			scaleRingNoBacktrack(p.outer(), poly.outer());
++			if (p.outer().size()<4)
++				continue;
++		}
+ 
+ 		// Copy the inner rings
+ 		if (p.inners().size() < poly.inners().size())

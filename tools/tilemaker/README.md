@@ -5,14 +5,19 @@ The PMTiles build target (`make SUITE=<region> pmtiles`) runs tilemaker.
 ## In the Docker build (default)
 
 `./tools/docker-make ... pmtiles` already works out of the box: the
-`taiwan-topo` image installs `tilemaker` (v3.1.0) via `apt` (see
-`docker/Dockerfile`) at `/usr/bin/tilemaker`. `TILEMAKER_CMD` defaults to that
-PATH binary when no vendored copy exists. Nothing else to do.
+`taiwan-topo` image builds `tilemaker` v3.2.0 from source with one patch (see
+`docker/Dockerfile`) into `/usr/local/bin/tilemaker`. `TILEMAKER_CMD` defaults
+to that PATH binary when no vendored copy exists. Nothing else to do.
+
+The patch, `docker/tilemaker-ring-collapse.patch`, is tilemaker's own fix for
+polygons missing from tiles (systemed/tilemaker#933), merged after v3.2.0.
 
 ## Outside Docker
 
 If you run `make` directly (no container), provide a tilemaker binary either at
-`tools/tilemaker/tilemaker` or on `PATH`. Use **v3.0.0 or newer** — those write
+`tools/tilemaker/tilemaker` or on `PATH`. Use **v3.2.0 with the patch above**
+(Option A) to get the same tiles as the image. v3.0.0 and v3.1.0 also work, but
+drop some polygons and wind simplified ones the wrong way round; both write
 `.pmtiles` directly via `--output x.pmtiles`. Older versions only emit
 `.mbtiles` and would need a separate `pmtiles convert` step.
 
@@ -44,7 +49,8 @@ placeholder, substituted with the build version by the wrapper.
 
     git clone https://github.com/systemed/tilemaker
     cd tilemaker
-    git checkout v3.1.0
+    git checkout v3.2.0
+    git apply /path/to/taiwan-topo/docker/tilemaker-ring-collapse.patch
     cmake -B build -DCMAKE_BUILD_TYPE=Release
     cmake --build build -j"$(nproc)"
 
