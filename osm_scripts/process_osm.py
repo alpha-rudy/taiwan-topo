@@ -24,6 +24,7 @@ lone_clinics = set()  # ('n' | 'w' | 'r', id)
 labelled_stops = set()  # node ids
 city_hamlets = set()  # node ids
 surplus_names = set()  # way ids, road_labels.py
+parallel_names = {}  # way id -> name_par, road_labels.py
 route_label_nodes = {}  # node id -> (route name, zoom), route_labels.py
 labelled_routes = {}  # name -> name:en of the routes with such nodes
 grouped_pois = {}  # ('n' | 'w' | 'r', id) -> tag of POIs a z16 capsule stands for, poi_groups.py
@@ -549,6 +550,8 @@ class MapsforgeHandler(osmium.SimpleHandler):
 
             if w.id in surplus_names:
                 tags['name_rep'] = 'yes'
+            if w.id in parallel_names:
+                tags['name_par'] = parallel_names[w.id]
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
@@ -873,7 +876,9 @@ def main():
         _load_near_trails(infile)
         _load_lone_clinics(infile)
         _load_route_labels(infile)
-        surplus_names.update(road_labels.surplus_ways(infile))
+        surplus, parallel = road_labels.surplus_ways(infile)
+        surplus_names.update(surplus)
+        parallel_names.update(parallel)
         capsules, members = poi_groups.choose(infile, city_hamlets)
         grouped_pois.update(members)
         strip_disused = True

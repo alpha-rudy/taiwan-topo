@@ -57,6 +57,7 @@ SYNTHETIC_KEYS = {
     'bus_label',  # bus stops named a zoom earlier, process_osm.py
     'in_city',  # hamlets named later, process_osm.py
     'name_rep',  # roads named later, road_labels.py
+    'name_par',  # carriageways named by another, road_labels.py
     'route_label',  # where hiking route names go, route_labels.py
     'food14', 'food15', 'food16', 'food16in',  # capsules, poi_groups.py
     'ads13', 'ads14', 'ads15', 'ads16', 'ads16in',

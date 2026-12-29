@@ -906,6 +906,7 @@ function way_function()
         if ow == "yes" or ow == "-1" then Attribute("oneway", ow) end
         -- the name of the road shows nearby on another way, see road_labels.py
         if Find("name_rep") == "yes" then Attribute("name_rep", "yes") end
+        if Find("name_par") == "yes" then Attribute("name_par", "yes") end
         -- sidewalks and crossings come after the last tile zoom, see landcover
         MinZoom(math.min(hz - 1, 14))
         if hz - 1 > 14 then AttributeNumeric("minzoom", hz - 1) end

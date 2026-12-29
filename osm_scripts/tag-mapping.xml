@@ -334,6 +334,9 @@
 <osm-tag key='in_city' value='yes' renderable='false' />
 <!-- roads whose name another way shows nearby, road_labels.py: named from 16 -->
 <osm-tag key='name_rep' value='yes' renderable='false' />
+<!-- carriageways side by side, road_labels.py: from 16 on only the one with no shows the name -->
+<osm-tag key='name_par' value='yes' renderable='false' />
+<osm-tag key='name_par' value='no' renderable='false' />
 <!-- the name of this route is on nodes, route_labels.py -->
 <osm-tag key='route_label' value='no' renderable='false' />
 <!-- POIs a z16 capsule stands for, poi_groups.py -->
