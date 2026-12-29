@@ -3258,7 +3258,8 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <pathText display="always" k="name" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
       </rule>
       <!-- surplus names of a road cut into pieces (name_rep, road_labels.py) from 16 only,
-           those of carriageways side by side (name_par) once -->
+           those of carriageways side by side (name_par) once,
+           those of bus lanes (bus) after all others -->
       <rule e="way" k="highway" v="service|road|pedestrian|unclassified|residential|living_street|tertiary|tertiary_link" zoom-max="16">
         <rule e="way" k="name_rep" v="~" zoom-max="15">
           <pathText display="always" k="name" repeat-gap="400" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
@@ -3269,6 +3270,9 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <rule e="way" k="name_par" v="no" zoom-min="16">
           <pathText display="always" k="name" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
         </rule>
+        <rule e="way" k="name_par" v="bus" zoom-min="16">
+          <pathText display="always" priority="-1" k="name" font-style="bold" font-size="14" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
       </rule>
       <rule e="way" k="highway" v="track|bridleway|byway|cycleway|service|construction|road|pedestrian|unclassified|residential|living_street|tertiary|tertiary_link" zoom-min="17">
         <rule e="way" k="name_par" v="~">
@@ -3276,6 +3280,9 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="way" k="name_par" v="no">
           <pathText display="always" k="name" font-style="bold" font-size="16" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
+        <rule e="way" k="name_par" v="bus">
+          <pathText display="always" priority="-1" k="name" font-style="bold" font-size="16" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
         </rule>
       </rule>
       <rule e="way" k="highway" v="secondary_link|primary_link|trunk_link|motorway_link|secondary|primary|trunk">
@@ -3287,6 +3294,9 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="way" k="name_par" v="no" zoom-min="16">
           <pathText display="always" k="name" font-style="bold" font-size="18" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
+        </rule>
+        <rule e="way" k="name_par" v="bus" zoom-min="16">
+          <pathText display="always" priority="-1" k="name" font-style="bold" font-size="18" fill="#000000" stroke="#E5FFFFFF" stroke-width="2"/>
         </rule>
       </rule>
       <rule e="way" k="highway" v="motorway">

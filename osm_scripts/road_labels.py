@@ -11,9 +11,13 @@ it, of the highest class and then the longest: it gets name_par=no, and the
 others name_par=yes. Mapsforge starts a name at the end of the way, often at a
 crossing where names collide; the one left has fewer places than the row had,
 so the themes give it precedence.
+
+Bus lanes mapped with a name of their own (羅斯福路公車專用道) get name_par=bus:
+the themes write it only where no other road name wants the place.
 """
 
 import math
+import re
 
 import osmium
 
@@ -35,6 +39,7 @@ _STEP_M = 10
 _COVERED = 0.7  # the part of a way that must have a named one beside it
 _COS_PARALLEL = math.cos(math.radians(25))
 _CELL_M = 50
+_BUS_LANE = re.compile('(公車|大客車)專用道')
 _M_PER_PX = 40075016.686 / (512 * 2 ** 15)  # at the equator, zoom 15, tile size 512
 
 
@@ -125,8 +130,8 @@ def _parallel(ways):
 
 def surplus_ways(infile):
     """The ids of the ways whose name another way of the road shows nearby, and
-    name_par by id for the carriageways side by side."""
-    names, scales, oneways = {}, {}, {}
+    name_par by id for the carriageways side by side and the bus lanes."""
+    names, scales, oneways, buses = {}, {}, {}, set()
     ways = (
         osmium.FileProcessor(infile)
         .with_locations()
@@ -148,6 +153,8 @@ def surplus_ways(infile):
         length = sum(math.hypot(c - a, d - b) for (a, b), (c, d) in zip(pts, pts[1:]))
         text = _text_px(tags['name'], _SIZES[tags['highway']]) * _M_PER_PX * k
         names.setdefault(tags['name'], []).append((length, w.id, pts, text))
+        if tags['highway'] != 'motorway' and _BUS_LANE.search(tags['name']):
+            buses.add(w.id)
         if tags.get('oneway') in ('yes', '-1') or tags['highway'] in ('motorway', 'motorway_link'):
             rank = _RANKS.get(tags['highway'], len(_RANKS))
             oneways.setdefault(tags['name'], []).append((rank, length, w.id, pts))
@@ -158,4 +165,5 @@ def surplus_ways(infile):
     for found in oneways.values():
         if len(found) > 1:
             parallel.update(_parallel(found))
+    parallel.update((id, 'bus') for id in buses if parallel.get(id) != 'yes')
     return surplus, parallel
