@@ -1187,22 +1187,22 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <line stroke="#80FFFFFF" dy="-0.35" stroke-width="0.2" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
     </rule>
     <rule e="way" k="highway" v="road|unclassified|residential|living_street|construction|pedestrian" zoom-min="13">
-      <line stroke="#30000000" dy="0.5" stroke-width="0.3" stroke-dasharray="16,3" stroke-linecap="butt"/>
-      <line stroke="#80FFFFFF" dy="0.5" stroke-width="0.3" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
-      <line stroke="#30000000" dy="-0.5" stroke-width="0.3" stroke-dasharray="16,3" stroke-linecap="butt"/>
-      <line stroke="#80FFFFFF" dy="-0.5" stroke-width="0.3" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
+      <line stroke="#30000000" dy="0.36" stroke-width="0.22" stroke-dasharray="16,3" stroke-linecap="butt"/>
+      <line stroke="#80FFFFFF" dy="0.36" stroke-width="0.22" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
+      <line stroke="#30000000" dy="-0.36" stroke-width="0.22" stroke-dasharray="16,3" stroke-linecap="butt"/>
+      <line stroke="#80FFFFFF" dy="-0.36" stroke-width="0.22" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
     </rule>
     <rule e="way" k="highway" v="tertiary|tertiary_link|secondary_link|primary_link|trunk_link|secondary|primary|trunk" zoom-min="12">
-      <line stroke="#30000000" dy="0.6" stroke-width="0.3" stroke-dasharray="16,3" stroke-linecap="butt"/>
-      <line stroke="#80FFFFFF" dy="0.6" stroke-width="0.3" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
-      <line stroke="#30000000" dy="-0.6" stroke-width="0.3" stroke-dasharray="16,3" stroke-linecap="butt"/>
-      <line stroke="#80FFFFFF" dy="-0.6" stroke-width="0.3" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
+      <line stroke="#30000000" dy="0.46" stroke-width="0.23" stroke-dasharray="16,3" stroke-linecap="butt"/>
+      <line stroke="#80FFFFFF" dy="0.46" stroke-width="0.23" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
+      <line stroke="#30000000" dy="-0.46" stroke-width="0.23" stroke-dasharray="16,3" stroke-linecap="butt"/>
+      <line stroke="#80FFFFFF" dy="-0.46" stroke-width="0.23" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
     </rule>
     <rule e="way" k="highway" v="motorway|motorway_link" zoom-min="12">
-      <line stroke="#30000000" dy="0.8" stroke-width="0.4" stroke-dasharray="16,3" stroke-linecap="butt"/>
-      <line stroke="#80FFFFFF" dy="0.8" stroke-width="0.4" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
-      <line stroke="#30000000" dy="-0.8" stroke-width="0.4" stroke-dasharray="16,3" stroke-linecap="butt"/>
-      <line stroke="#80FFFFFF" dy="-0.8" stroke-width="0.4" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
+      <line stroke="#30000000" dy="0.61" stroke-width="0.3" stroke-dasharray="16,3" stroke-linecap="butt"/>
+      <line stroke="#80FFFFFF" dy="0.61" stroke-width="0.3" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
+      <line stroke="#30000000" dy="-0.61" stroke-width="0.3" stroke-dasharray="16,3" stroke-linecap="butt"/>
+      <line stroke="#80FFFFFF" dy="-0.61" stroke-width="0.3" stroke-dasharray="0,16,3,0" stroke-linecap="butt"/>
     </rule>
     <!-- low zoom tunnels -->
     <!-- <rule e="way" k="highway" v="tertiary_link" zoom-max="11">
@@ -1599,7 +1599,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
   <rule e="way" k="tunnel" v="~|no">
     <rule e="way" k="area" v="no|~">
       <rule e="way" k="highway" v="pedestrian" zoom-min="13">
-        <line stroke="#222222" stroke-width="1.3"/>
+        <line stroke="#222222" stroke-width="0.95"/>
       </rule>
     </rule>
     <rule e="way" k="area:highway" v="pedestrian">
@@ -1843,10 +1843,10 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <rule e="way" k="man_made" v="~">
         <rule e="way" k="embankment" v="emb_yes" closed="no">
           <rule e="way" k="highway" v="motorway">
-            <line stroke="#B3A18F" stroke-width="2.8" stroke-dasharray="1,8" stroke-linecap="butt"/>
+            <line stroke="#B3A18F" stroke-width="2.13" stroke-dasharray="1,8" stroke-linecap="butt"/>
           </rule>
           <rule e="way" k="highway" v="motorway_link|tertiary|tertiary_link|secondary_link|primary_link|trunk_link|secondary|primary|trunk">
-            <line stroke="#B3A18F" stroke-width="2.4" stroke-dasharray="1,8" stroke-linecap="butt"/>
+            <line stroke="#B3A18F" stroke-width="1.82" stroke-dasharray="1,8" stroke-linecap="butt"/>
           </rule>
           <line stroke="#B3A18F" stroke-width="2.2" stroke-dasharray="1,8" stroke-linecap="butt"/>
           <line stroke="#B3A18F" stroke-width="1.2" stroke-linecap="butt"/>
@@ -2125,7 +2125,7 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <area fill="#A0E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
       </rule>
     </rule>
-    <rule e="way" k="building" v="*" zoom-min="15" zoom-max="17">
+    <rule e="way" k="building" v="*" zoom-min="16" zoom-max="17">
       <area fill="#E6DFDF" stroke="#A69D9D" stroke-width="0.1"/>
     </rule>
     <rule e="way" k="building" v="*" zoom-min="18">
@@ -2194,9 +2194,9 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
           </rule>
         </rule>
         <rule e="way" k="highway" v="service" zoom-min="14">
-          <line stroke="#333333" stroke-width="1.6" stroke-linecap="butt"/>
-          <line stroke="#F8F8F8" stroke-width="1.2" stroke-linecap="butt"/>
-          <line stroke="#222222" stroke-width="0.95" stroke-linecap="butt"/>
+          <line stroke="#333333" stroke-width="1.18" stroke-linecap="butt"/>
+          <line stroke="#F8F8F8" stroke-width="0.89" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="0.7" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="construction" zoom-min="13">
           <line stroke="#60333333" stroke-width="2.15" stroke-linecap="butt"/>
@@ -2204,24 +2204,24 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
           <line stroke="#60888888" stroke-width="1.3" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="road|unclassified|residential|living_street|pedestrian" zoom-min="13">
-          <line stroke="#333333" stroke-width="2.15" stroke-linecap="butt"/>
-          <line stroke="#F8F8F8" stroke-width="1.75" stroke-linecap="butt"/>
-          <line stroke="#222222" stroke-width="1.3" stroke-linecap="butt"/>
+          <line stroke="#333333" stroke-width="1.57" stroke-linecap="butt"/>
+          <line stroke="#F8F8F8" stroke-width="1.28" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="0.95" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="tertiary|tertiary_link|secondary_link|primary_link|trunk_link|secondary|primary|trunk" zoom-min="12">
-          <line stroke="#333333" stroke-width="2.4" stroke-linecap="butt"/>
-          <line stroke="#F8F8F8" stroke-width="1.9" stroke-linecap="butt"/>
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#333333" stroke-width="1.82" stroke-linecap="butt"/>
+          <line stroke="#F8F8F8" stroke-width="1.44" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="motorway_link" zoom-min="12">
-          <line stroke="#333333" stroke-width="2.4" stroke-linecap="butt"/>
-          <line stroke="#F8F8F8" stroke-width="1.9" stroke-linecap="butt"/>
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#333333" stroke-width="1.82" stroke-linecap="butt"/>
+          <line stroke="#F8F8F8" stroke-width="1.44" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="motorway" zoom-min="12">
-          <line stroke="#333333" stroke-width="2.4" stroke-linecap="butt"/>
-          <line stroke="#F8F8F8" stroke-width="1.9" stroke-linecap="butt"/>
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#333333" stroke-width="1.82" stroke-linecap="butt"/>
+          <line stroke="#F8F8F8" stroke-width="1.44" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
       </rule>
     </rule>
@@ -2255,19 +2255,19 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </rule>
     <rule e="way" k="highway" v="tertiary|secondary|primary|tertiary_link|secondary_link|primary_link|construction|road|unclassified|residential|living_street|ford|pedestrian">
       <rule cat="mtb_routes" e="way" k="network" v="mtb">
-        <line stroke="#E0A3FF00" stroke-width="2.65" stroke-linecap="butt"/>
+        <line stroke="#E0A3FF00" stroke-width="1.93" stroke-linecap="butt"/>
       </rule>
       <rule cat="c_routes" e="way" k="network" v="ucn|lcn">
-        <line stroke="#C018E0F2" stroke-width="2.65" stroke-linecap="butt"/>
+        <line stroke="#C018E0F2" stroke-width="1.93" stroke-linecap="butt"/>
       </rule>
       <rule cat="c_routes" e="way" k="network" v="rcn">
-        <line stroke="#908000FF" stroke-width="2.65" stroke-linecap="butt"/>
+        <line stroke="#908000FF" stroke-width="1.93" stroke-linecap="butt"/>
       </rule>
       <rule cat="c_routes" e="way" k="network" v="ncn">
-        <line stroke="#A0CC0048" stroke-width="2.65" stroke-linecap="butt"/>
+        <line stroke="#A0CC0048" stroke-width="1.93" stroke-linecap="butt"/>
       </rule>
       <rule cat="c_routes" e="way" k="network" v="icn">
-        <line stroke="#A00040FF" stroke-width="2.65" stroke-linecap="butt"/>
+        <line stroke="#A00040FF" stroke-width="1.93" stroke-linecap="butt"/>
       </rule>
     </rule>
     <rule e="way" k="highway" v="track|byway|service|cycleway|footway|path|steps|bridleway">
@@ -2360,35 +2360,35 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         </rule>
         <rule e="way" k="highway" v="service">
           <rule e="any" k="service" v="alley" zoom-min="15">
-            <line stroke="#222222" stroke-width="0.63"/>
+            <line stroke="#222222" stroke-width="0.47"/>
           </rule>
           <rule e="any" k="service" v="~" zoom-min="14">
-            <line stroke="#222222" stroke-width="0.95"/>
+            <line stroke="#222222" stroke-width="0.7"/>
           </rule>
         </rule>
         <rule e="way" k="highway" v="road|unclassified|residential|living_street|ford" zoom-min="13">
-          <line stroke="#222222" stroke-width="1.3"/>
+          <line stroke="#222222" stroke-width="0.95"/>
         </rule>
         <rule e="way" k="highway" v="construction" zoom-min="13">
           <line stroke="#60888888" stroke-width="1.3"/>
         </rule>
         <rule e="way" k="highway" v="tertiary|tertiary_link" zoom-min="12">
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="secondary_link|secondary" zoom-min="11">
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="primary_link|primary" zoom-min="11">
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="trunk_link|trunk" zoom-min="11">
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="motorway_link" zoom-min="11">
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="highway" v="motorway" zoom-min="11">
-          <line stroke="#222222" stroke-width="1.45" stroke-linecap="butt"/>
+          <line stroke="#222222" stroke-width="1.1" stroke-linecap="butt"/>
         </rule>
       </rule>
     </rule>
@@ -2397,16 +2397,16 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
   <rule e="way" k="tunnel" v="~|no">
     <rule e="way" k="highway" v="service|road|unclassified|residential|living_street|ford|tertiary|tertiary_link|secondary_link|primary_link|trunk_link|secondary|primary|trunk">
       <rule cat="bike" e="way" k="cycleway" v="cw_track|lane">
-        <line stroke="#3366FF" stroke-width="2.55" stroke-linecap="butt"/>
-        <line stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="butt"/>
-        <line stroke="#3366FF" stroke-width="1.45" stroke-linecap="butt"/>
-        <line stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="butt"/>
+        <line stroke="#3366FF" stroke-width="1.86" stroke-linecap="butt"/>
+        <line stroke="#FFFFFF" stroke-width="1.53" stroke-linecap="butt"/>
+        <line stroke="#3366FF" stroke-width="1.06" stroke-linecap="butt"/>
+        <line stroke="#FFFFFF" stroke-width="0.66" stroke-linecap="butt"/>
       </rule>
       <rule cat="nobike" e="way" k="cycleway" v="cw_track|lane">
-        <line stroke="#3366FF" stroke-width="2.4" stroke-linecap="butt"/>
-        <line stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="butt"/>
-        <line stroke="#000000" stroke-width="1.3" stroke-linecap="butt"/>
-        <line stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="butt"/>
+        <line stroke="#3366FF" stroke-width="1.75" stroke-linecap="butt"/>
+        <line stroke="#FFFFFF" stroke-width="1.53" stroke-linecap="butt"/>
+        <line stroke="#000000" stroke-width="0.95" stroke-linecap="butt"/>
+        <line stroke="#FFFFFF" stroke-width="0.66" stroke-linecap="butt"/>
       </rule>
     </rule>
   </rule>
@@ -3119,61 +3119,61 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       </rule>
       <rule e="way" k="highway" v="service">
         <rule e="any" k="service" v="alley" zoom-min="15">
-          <line stroke="#E0E0E0" stroke-width="0.43"/>
+          <line stroke="#E0E0E0" stroke-width="0.32"/>
         </rule>
         <rule e="any" k="service" v="~" zoom-min="14">
-          <line stroke="#E0E0E0" stroke-width="0.65"/>
+          <line stroke="#E0E0E0" stroke-width="0.48"/>
         </rule>
       </rule>
       <rule e="way" k="highway" v="construction" zoom-min="13">
         <line stroke="#E5E0E0E0" stroke-width="0.9" stroke-dasharray="15,2" stroke-linecap="butt"/>
       </rule>
       <rule e="way" k="highway" v="pedestrian" zoom-min="13">
-        <line stroke="#E0E0E0" stroke-width="0.9"/>
-        <line src="file:moiosm_res/p_pedestrian.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+        <line stroke="#E0E0E0" stroke-width="0.66"/>
+        <line src="file:moiosm_res/p_pedestrian.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
       </rule>
       <rule e="way" k="highway" v="unclassified|residential|living_street|road|ford" zoom-min="13">
-        <line stroke="#E0E0E0" stroke-width="0.9"/>
+        <line stroke="#E0E0E0" stroke-width="0.66"/>
       </rule>
       <!-- high zoom cores major roads -->
       <rule e="way" k="highway" v="tertiary_link" zoom-min="12">
-        <line stroke="#FFD69B" stroke-width="1.05"/>
+        <line stroke="#FFD69B" stroke-width="0.8"/>
         <!-- ;tertiary -->
       </rule>
       <rule e="way" k="highway" v="secondary_link" zoom-min="12">
-        <line stroke="#FCD116" stroke-width="1.05"/>
+        <line stroke="#FCD116" stroke-width="0.8"/>
         <!-- ;secondary -->
       </rule>
       <rule e="way" k="highway" v="primary_link" zoom-min="12">
-        <line stroke="#FEDD00" stroke-width="1.05"/>
+        <line stroke="#FEDD00" stroke-width="0.8"/>
         <!-- ;primary -->
       </rule>
       <rule e="way" k="highway" v="trunk_link" zoom-min="12">
-        <line stroke="#F9827F" stroke-width="1.05"/>
+        <line stroke="#F9827F" stroke-width="0.8"/>
         <!-- ;trunk -->
       </rule>
       <rule e="way" k="highway" v="motorway_link" zoom-min="12">
-        <line stroke="#F4476B" stroke-width="1.05"/>
+        <line stroke="#F4476B" stroke-width="0.8"/>
         <!-- ;motorway -->
       </rule>
       <rule e="way" k="highway" v="tertiary" zoom-min="12">
-        <line stroke="#FFD69B" stroke-width="1.05"/>
+        <line stroke="#FFD69B" stroke-width="0.8"/>
         <!-- ;tertiary -->
       </rule>
       <rule e="way" k="highway" v="secondary" zoom-min="12">
-        <line stroke="#FCD116" stroke-width="1.05"/>
+        <line stroke="#FCD116" stroke-width="0.8"/>
         <!-- ;secondary -->
       </rule>
       <rule e="way" k="highway" v="primary" zoom-min="12">
-        <line stroke="#FEDD00" stroke-width="1.05"/>
+        <line stroke="#FEDD00" stroke-width="0.8"/>
         <!-- ;primary -->
       </rule>
       <rule e="way" k="highway" v="trunk" zoom-min="12">
-        <line stroke="#F9827F" stroke-width="1.05"/>
+        <line stroke="#F9827F" stroke-width="0.8"/>
         <!-- ;trunk -->
       </rule>
       <rule e="way" k="highway" v="motorway" zoom-min="12">
-        <line stroke="#F4476B" stroke-width="1.05"/>
+        <line stroke="#F4476B" stroke-width="0.8"/>
         <!-- ;motorway -->
       </rule>
       <!-- low zoom cores major roads -->
@@ -3218,34 +3218,34 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
       <!-- highway surfaces -->
       <rule e="way" k="highway" v="service" zoom-min="14">
         <rule e="way" k="surface" v="rough_paved">
-          <line stroke="#AAAAAA" stroke-width="0.65" stroke-dasharray="2,1" stroke-linecap="butt"/>
-          <line stroke="#FFFFFF" stroke-width="0.15" stroke-linecap="butt"/>
+          <line stroke="#AAAAAA" stroke-width="0.48" stroke-dasharray="2,1" stroke-linecap="butt"/>
+          <line stroke="#FFFFFF" stroke-width="0.11" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="surface" v="compacted|gravel|raw|unpaved">
-          <line stroke="#D9D0C7" stroke-width="0.65"/>
+          <line stroke="#D9D0C7" stroke-width="0.48"/>
         </rule>
         <rule e="way" k="surface" v="gravel">
-          <line stroke="#B3ABA4" stroke-width="0.25" stroke-dasharray="2,1" stroke-linecap="butt"/>
+          <line stroke="#B3ABA4" stroke-width="0.18" stroke-dasharray="2,1" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="surface" v="raw">
-          <line stroke="#B3ABA4" stroke-width="0.65" stroke-dasharray="2,1" stroke-linecap="butt"/>
-          <line stroke="#D9D0C7" stroke-width="0.15" stroke-linecap="butt"/>
+          <line stroke="#B3ABA4" stroke-width="0.48" stroke-dasharray="2,1" stroke-linecap="butt"/>
+          <line stroke="#D9D0C7" stroke-width="0.11" stroke-linecap="butt"/>
         </rule>
       </rule>
       <rule e="way" k="highway" v="unclassified|residential|living_street|road|ford" zoom-min="13">
         <rule e="way" k="surface" v="rough_paved">
-          <line stroke="#AAAAAA" stroke-width="0.9" stroke-dasharray="2,2" stroke-linecap="butt"/>
-          <line stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="butt"/>
+          <line stroke="#AAAAAA" stroke-width="0.66" stroke-dasharray="2,2" stroke-linecap="butt"/>
+          <line stroke="#FFFFFF" stroke-width="0.22" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="surface" v="compacted|unpaved|gravel|raw">
-          <line stroke="#D9D0C7" stroke-width="0.9"/>
+          <line stroke="#D9D0C7" stroke-width="0.66"/>
         </rule>
         <rule e="way" k="surface" v="gravel">
-          <line stroke="#B3ABA4" stroke-width="0.4" stroke-dasharray="2,2" stroke-linecap="butt"/>
+          <line stroke="#B3ABA4" stroke-width="0.29" stroke-dasharray="2,2" stroke-linecap="butt"/>
         </rule>
         <rule e="way" k="surface" v="raw">
-          <line stroke="#B3ABA4" stroke-width="0.9" stroke-dasharray="2,2" stroke-linecap="butt"/>
-          <line stroke="#D9D0C7" stroke-width="0.3" stroke-linecap="butt"/>
+          <line stroke="#B3ABA4" stroke-width="0.66" stroke-dasharray="2,2" stroke-linecap="butt"/>
+          <line stroke="#D9D0C7" stroke-width="0.22" stroke-linecap="butt"/>
         </rule>
       </rule>
       <rule e="way" k="highway|ford" v="ford|fd_yes" zoom-min="13">
@@ -3689,41 +3689,41 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
         <rule e="way" k="highway" v="motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street|road|ford|pedestrian">
           <rule e="way" k="access" v="destination">
             <rule cat="bike" e="way" k="bicycle" v="bic_no|~">
-              <line src="file:moiosm_res/p_access-destination.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-destination.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
             <rule cat="hike" e="way" k="foot" v="ft_no|~">
-              <line src="file:moiosm_res/p_access-destination.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-destination.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
             <rule cat="city" e="way" k="*" v="*">
-              <line src="file:moiosm_res/p_access-destination.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-destination.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
           </rule>
           <rule e="way" k="access" v="private">
             <rule cat="bike" e="way" k="bicycle" v="bic_no|~">
-              <line src="file:moiosm_res/p_access-private.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-private.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
             <rule cat="hike" e="way" k="foot" v="ft_no|~">
-              <line src="file:moiosm_res/p_access-private.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-private.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
             <rule cat="city" e="way" k="*" v="*">
-              <line src="file:moiosm_res/p_access-private.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-private.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
           </rule>
           <rule e="way" k="access" v="acc_no">
             <rule cat="bike" e="way" k="bicycle" v="bic_no|~">
-              <line src="file:moiosm_res/p_access-no.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-no.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
             <rule cat="hike-no_access" e="way" k="foot" v="ft_no|~">
-              <line src="file:moiosm_res/p_access-no.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-no.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
             <rule cat="city" e="way" k="*" v="*">
-              <line src="file:moiosm_res/p_access-no.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+              <line src="file:moiosm_res/p_access-no.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
             </rule>
           </rule>
           <rule cat="bike" e="way" k="bicycle" v="bic_no">
             <rule e="way" k="access" v="~">
               <rule e="way" k="highway" v="trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street|road|ford">
-                <line src="file:moiosm_res/p_access-no-bicycle.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.9"/>
+                <line src="file:moiosm_res/p_access-no-bicycle.svg" symbol-scaling="size" symbol-height="8" symbol-width="8" stroke-width="0.66"/>
               </rule>
             </rule>
           </rule>
