@@ -1428,9 +1428,20 @@ name = "防空避難處所"
 desc = "內政部警政署防空避難位置（黃底紅邊或專屬符號）。"
 compact = false
 geom = "point"
-tags = { amenity = "air_defense_shelter", cap = "5000" }
+tags = { amenity = "air_defense_shelter" }
 shapes = ["circle", "person"]
 aliases = ["防空避難", "防空洞", "NPA"]
+
+[[items]]
+id = "poi_ads_group"
+category = "emergency"
+name = "防空避難處所（容納人數）"
+desc = "這一帶的防空避難處所合計至少可容納的人數：100+、1千+ 到 10萬+。放大到 z17 就會逐處顯示。"
+compact = false
+geom = "point"
+tags = { ads14 = "10000" }
+zoom = 14
+aliases = ["防空避難", "防空洞", "容納人數", "NPA"]
 
 [[items]]
 id = "poi_comm_tower"
@@ -2257,6 +2268,17 @@ compact = false
 geom = "point"
 tags = { amenity = "restaurant" }
 aliases = ["餐廳", "吃飯", "小吃"]
+
+[[items]]
+id = "poi_restaurant_group"
+category = "amenities"
+name = "餐廳群組"
+desc = "這一帶的餐廳家數：1+、5+、10+、50+、100+，表示至少有這麼多家。放大到 z17 就會逐家顯示。"
+compact = false
+geom = "point"
+tags = { food14 = "10" }
+zoom = 14
+aliases = ["餐廳", "吃飯", "小吃", "群組", "膠囊"]
 
 [[items]]
 id = "poi_cafe"

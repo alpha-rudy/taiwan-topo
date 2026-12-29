@@ -58,6 +58,8 @@ SYNTHETIC_KEYS = {
     'in_city',  # hamlets named later, process_osm.py
     'name_rep',  # roads named later, road_labels.py
     'route_label',  # where hiking route names go, route_labels.py
+    'food14', 'food15', 'food16', 'food16in',  # capsules, poi_groups.py
+    'ads13', 'ads14', 'ads15', 'ads16', 'ads16in',
     'cycle_node',
     'is_in',  # process_osm.py marks peaks is_in=taiwan
     'incline_dir',

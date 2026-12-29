@@ -17,7 +17,8 @@ node_keys = {
     "man_made", "leisure", "information", "mountain_pass", "emergency",
     "barrier", "highway", "railway", "aerialway", "safety_rope", "ladder",
     "rungs", "aeroway", "landuse", "waterway", "shelter_type", "tower", "sport",
-    "station", "ford", "generator:source", "power", "meta"
+    "station", "ford", "generator:source", "power", "meta",
+    "food14", "food15", "food16", "ads13", "ads14", "ads15", "ads16"
 }
 
 -- ---------------------------------------------------------------------------
@@ -153,7 +154,7 @@ local generic_poi_tag_keys = {
     "survey_point", "shelter_type", "via_ferrata_flag", "tower", "sport", "climbing", "leisure",
     "emergency", "highway", "building", "drinking_water", "tourism", "access", "historic",
     "information", "memorial", "shelter", "railway", "network", "station", "ford", "bridge",
-    "barrier", "religion", "bus_label", "generator:source", "power", "shop"
+    "barrier", "religion", "bus_label", "generator:source", "power", "shop", "food16in"
 }
 
 -- Generic POIs the theme draws: (key, value) -> the first Mapsforge zoom of a
@@ -437,6 +438,8 @@ end
 -- node entry point
 -- ---------------------------------------------------------------------------
 
+local capsule_zooms = { food14=14, food15=15, food16=16, ads13=13, ads14=14, ads15=15, ads16=16 }
+
 function node_function()
     -- The map's version stamp (meta/meta.osm, placed at sea off the south-west
     -- coast with this build's version in its name), as the theme captions it.
@@ -510,12 +513,26 @@ function node_function()
         return
     end
 
+    -- capsules (osm_scripts/poi_groups.py): how many restaurants there are, or
+    -- how many people the air-raid shelters hold, one set of nodes per
+    -- Mapsforge zoom. A zoom past the last tile zoom is carried as minzoom.
+    for key, zoom in pairs(capsule_zooms) do
+        local number = Find(key)
+        if number ~= "" then
+            Layer("poi", false)
+            Attribute(key, number)
+            MinZoom(math.min(zoom - 1, 14))
+            if zoom > 15 then AttributeNumeric("minzoom", zoom - 1) end
+            return
+        end
+    end
+
     -- air-raid shelters (the NPA's list, merged into the extract), in an
-    -- overlay that is off by default. The theme draws each capacity class (cap,
-    -- the list's capacity rounded down) from its own zoom: 5000 from Mapsforge
-    -- zoom 12, 2000-4000 from 13, 500-1000 from 14, 0 from 15, each first as a
-    -- dot and a zoom later as a symbol. No class, so poi-other does not caption
-    -- them.
+    -- overlay that is off by default. The style draws them one by one from
+    -- Mapsforge zoom 16, less those a capsule stands for (ads16in). cap and the
+    -- zooms by it (5000 from 12, 2000-4000 from 13, 500-1000 from 14, 0 from
+    -- 15) are for styles from before the capsules, which schema 1 still pairs
+    -- with this archive. No class, so poi-other does not caption them.
     if Find("amenity") == "air_defense_shelter" then
         local cap = poi_canon.cap[Find("cap")]
         local first = { ["5000"]=12, ["4000"]=13, ["3000"]=13, ["2000"]=13,
@@ -524,6 +541,7 @@ function node_function()
             Layer("poi", false)
             Attribute("amenity", "air_defense_shelter")
             Attribute("cap", cap)
+            if Find("ads16in") ~= "" then Attribute("ads16in", "yes") end
             set_names()
             MinZoom(math.max(first[cap], poi_mapping.amenity.air_defense_shelter) - 1)
         end

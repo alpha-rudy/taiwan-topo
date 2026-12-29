@@ -990,9 +990,11 @@ def _synthesize_point_svg(
         uri = _file_data_uri(res_dir / src_name)
         if uri:
             icon_sz = 26 if compact else 36
+            # a capsule is some 2-3 times as wide as high: in a square it would be tiny
+            icon_w = (38 if compact else 88) if src_name.startswith(("s_food_", "s_ads_")) else icon_sz
             body.append(
-                f'<image href="{uri}" x="{cx - icon_sz / 2:.1f}" y="{cy - icon_sz / 2:.1f}" '
-                f'width="{icon_sz}" height="{icon_sz}" preserveAspectRatio="xMidYMid meet"/>'
+                f'<image href="{uri}" x="{cx - icon_w / 2:.1f}" y="{cy - icon_sz / 2:.1f}" '
+                f'width="{icon_w}" height="{icon_sz}" preserveAspectRatio="xMidYMid meet"/>'
             )
 
     if has_label:
@@ -1336,6 +1338,7 @@ class PmtilesExportSpec:
     cycle_networks: set[str]
     highway_area: set[str] = field(default_factory=set)
     area_access: set[str] = field(default_factory=set)
+    capsules: set[str] = field(default_factory=set)
 
     def is_exported(self, geom: str, tags: dict[str, str]) -> bool:
         """Return True if process.lua exports this feature type into PMTiles."""
@@ -1345,10 +1348,12 @@ class PmtilesExportSpec:
                 return True
             if any(k in ("safety_rope", "ladder", "rungs", "via_ferrata_flag") for k in clean):
                 return True
-            # air-raid shelters: process.lua's own branch, not a POI table; it
-            # exports the capacity classes the tag mapping keeps
+            # air-raid shelters and the capsules of restaurants and shelters
+            # (osm_scripts/poi_groups.py): process.lua's own branches, not a POI table
             if clean.get("amenity") == "air_defense_shelter":
-                return tags.get("cap") in self.tm_pois.get("cap", set())
+                return True
+            if any(k in self.capsules and v in self.tm_pois.get(k, set()) for k, v in clean.items()):
+                return True
             for tbl in (self.hiking_poi, self.generic_poi, self.generic_area_poi):
                 for k, v in clean.items():
                     if v in tbl.get(k, set()) and (v in self.tm_pois.get(k, set()) or v in self.tm_ways.get(k, set())):
@@ -1481,6 +1486,7 @@ def parse_pmtiles_export_spec(process_lua_path: Path, tag_mapping_path: Path) ->
         cycle_networks=_extract_lua_flat_set(lua_txt, "cycle_networks"),
         highway_area=_extract_lua_flat_set(lua_txt, "highway_area_values"),
         area_access=_extract_lua_flat_set(lua_txt, "area_access_values"),
+        capsules=_extract_lua_flat_set(lua_txt, "capsule_zooms"),
     )
 
 

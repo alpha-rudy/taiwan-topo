@@ -1,5 +1,6 @@
 import math
 import os
+import subprocess
 import sys
 
 import osmium
@@ -9,6 +10,7 @@ _TOOLS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'tool
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
+import poi_groups
 import road_labels
 import route_labels
 from pbf_utils import run_parallel_pbf
@@ -24,6 +26,7 @@ city_hamlets = set()  # node ids
 surplus_names = set()  # way ids, road_labels.py
 route_label_nodes = {}  # node id -> (route name, zoom), route_labels.py
 labelled_routes = {}  # name -> name:en of the routes with such nodes
+grouped_pois = {}  # ('n' | 'w' | 'r', id) -> tag of POIs a z16 capsule stands for, poi_groups.py
 
 _ADDR_DROP_KEYS = (
     'addr:TW:dataset',
@@ -505,6 +508,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
 
+            if ('n', n.id) in grouped_pois:
+                tags[grouped_pois['n', n.id]] = 'yes'
+
             tags['osm_id'] = f"P/{n.id}"
             n = n.replace(tags=tags)
         elif had_tags:
@@ -547,6 +553,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
 
+            if ('w', w.id) in grouped_pois:
+                tags[grouped_pois['w', w.id]] = 'yes'
+
             tags['osm_id'] = f"W/{w.id}"
             w = w.replace(tags=tags)
         elif had_tags:
@@ -569,6 +578,9 @@ class MapsforgeHandler(osmium.SimpleHandler):
 
             if 'addr:housenumber' in tags:
                 self.handle_house_number(tags)
+
+            if ('r', r.id) in grouped_pois:
+                tags[grouped_pois['r', r.id]] = 'yes'
 
             tags['osm_id'] = f"R/{r.id}"
         r = r.replace(tags=tags)
@@ -816,6 +828,24 @@ def _run_serial(infile, outfile, strip_disused=False):
     writer.close()
 
 
+def _insert_nodes(capsules, outfile):
+    """Add the capsules to outfile; their ids are above all others in it."""
+    nodes, merged = f'{outfile}.capsules.osm.pbf', f'{outfile}.merged.osm.pbf'
+    try:
+        poi_groups.write_nodes(capsules, nodes)
+        insert = os.path.join(_TOOLS_DIR, 'pbf-insert-nodes.py')
+        code = subprocess.run([sys.executable, insert, outfile, nodes, merged]).returncode
+        if code == 2:  # not laid out for a plain insertion
+            code = subprocess.run(['osmium', 'merge', '--no-progress', '-O', '-o', merged, outfile, nodes]).returncode
+        if code:
+            sys.exit(f'process_osm.py: cannot add the capsules to {outfile}')
+        os.replace(merged, outfile)
+    finally:
+        for path in (nodes, merged):
+            if os.path.exists(path):
+                os.unlink(path)
+
+
 def main():
     if len(sys.argv) < 3:
         print(f"Usage: python {sys.argv[0]} <infile> <outfile> [prefix]")
@@ -823,6 +853,7 @@ def main():
     infile = sys.argv[1]
     outfile = sys.argv[2]
     prefix = sys.argv[3] if len(sys.argv) > 3 else None
+    capsules = []
 
     if prefix is not None:
         # Legacy mode: load metadata from pre-filtered osmfilter .osm files
@@ -843,6 +874,8 @@ def main():
         _load_lone_clinics(infile)
         _load_route_labels(infile)
         surplus_names.update(road_labels.surplus_ways(infile))
+        capsules, members = poi_groups.choose(infile, city_hamlets)
+        grouped_pois.update(members)
         strip_disused = True
 
     workers = int(os.environ.get('PROCESS_OSM_WORKERS', '0')) or (os.cpu_count() or 1)
@@ -856,6 +889,8 @@ def main():
     )
     if not ran_parallel:
         _run_serial(infile, outfile, strip_disused=strip_disused)
+    if capsules:
+        _insert_nodes(capsules, outfile)
 
 
 if __name__ == '__main__':

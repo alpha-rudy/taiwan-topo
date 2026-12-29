@@ -36,7 +36,9 @@
 #     4    140e9   meta        meta/meta.osm version stamp
 #     5    150e9   gpx         GPX overlay / waypoint appends
 #     6    160e9   frame       mapsforge sea frame (tools/mapsforge-input-build.sh)
-#    7-8   170e9   (reserved for future sources)
+#     7    170e9   capsule     POI groups (osm_scripts/poi_groups.py), added
+#                              after this script ran
+#     8    180e9   (reserved for future sources)
 #     9    190e9   fallback    used when no namespace is given
 #
 # The same layout applies to node, way and relation ids; way and relation counts

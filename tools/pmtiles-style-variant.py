@@ -27,7 +27,8 @@ unchanged (make paper_style checks this first).
 
 Usage: pmtiles-style-variant.py <main theme> <main style.json> <sibling theme>
            <out style.json> [--mapping tag-mapping.xml] [--sprite URL]
-           [--hide LAYER]... [--lua-needs OUT.json] [--scale F] [--report]
+           [--hide LAYER]... [--off CAT]... [--lua-needs OUT.json] [--scale F]
+           [--report]
 """
 import argparse
 import copy
@@ -416,6 +417,8 @@ def main():
     ap.add_argument("--lua-needs", help="write the (key, value) -> zoom the tiles must carry for the sibling's points")
     ap.add_argument("--hide", action="append", default=[],
                     help="layer id to hide by default (e.g. hillshade, which the sibling theme does not draw)")
+    ap.add_argument("--off", action="append", default=[], metavar="CAT",
+                    help="also add the new point rules of this cat, though its overlay is off by default")
     ap.add_argument("--scale", type=float, default=SCALE,
                     help="draw labels and symbols at this multiple of the sibling theme's sizes "
                          "(default %g, as style.json draws the main theme)" % SCALE)
@@ -511,7 +514,9 @@ def main():
                 need(j)
         ba = {jj: ii for ii, jj in ab.items()}
         for j, r in enumerate(B):
-            if j in made or r["n"] is None or r["instr"] not in ("symbol", "caption", "circle") or r["e"] == "way":
+            if j in made or r["instr"] not in ("symbol", "caption", "circle") or r["e"] == "way":
+                continue
+            if r["n"] is None and not set(r["cats"]) & set(o.off):
                 continue
             if j in ba and A[ba[j]]["n"] is not None:
                 continue  # the main style leaves this rule undrawn too (turning circles)
@@ -521,7 +526,7 @@ def main():
             if p is None or p[0][0] == "meta" or any((k, v) in ELE_POINT for k, vs in p for v in vs):
                 skipped[(r["instr"],) + tuple("%s=%s" % t for t in r["tests"][:1])] += 1
                 continue
-            lid = "poi-%d" % r["n"]
+            lid = "poi-%d" % r["n"] if r["n"] is not None else "poi-x%d" % r["m"]
             lay = pts.layer(r, lid, symB, [c for c in dict.fromkeys(r["cats"]) if c not in styleB])
             if lay is None:
                 skipped[(r["instr"],) + tuple("%s=%s" % t for t in r["tests"][:1])] += 1

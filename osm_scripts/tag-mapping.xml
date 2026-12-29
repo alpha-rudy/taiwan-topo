@@ -336,6 +336,8 @@
 <osm-tag key='name_rep' value='yes' renderable='false' />
 <!-- the name of this route is on nodes, route_labels.py -->
 <osm-tag key='route_label' value='no' renderable='false' />
+<!-- POIs a z16 capsule stands for, poi_groups.py -->
+<osm-tag key='food16in' value='yes' renderable='false' />
 <osm-tag key='leaf_type' value='broadleaved' equivalent-values='deciduous, broad_leaved' renderable='false' />
 <osm-tag key='leaf_type' value='needleleaved' equivalent-values='coniferous, needle_leaved' renderable='false' />
 <osm-tag key='leaf_type' value='mixed' renderable='false' />
@@ -840,6 +842,56 @@
 <osm-tag key='bus_label' value='trail' renderable='false' />
 <!-- hamlets and quarters among dense roads, process_osm.py: named from 16, the others from 13 -->
 <osm-tag key='in_city' value='yes' renderable='false' />
+<!-- POIs a z16 capsule stands for, poi_groups.py -->
+<osm-tag key='food16in' value='yes' renderable='false' />
+<osm-tag key='ads16in' value='yes' renderable='false' />
+<!-- capsules by the zoom they are for: restaurants, people the air-raid shelters hold; poi_groups.py -->
+<osm-tag key='food14' value='1' zoom-appear='14' />
+<osm-tag key='food14' value='5' zoom-appear='14' />
+<osm-tag key='food14' value='10' zoom-appear='14' />
+<osm-tag key='food14' value='50' zoom-appear='14' />
+<osm-tag key='food14' value='100' zoom-appear='14' />
+<osm-tag key='food15' value='1' zoom-appear='15' />
+<osm-tag key='food15' value='5' zoom-appear='15' />
+<osm-tag key='food15' value='10' zoom-appear='15' />
+<osm-tag key='food15' value='50' zoom-appear='15' />
+<osm-tag key='food15' value='100' zoom-appear='15' />
+<osm-tag key='food16' value='5' zoom-appear='16' />
+<osm-tag key='food16' value='10' zoom-appear='16' />
+<osm-tag key='food16' value='50' zoom-appear='16' />
+<osm-tag key='food16' value='100' zoom-appear='16' />
+<osm-tag key='ads13' value='0' zoom-appear='13' />
+<osm-tag key='ads13' value='100' zoom-appear='13' />
+<osm-tag key='ads13' value='1000' zoom-appear='13' />
+<osm-tag key='ads13' value='5000' zoom-appear='13' />
+<osm-tag key='ads13' value='10000' zoom-appear='13' />
+<osm-tag key='ads13' value='20000' zoom-appear='13' />
+<osm-tag key='ads13' value='50000' zoom-appear='13' />
+<osm-tag key='ads13' value='100000' zoom-appear='13' />
+<osm-tag key='ads14' value='0' zoom-appear='14' />
+<osm-tag key='ads14' value='100' zoom-appear='14' />
+<osm-tag key='ads14' value='1000' zoom-appear='14' />
+<osm-tag key='ads14' value='5000' zoom-appear='14' />
+<osm-tag key='ads14' value='10000' zoom-appear='14' />
+<osm-tag key='ads14' value='20000' zoom-appear='14' />
+<osm-tag key='ads14' value='50000' zoom-appear='14' />
+<osm-tag key='ads14' value='100000' zoom-appear='14' />
+<osm-tag key='ads15' value='0' zoom-appear='15' />
+<osm-tag key='ads15' value='100' zoom-appear='15' />
+<osm-tag key='ads15' value='1000' zoom-appear='15' />
+<osm-tag key='ads15' value='5000' zoom-appear='15' />
+<osm-tag key='ads15' value='10000' zoom-appear='15' />
+<osm-tag key='ads15' value='20000' zoom-appear='15' />
+<osm-tag key='ads15' value='50000' zoom-appear='15' />
+<osm-tag key='ads15' value='100000' zoom-appear='15' />
+<osm-tag key='ads16' value='0' zoom-appear='16' />
+<osm-tag key='ads16' value='100' zoom-appear='16' />
+<osm-tag key='ads16' value='1000' zoom-appear='16' />
+<osm-tag key='ads16' value='5000' zoom-appear='16' />
+<osm-tag key='ads16' value='10000' zoom-appear='16' />
+<osm-tag key='ads16' value='20000' zoom-appear='16' />
+<osm-tag key='ads16' value='50000' zoom-appear='16' />
+<osm-tag key='ads16' value='100000' zoom-appear='16' />
 <!-- names of hiking routes by the zoom they are for, route_labels.py -->
 <osm-tag key='route_label' value='all' zoom-appear='11' />
 <osm-tag key='route_label' value='11' zoom-appear='11' />
@@ -1190,6 +1242,7 @@
 <osm-tag key='generator:source' value='waste' zoom-appear='16' />
 <osm-tag key='meta' value='map_version' zoom-appear='7' />
 <osm-tag key='amenity' value='air_defense_shelter' zoom-appear='12' />
+<!-- cap: read by themes from before the capsules, kept for those installed -->
 <osm-tag key='cap' value='5000' zoom-appear='12' />
 <osm-tag key='cap' value='4000' zoom-appear='12' />
 <osm-tag key='cap' value='3000' zoom-appear='12' />
