@@ -26,6 +26,7 @@ import osmium
 NODE_BASE = 170000000000  # block 7 of the id layout in tools/osmium-append.sh
 
 _RADIUS = 34.4  # of a group; in Taiwan 600 m at z13, 300 m, 150 m, 75 m at z16
+_WIDE = 1.5 * _RADIUS  # the shelters are denser
 _JOIN = 1.5  # a point just outside a circle still joins, up to this many radii
 _LAST_ZOOM, _LAST_MIN = 16, 5  # smaller groups stay icons at the last zoom
 _HARD, _SOFT = 1000, 60  # costs of covering something, against pixels moved
@@ -34,10 +35,13 @@ _CELL = 80
 _GRID = np.array([(i * 12, j * 10) for i in range(-4, 5) for j in range(-4, 5)], float)
 _MAX_SPOTS = 60  # members tried as the place of a capsule
 
-# kind: (zooms, numbers, capsule widths, whether the theme draws it whatever is there)
-_FOOD = ('food', (14, 15, 16), (100, 50, 10, 5, 1), {100: 51, 50: 43, 10: 43, 5: 35, 1: 35}, False)
+# kind: ({zoom: radius}, numbers, capsule widths, whether the theme draws it whatever is there)
+_FOOD = (
+    'food', {14: _RADIUS, 15: _RADIUS, 16: _RADIUS}, (100, 50, 10, 5, 1),
+    {100: 51, 50: 43, 10: 43, 5: 35, 1: 35}, False,
+)
 _ADS = (
-    'ads', (13, 14, 15, 16), (100000, 50000, 20000, 10000, 5000, 1000, 100, 0),
+    'ads', {13: _WIDE, 14: _WIDE, 15: _WIDE, 16: _RADIUS}, (100000, 50000, 20000, 10000, 5000, 1000, 100, 0),
     {100000: 55, 50000: 47, 20000: 47, 10000: 47, 5000: 47, 1000: 47, 100: 53, 0: 18}, True,
 )
 
@@ -138,18 +142,18 @@ def _unproject(x, y, zoom):
     return x / size * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / size))))
 
 
-def _group(xy, least):
+def _group(xy, radius, least):
     """Lists of indices into xy: circles over the densest spots first, then
     every point joins the nearest centre. Groups below least are left out."""
     grid = collections.defaultdict(list)
     for i, (x, y) in enumerate(xy):
-        grid[int(x // _RADIUS), int(y // _RADIUS)].append(i)
+        grid[int(x // radius), int(y // radius)].append(i)
 
     def within(x, y):
-        cx, cy = int(x // _RADIUS), int(y // _RADIUS)
+        cx, cy = int(x // radius), int(y // radius)
         return [
             j for a in (cx - 1, cx, cx + 1) for b in (cy - 1, cy, cy + 1) for j in grid.get((a, b), ())
-            if math.hypot(xy[j][0] - x, xy[j][1] - y) <= _RADIUS
+            if math.hypot(xy[j][0] - x, xy[j][1] - y) <= radius
         ]
 
     near = [within(x, y) for x, y in xy]
@@ -167,17 +171,17 @@ def _group(xy, least):
         if len(members) != -count:
             heapq.heappush(heap, (-len(members), i))
             continue
-        centres[int(xy[i][0] // _RADIUS), int(xy[i][1] // _RADIUS)].append(i)
+        centres[int(xy[i][0] // radius), int(xy[i][1] // radius)].append(i)
         for j in members:
             free[j] = False
     groups = collections.defaultdict(list)
     for i, (x, y) in enumerate(xy):
-        cx, cy = int(x // _RADIUS), int(y // _RADIUS)
+        cx, cy = int(x // radius), int(y // radius)
         best = min((
             (math.hypot(xy[j][0] - x, xy[j][1] - y), j)
             for a in range(cx - 2, cx + 3) for b in range(cy - 2, cy + 3) for j in centres.get((a, b), ())
         ), default=(math.inf, 0))
-        if best[0] <= _JOIN * _RADIUS:
+        if best[0] <= _JOIN * radius:
             groups[best[1]].append(i)
     return [g for g in groups.values() if len(g) >= least]
 
@@ -218,13 +222,13 @@ def _capsules(points, obstacles, kind, members_in):
     keys = sorted(points)
     lonlat = [points[k][:2] for k in keys]
     weight = [points[k][2] for k in keys]
-    for zoom in zooms:
+    for zoom, radius in zooms.items():
         xy = _project(lonlat, zoom)
         placed = collections.defaultdict(list)
         seen = [o for o in obstacles if o[4] <= zoom]
         for (x, y), o in zip(_project([o[:2] for o in seen], zoom), seen):
             placed[int(x // _CELL), int(y // _CELL)].append((x, y, o[2], o[3], 0))
-        groups = _group(xy.tolist(), _LAST_MIN if zoom == _LAST_ZOOM else 1)
+        groups = _group(xy.tolist(), radius, _LAST_MIN if zoom == _LAST_ZOOM else 1)
         for total, g in sorted(((sum(weight[i] for i in g), g) for g in groups), key=lambda t: (-t[0], t[1])):
             number = next(n for n in numbers if total >= n)
             x, y = _spot(xy[g], widths[number], placed, always)
