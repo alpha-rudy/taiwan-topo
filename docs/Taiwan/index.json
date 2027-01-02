@@ -36,6 +36,10 @@
     "version": "v__version__"
   },
   {
+    "name": "carto_ranger_style.cpkg",
+    "version": "v__version__"
+  },
+  {
     "name": "carto_map.cpkg",
     "version": "v__version__"
   },
@@ -108,6 +112,10 @@
     "version": "v__version__"
   },
   {
+    "name": "MOI_OSM_ranger_style.zip",
+    "version": "v__version__"
+  },
+  {
     "name": "MOI_OSM_Taiwan_TOPO_Rudy.poi.zip",
     "version": "v__version__"
   },
@@ -117,6 +125,10 @@
   },
   {
     "name": "MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip",
+    "version": "v__version__"
+  },
+  {
+    "name": "MOI_OSM_ranger_locus_style.zip",
     "version": "v__version__"
   },
   {

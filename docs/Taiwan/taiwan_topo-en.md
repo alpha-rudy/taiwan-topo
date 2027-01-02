@@ -29,6 +29,8 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
   * Style theme
     > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * Style theme (Ranger)
+    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
   * Elevation (DEM) file
     > [[Auto-mirror]](wadi-hgt://rudymap.tw/v1/hgtmix.zip)
 * Lite version (20m contours, smaller size)
@@ -52,6 +54,8 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](gts-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
   * Style theme
     > [[Auto-mirror]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * Style theme (Ranger)
+    > [[Auto-mirror]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
   * Elevation (DEM) file
     > [[Auto-mirror]](gts-hgt://rudymap.tw/v1/hgtmix.zip)
 * Lite version (20m contours, smaller size)
@@ -73,6 +77,8 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > [[Auto-mirror]](orux-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
 * ![Style](images/OruxMaps_style.jpeg =36x) Style
   > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+* ![Style](images/OruxMaps_style.jpeg =36x) Style (Ranger)
+  > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
 * ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2026 (download and install manually)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgtmix.zip)
 
@@ -91,6 +97,8 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_map-cedric.xml)
   * ![Style](images/Locus_style.jpeg =36x) Style
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_style-cedric.xml)
+  * ![Style](images/Locus_style.jpeg =36x) Style (Ranger)
+    > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_ranger_style-cedric.xml)
   * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2026
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_dem-cedric.xml)
 
@@ -109,6 +117,8 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_map.cpkg)
   * ![Style](images/Cartograph_style.png =36x) Style
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_style.cpkg)
+  * ![Style](images/Cartograph_style.png =36x) Style (Ranger)
+    > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_ranger_style.cpkg)
   * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2026
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_dem.cpkg)
 
@@ -196,6 +206,10 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
 * ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) TWMAP Style (paper map theme)
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) Ranger Style (forest ranger map theme)
+  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
+* ![Style](images/Android.png =36x) Ranger Style for Locus Map
+  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_ranger_locus_style.zip)
 
 ### Overlay-only Styles
 

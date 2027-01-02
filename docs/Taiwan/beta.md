@@ -25,6 +25,10 @@
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
 * ![Style](./images/Android.png =36x) TWMAP Style
   > [[下載]](./MOI_OSM_twmap_style.zip)
+* ![Style](./images/Android.png =36x) 巡山員 Style
+  > [[下載]](./MOI_OSM_ranger_style.zip)
+* ![Style](./images/Android.png =36x) 巡山員 Style（Locus Map 用）
+  > [[下載]](./MOI_OSM_ranger_locus_style.zip)
 * ![DEM](./images/Android.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，適當大小）
   > [[下載]](./hgtmix.zip)
 * ![DEM](./images/Android.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
@@ -42,6 +46,8 @@
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
 * ![Style](./images/macOS.png =36x) TWMAP Style
   > [[下載]](./MOI_OSM_twmap_style.zip)
+* ![Style](./images/macOS.png =36x) 巡山員 Style
+  > [[下載]](./MOI_OSM_ranger_style.zip)
 * ![DEM](./images/macOS.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，適當大小）
   > [[下載]](./hgtmix.zip)
 * ![DEM](./images/macOS.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）

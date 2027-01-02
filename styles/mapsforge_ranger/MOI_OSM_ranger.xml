@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 
-MOI.OSM theme, Ranger colours (generated from MOI_OSM.xml and pmtiles_style/ranger.json)
-**************************
+MOI.OSM Ranger theme (巡山員)
+****************************
+
+Colours, line widths and label sizes after the forest ranger map; features and
+icons are the Rudy theme's (styles/mapsforge_style). Edited by hand: a change
+to MOI_OSM.xml does not reach this file by itself.
 
 Mapsforge map style for MOI.OSM Taiwan TOPO
 
@@ -797,11 +801,11 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     <!-- mapstyles -->
     <layer id="elmt-hiking" visible="true">
       <name lang="de" value="Wandern v__version__"/>
-      <name lang="en" value="Hiking v__version__"/>
+      <name lang="en" value="Ranger Hiking v__version__"/>
       <name lang="es" value="Excursionismo v__version__"/>
       <name lang="fr" value="Randonnées v__version__"/>
       <name lang="it" value="Escursioni v__version__"/>
-      <name lang="zh" value="登山 v__version__"/>
+      <name lang="zh" value="巡山員 登山 v__version__"/>
       <cat id="hike"/>
       <cat id="nobike"/>
       <cat id="nocity"/>
@@ -841,11 +845,11 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </layer>
     <layer id="elmt-city" visible="false">
       <name lang="de" value="Stadt"/>
-      <name lang="en" value="City"/>
+      <name lang="en" value="Ranger City"/>
       <name lang="es" value="Ciudad"/>
       <name lang="fr" value="Ville"/>
       <name lang="it" value="Città"/>
-      <name lang="zh" value="都市"/>
+      <name lang="zh" value="巡山員 都市"/>
       <cat id="city"/>
       <cat id="nohike"/>
       <cat id="nobike"/>
@@ -869,11 +873,11 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </layer>
     <layer id="elmt-cycling" visible="false">
       <name lang="de" value="Radfahren"/>
-      <name lang="en" value="Cycling"/>
+      <name lang="en" value="Ranger Cycling"/>
       <name lang="es" value="Ciclismo"/>
       <name lang="fr" value="Cyclisme"/>
       <name lang="it" value="Ciclismo"/>
-      <name lang="zh" value="自行車"/>
+      <name lang="zh" value="巡山員 自行車"/>
       <cat id="bike"/>
       <cat id="bike_paths"/>
       <cat id="nohike"/>
@@ -900,11 +904,11 @@ Please have a look at read_me_elevate.txt for reuse and licenses of resources us
     </layer>
     <layer id="elmt-mtb" visible="false">
       <name lang="de" value="Mountainbike"/>
-      <name lang="en" value="Mountain bike"/>
+      <name lang="en" value="Ranger Mountain bike"/>
       <name lang="es" value="Bicicleta todo terreno"/>
       <name lang="fr" value="Vélo tout terrain"/>
       <name lang="it" value="Mountain bike"/>
-      <name lang="zh" value="登山自行車"/>
+      <name lang="zh" value="巡山員 登山自行車"/>
       <cat id="bike"/>
       <cat id="nohike"/>
       <cat id="nocity"/>
