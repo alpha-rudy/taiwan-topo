@@ -59,7 +59,7 @@ legend_samples:
 	python3 $(TOOLS_DIR)/capture_legend_samples.py \
 		--catalog docs/legend/catalog.toml \
 		--style $(PMTILES_STYLE) \
-		--res-dir styles/mapsforge_style/moiosm_res \
+		--res-dir styles/mapsforge_color/moiosm_res \
 		--out-dir $(DOWNLOAD_DIR)/legend_samples \
 		$(if $(wildcard $(PMTILES)),--pmtiles $(PMTILES)) \
 		$(if $(wildcard $(DEM_PMTILES)),--dem $(DEM_PMTILES))
@@ -69,8 +69,8 @@ legend:
 	mkdir -p $(BUILD_DIR)
 	python3 $(TOOLS_DIR)/build_legend.py \
 		--catalog docs/legend/catalog.toml \
-		--theme styles/mapsforge_style/MOI_OSM.xml \
-		--res-dir styles/mapsforge_style/moiosm_res \
+		--theme styles/mapsforge_color/MOI_OSM.xml \
+		--res-dir styles/mapsforge_color/moiosm_res \
 		--templates-dir docs/legend \
 		--samples-dir $(DOWNLOAD_DIR)/legend_samples \
 		$(if $(wildcard $(PMTILES)),--pmtiles $(PMTILES)) \
@@ -80,8 +80,8 @@ legend:
 legend_check:
 	python3 $(TOOLS_DIR)/build_legend.py \
 		--catalog docs/legend/catalog.toml \
-		--theme styles/mapsforge_style/MOI_OSM.xml \
-		--res-dir styles/mapsforge_style/moiosm_res \
+		--theme styles/mapsforge_color/MOI_OSM.xml \
+		--res-dir styles/mapsforge_color/moiosm_res \
 		--templates-dir docs/legend \
 		--samples-dir $(DOWNLOAD_DIR)/legend_samples \
 		$(if $(wildcard $(PMTILES)),--pmtiles $(PMTILES)) \

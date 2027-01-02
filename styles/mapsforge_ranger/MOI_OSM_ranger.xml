@@ -5,7 +5,7 @@ MOI.OSM Ranger theme (巡山員)
 ****************************
 
 Colours, line widths and label sizes after the forest ranger map; features and
-icons are the Rudy theme's (styles/mapsforge_style). Edited by hand: a change
+icons are the Rudy theme's (styles/mapsforge_color). Edited by hand: a change
 to MOI_OSM.xml does not reach this file by itself.
 
 Mapsforge map style for MOI.OSM Taiwan TOPO

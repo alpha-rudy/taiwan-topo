@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locusActions>
+  <download>
+    <source><![CDATA[https://rudymap.tw/v1/MOI_OSM_twmap_locus_style.zip]]></source>
+    <dest><![CDATA[/mapsVector/_themes/MOI_OSM_twmap_style.zip]]></dest>
+    <after>refreshMap</after>
+  </download>
+</locusActions>

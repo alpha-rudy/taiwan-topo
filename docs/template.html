@@ -188,6 +188,51 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    /* "### title {.wide}": a card across the whole row, its groups side by side */
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-wide-body {
+      display: grid;
+      grid-auto-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .card-wide-body {
+        grid-auto-flow: column;
+      }
+
+      .card-grid:has(> .card-wide) {
+        align-items: stretch;
+      }
+
+      /* Side by side there is no room for the wider mirror and copy buttons */
+      .card-wide-body > .dl-group .dl-row:has(.copy-btn) {
+        flex-wrap: wrap;
+      }
+
+      .card-wide-body > .dl-group .dl-row:has(.copy-btn) .dl-info,
+      .card-wide-body > .dl-group .dl-row:has(.copy-btn) .dl-actions {
+        flex: 1 1 100%;
+      }
+
+      .card-wide-body > .dl-group .dl-row:has(.copy-btn) .dl-btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    .card-wide-body > .dl-group {
+      margin: 0;
+    }
+
+    .card-wide-body > .dl-list {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    }
+
     .card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-md);
@@ -210,6 +255,62 @@
       object-fit: contain;
       border-radius: 8px;
       flex-shrink: 0;
+    }
+
+    /* A card that folds: open at first, but on a phone the script after the
+       cards closes it */
+    .card-fold summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: -16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-fold summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .card-fold summary .card-title {
+      margin: 0;
+    }
+
+    .card-fold[open] summary {
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .fold-btn {
+      flex-shrink: 0;
+      padding: 4px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fold-btn::after {
+      content: attr(data-closed) " ▾";
+    }
+
+    .card-fold[open] .fold-btn::after {
+      content: attr(data-open) " ▴";
+    }
+
+    .card-fold summary:hover .fold-btn {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
     }
 
     .card-tip {

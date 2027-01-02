@@ -690,6 +690,8 @@ def _render_paste_url_row(
     is_en: bool,
     size_resolver: FileSizeResolver | None = None,
 ) -> str:
+    imgs, label = extract_leading_images(label)
+    icons_html = f'<span class="dl-icons">{"".join(imgs)}</span>' if imgs else ""
     esc_url = html.escape(url, quote=True)
     copy_title = "Copy link" if is_en else "複製連結"
     copied_msg = "Link copied" if is_en else "已複製下載連結"
@@ -703,7 +705,7 @@ def _render_paste_url_row(
     size_html = f'<span class="size-badge">{html.escape(badge_size)}</span>' if badge_size else ""
     return (
         '<div class="dl-row">'
-        '<div class="dl-info"><div class="dl-text">'
+        f'<div class="dl-info">{icons_html}<div class="dl-text">'
         f"{render_inline(label)}{size_html}"
         f'<div class="dl-desc"><a href="{esc_url}" target="_blank" rel="noopener">{html.escape(url)}</a></div>'
         "</div></div>"
@@ -794,10 +796,12 @@ def _render_card_body(
                 )
                 # Distinguish extra-layer non-download item (has URL or "...") from pure tip
                 if "http://" in item.text or "https://" in item.text or item.text.strip() == "...":
+                    imgs, rest_text = extract_leading_images(item.text)
+                    icons_html = f'<span class="dl-icons">{"".join(imgs)}</span>' if imgs else ""
                     row_buf.append(
                         '<div class="dl-row">'
-                        '<div class="dl-info"><div class="dl-text">'
-                        f"{render_inline(item.text)}"
+                        f'<div class="dl-info">{icons_html}<div class="dl-text">'
+                        f"{render_inline(rest_text)}"
                         f'<div class="dl-desc">{bq_inner}</div>'
                         "</div></div></div>"
                     )
@@ -1015,12 +1019,31 @@ def _render_copyright_collapsible(title: str, blocks: list[Block], section_id: s
     )
 
 
+_WIDE_CARD_MARK = " {.wide}"
+
+# Closes the cards of a fold section on a phone. It stands right after them, so
+# they are closed before the rest of the page is laid out; without JavaScript
+# they stay open.
+_FOLD_JS = (
+    "<script>(function(){"
+    'var q=window.matchMedia("(max-width: 640px)"),'
+    'c=document.querySelectorAll("details.card-fold");'
+    "function f(){c.forEach(function(d){d.open=!q.matches;});}"
+    "f();if(q.addEventListener)q.addEventListener(\"change\",f);"
+    "})();</script>"
+)
+
+
 def _render_card_section(
     blocks: list[Block],
     is_en: bool,
     size_resolver: FileSizeResolver | None = None,
+    fold: bool = False,
 ) -> str:
-    """Render an H2 section containing H3 cards and optional intro notice."""
+    """Render an H2 section containing H3 cards and optional intro notice.
+
+    With fold, a card's title opens and closes it; on a phone all start closed.
+    """
     intro_blocks: list[Block] = []
     cards: list[tuple[Heading, list[Block]]] = []
     current_h3: Heading | None = None
@@ -1068,13 +1091,28 @@ def _render_card_section(
 
     out.append('<div class="card-grid">')
     for h3, body_blocks in cards:
+        # "### title {.wide}" gives the card a row of its own
+        title = h3.raw.removesuffix(_WIDE_CARD_MARK)
+        wide = title != h3.raw
+        body = _render_card_body(body_blocks, is_en, size_resolver)
+        if fold:
+            out.append(
+                '<details class="card card-fold" open>'
+                f'<summary><h3 class="card-title">{render_inline(title)}</h3>'
+                f'<span class="fold-btn" data-open="{"Hide" if is_en else "收合"}" '
+                f'data-closed="{"Show" if is_en else "展開"}" aria-hidden="true"></span></summary>'
+                f"{body}</details>"
+            )
+            continue
         out.append(
-            '<article class="card">'
-            f'<h3 class="card-title">{render_inline(h3.raw)}</h3>'
-            f"{_render_card_body(body_blocks, is_en, size_resolver)}"
-            "</article>"
+            f'<article class="card{" card-wide" if wide else ""}">'
+            f'<h3 class="card-title">{render_inline(title)}</h3>'
+            + (f'<div class="card-wide-body">{body}</div>' if wide else body)
+            + "</article>"
         )
     out.append("</div>")
+    if fold:
+        out.append(_FOLD_JS)
     return "".join(out)
 
 
@@ -1092,7 +1130,6 @@ def _nav_short_label(title_plain: str) -> str:
         "地圖範圍與地區介紹": "地區介紹",
         "地圖範圍與城市介紹": "城市介紹",
         "相關資源與鏡像站": "相關資源",
-        "疊圖專用風格": "疊圖風格",
         "Mobile App Auto Install": "Mobile Apps",
         "Extra Offline Layer Zone": "Extra Layers",
         "Mapsforge Manual Download": "Manual Download",
@@ -1225,7 +1262,9 @@ def render_document(
         elif "修改歷程" in plain_title or "revision history" in lower_title:
             body_html = _render_changelog_section(sec_blocks, is_en)
         elif has_h3:
-            body_html = _render_card_section(sec_blocks, is_en, size_resolver)
+            # A region's guide comes before the downloads and is long on a phone
+            is_guide = "地圖範圍" in plain_title or "map coverage" in lower_title
+            body_html = _render_card_section(sec_blocks, is_en, size_resolver, fold=is_guide)
         elif has_dl:
             body_html = f'<div class="card">{_render_card_body(sec_blocks, is_en, size_resolver)}</div>'
         else:

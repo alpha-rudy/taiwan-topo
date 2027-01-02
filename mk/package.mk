@@ -80,7 +80,7 @@ $(GTS_ALL).zip: $(MAPSFORGE) $(POI) $(GTS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py
 		--copy-zip "$(GTS_STYLE)" "mapthemes/" "*"
 
 .PHONY: carto_all
-carto_all: $(CARTO_PKGS) $(CARTO_RANGER_STYLE)
+carto_all: $(CARTO_PKGS) $(CARTO_THEME_PKGS)
 $(CARTO_PKGS) &: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/zip-pack.py \
 		$(wildcard $(ROOT_DIR)/auto-install/carto/$(REGION)/*.json)
 	$(LOG_STEP)
@@ -115,15 +115,17 @@ $(CARTO_PKGS) &: $(MAPSFORGE) $(POI_V2) $(POI) $(HS_STYLE) $(HGT) $(TOOLS_DIR)/z
 		--copy-zip "$$c_dem" "" "*.hgt" \
 		--file "$$carto_dir/all.json" "mapdetails.json"
 
-ifneq ($(CARTO_RANGER_STYLE),)
-$(CARTO_RANGER_STYLE): $(RANGER_STYLE) $(ROOT_DIR)/auto-install/carto/$(REGION)/ranger_style.json $(TOOLS_DIR)/zip-pack.py
-	$(LOG_STEP)
-	$(call require,NAME_CARTO REGION)
-	rm -f $@
-	python3 $(TOOLS_DIR)/zip-pack.py $@ \
-		--file "$(RANGER_STYLE)" "$(notdir $(RANGER_STYLE))" \
-		--file "$(ROOT_DIR)/auto-install/carto/$(REGION)/ranger_style.json" "mapdetails.json"
-endif
+# $(call CARTO_THEME,<theme>,<its style zip>): the theme's own Cartograph package
+define CARTO_THEME
+$$(BUILD_DIR)/$$(NAME_CARTO)_$1_style.cpkg: $2 $$(ROOT_DIR)/auto-install/carto/$$(REGION)/$1_style.json $$(TOOLS_DIR)/zip-pack.py
+	$$(LOG_STEP)
+	$$(call require,NAME_CARTO REGION)
+	python3 $$(TOOLS_DIR)/zip-pack.py $$@ \
+		--file "$2" "$(notdir $2)" \
+		--file "$$(ROOT_DIR)/auto-install/carto/$$(REGION)/$1_style.json" "mapdetails.json"
+endef
+$(eval $(call CARTO_THEME,paper,$(PAPER_STYLE)))
+$(eval $(call CARTO_THEME,ranger,$(RANGER_STYLE)))
 
 .PHONY: locus_map
 locus_map: $(LOCUS_MAP).zip

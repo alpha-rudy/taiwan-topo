@@ -8,7 +8,7 @@ of a route without such nodes, and the ways of highlight=yes, still get one
 point each, at the centre of the way's bounding box.
 
 The Mapsforge theme writes a hiking route's ref as a caption (rules 602 and
-603 of styles/mapsforge_style/MOI_OSM.xml): once per way, level, at the centre
+603 of styles/mapsforge_color/MOI_OSM.xml): once per way, level, at the centre
 of the way's bounding box. The PMTiles style draws the same captions from the
 route_label point layer, and this script makes those points.
 

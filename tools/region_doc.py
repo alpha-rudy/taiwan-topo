@@ -37,26 +37,27 @@ _UI: dict[str, dict[str, str]] = {
         "taiwan_home_href": "./taiwan_topo.html",
         "legend_label": "圖例",
         "tiles_label": "線上圖磚",
-        "app_label": "手機專頁",
         "fb_label": "臉書社團",
         "sec_mobile": "手機 App 自動安裝",
         "quick_guide_title": "新手選版指南",
-        "quick_guide_phone": "若您正用手機瀏覽，也可直接前往手機離線 APP 專用頁：",
-        "quick_guide_elev": "首次安裝建議直接選擇「三合一」（含離線地圖、風格主題與高程檔）；日後更新圖資只需更新「離線地圖／更新」即可。",
-        "quick_guide_no_elev": "首次安裝請同時安裝「離線地圖」與「風格主題」（本區為城市平面圖，無高程檔）；日後更新圖資只需更新「離線地圖／更新」即可。",
+        "quick_guide_elev": "首次安裝建議直接選擇「三合一」（含離線地圖、主題樣式與高程檔）；日後更新圖資只需更新「離線地圖／更新」即可。",
+        "quick_guide_no_elev": "首次安裝請同時安裝「離線地圖」與「主題樣式」（本區為城市平面圖，無高程檔）；日後更新圖資只需更新「離線地圖／更新」即可。",
         "auto_mirror": "自動分流",
         "hj_title": "![山林日誌](images/hj.png =36x) 山林日誌（iOS）",
         "hj_note": "請於 APP 內直接安裝地圖",
         "video_prefix": "安裝示範影片：",
         "hj_map": "主地圖，請貼網址:",
-        "hj_style": "地圖樣式，請貼網址:",
+        "hj_style": "主題樣式（{}），請貼網址:",
         "hj_dem": "地形渲染，請貼網址:",
-        "wadi_title": "![蛙弟](images/wadi.png =36x) 蛙弟（iOS / Android）",
+        "wadi_title": "![蛙弟](images/wadi.png =36x) 蛙弟（Android）",
         "wadi_note": "點選下列連結來啟動安裝，也可於 APP 內直接下載來安裝地圖",
         "classic": "傳統版",
         "all_in_one": "三合一",
         "offline_map": "離線地圖",
-        "style_theme": "風格主題",
+        "style_theme": "主題樣式",
+        "theme_label": "主題樣式（{}）",
+        "theme_names": {"hs": "彩色", "paper": "紙本", "ranger": "巡山員"},
+        "theme_groups": {"hs": "彩色 (Color)", "paper": "紙本 (Paper)", "ranger": "巡山員 (Ranger)"},
         "dem_file": "高程檔",
         "gts_title": "![綠野遊蹤](images/GTS.png =36x) 綠野遊蹤（Android）",
         "tap_install": "安裝時，點選下方連結即可",
@@ -85,8 +86,8 @@ _UI: dict[str, dict[str, str]] = {
         "sub_map_dem": "主地圖與高程檔 (Map & DEM)",
         "sub_map_only": "主地圖 (Map)",
         "sub_poi": "離線搜尋地標 (POI)",
-        "sub_style": "標準風格主題 (Style)",
-        "sub_overlay": "疊圖專用風格 (Overlay Styles)",
+        "sub_style": "主題樣式",
+        "sub_overlay": "疊圖樣式",
         "apps_combo": "OruxMaps/綠野遊蹤/蛙弟/山林日誌",
         "overlay_bn": "BN Style, 給深色地圖疊圖 (例：衛星地圖)",
         "overlay_dn": "DN Style, 給淡色地圖疊圖 (例：通用電子地圖)",
@@ -94,10 +95,10 @@ _UI: dict[str, dict[str, str]] = {
         "overlay_extra": "Extra Style, 給 Cartograph Extra 圖層疊圖",
         "sec_pmtiles": "PMTiles 向量圖磚",
         "pmtiles_intro_title": "適用支援 MapLibre / PMTiles 的離線地圖 App 與網頁檢視器",
-        "pmtiles_intro_elev": "隨地圖同步產出向量圖磚、全區共用風格檔（含原版與紙本風格）與 Terrarium 高程圖磚。",
-        "pmtiles_intro_no_elev": "隨地圖同步產出向量圖磚與全區共用風格檔（含原版與紙本風格；本區為城市平面圖，無高程圖磚）。",
+        "pmtiles_intro_elev": "隨地圖同步產出向量圖磚、全區共用樣式檔（含原版與紙本樣式）與 Terrarium 高程圖磚。",
+        "pmtiles_intro_no_elev": "隨地圖同步產出向量圖磚與全區共用樣式檔（含原版與紙本樣式；本區為城市平面圖，無高程圖磚）。",
         "pmtiles_vec": "向量圖磚",
-        "pmtiles_style": "PMTiles 共用風格主題包（含 style.json、paper.json、圖示與字型）",
+        "pmtiles_style": "PMTiles 共用主題樣式包（含 style.json、paper.json、圖示與字型）",
         "pmtiles_dem": "DEM 高程圖磚",
         "sec_guide_region": "地圖範圍與地區介紹",
         "sec_guide_city": "地圖範圍與城市介紹",
@@ -123,26 +124,27 @@ _UI: dict[str, dict[str, str]] = {
         "taiwan_home_href": "./taiwan_topo-en.html",
         "legend_label": "Legend",
         "tiles_label": "Online Tiles",
-        "app_label": "Mobile App Page",
         "fb_label": "Facebook Group",
         "sec_mobile": "Mobile App Auto Install",
         "quick_guide_title": "Quick selection guide",
-        "quick_guide_phone": "Browsing on a phone? You can also use the dedicated mobile app install page: ",
         "quick_guide_elev": "For a first-time setup, pick **All-in-one** (includes offline map, style theme, and elevation DEM). For later updates, you only need to update the map.",
-        "quick_guide_no_elev": "For a first-time setup, install both the **Offline map** and the **Style theme** (this urban map has no elevation/DEM file). For later updates, you only need to update the map.",
+        "quick_guide_no_elev": "For a first-time setup, install both the **Offline map** and the **Theme style** (this urban map has no elevation/DEM file). For later updates, you only need to update the map.",
         "auto_mirror": "Auto-mirror",
         "hj_title": "![HikingJournal](images/hj.png =36x) HikingJournal (iOS)",
         "hj_note": "Install the map directly within the app",
         "video_prefix": "Installation demo video: ",
         "hj_map": "Main map, paste this URL:",
-        "hj_style": "Map style, paste this URL:",
+        "hj_style": "Theme style ({}), paste this URL:",
         "hj_dem": "Terrain relief, paste this URL:",
-        "wadi_title": "![Wadi](images/wadi.png =36x) Wadi (iOS / Android)",
+        "wadi_title": "![Wadi](images/wadi.png =36x) Wadi (Android)",
         "wadi_note": "Tap one of the links below to trigger installation, or download and install directly within the app",
         "classic": "Classic version",
         "all_in_one": "All-in-one",
         "offline_map": "Offline map",
-        "style_theme": "Style theme",
+        "style_theme": "Theme style",
+        "theme_label": "Theme style ({})",
+        "theme_names": {"hs": "Color", "paper": "Paper", "ranger": "Ranger"},
+        "theme_groups": {"hs": "Color", "paper": "Paper", "ranger": "Ranger"},
         "dem_file": "Elevation (DEM) file",
         "gts_title": "![GTS](images/GTS.png =36x) GTS — Green Wild Trails (Android)",
         "tap_install": "Click the link below to install",
@@ -171,8 +173,8 @@ _UI: dict[str, dict[str, str]] = {
         "sub_map_dem": "Map & Elevation (Map & DEM)",
         "sub_map_only": "Offline Map (Map)",
         "sub_poi": "Offline Search POI",
-        "sub_style": "Standard Style Themes",
-        "sub_overlay": "Overlay-only Styles",
+        "sub_style": "Theme Styles",
+        "sub_overlay": "Overlay Styles",
         "apps_combo": "OruxMaps / GTS / Wadi / HikingJournal",
         "overlay_bn": "BN Style, for dark-base map overlays (e.g. satellite imagery)",
         "overlay_dn": "DN Style, for light-base map overlays (e.g. general digital maps)",
@@ -456,6 +458,32 @@ def expand_includes(md_text: str, docs_dir: Path, lang: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+# The theme styles every region's page offers, in order; the keys name files in
+# site.toml's [styles] and labels in _UI.
+_THEMES = ("hs", "paper", "ranger")
+
+
+def _theme_rows(
+    ui: dict[str, Any],
+    urls: dict[str, str],
+    size: str = "",
+    indent: str = "",
+    icon: str = "",
+) -> list[str]:
+    """One download row per theme style; urls maps a theme to its link.
+
+    "{theme}" in icon stands for the theme, for an icon of its own.
+    """
+    rows: list[str] = []
+    for theme in _THEMES:
+        label = ui["theme_label"].format(ui["theme_names"][theme])
+        rows += [
+            f"{indent}* {icon.format(theme=theme)}{label}{size}",
+            f"{indent}  > [[{ui['auto_mirror']}]]({urls[theme]})",
+        ]
+    return rows
+
+
 def build_region_markdown(
     region_cfg: dict[str, Any],
     site_cfg: dict[str, Any],
@@ -506,18 +534,29 @@ def build_region_markdown(
             f"[{ui['taiwan_home_label']}]({ui['taiwan_home_href']}) · "
             f"[{ui['legend_label']}](./legend.html) · "
             f"[{ui['tiles_label']}]({urls['tiles']}) · "
-            f"[{ui['app_label']}]({urls['app']}) · "
             f"[{ui['fb_label']}]({urls['fb_group']}) · "
             f"[GitHub]({urls['github']})"
         ),
     ]
+
+    # --- Map Coverage & Region/City Guide ---
+    guide_heading = ui["sec_guide_city"] if guide_kind == "city" else ui["sec_guide_region"]
+    guide_parts = [
+        f"## {guide_heading}",
+        f"* {ui['lat_label']}: {lat}\n* {ui['lon_label']}: {lon}",
+    ]
+    if ai_notice:
+        guide_parts.append(ui["ai_notice"])
+    guide_clean = guide_md.strip()
+    if guide_clean:
+        guide_parts.append(guide_clean)
+    parts.append("\n\n".join(guide_parts))
 
     # --- Mobile App Auto Install ---
     quick_body = ui["quick_guide_elev"] if elev else ui["quick_guide_no_elev"]
     parts.append(
         f"## {ui['sec_mobile']}\n\n"
         f"* {ui['quick_guide_title']}\n"
-        f"  > {ui['quick_guide_phone']}{urls['app']} <br />\n"
         f"  > {quick_body}"
     )
 
@@ -527,12 +566,11 @@ def build_region_markdown(
         "",
         f"* {ui['hj_note']}",
         f"  > {ui['video_prefix']}{vids['hj']}",
-        f"* {ui['hj_map']} {base}/{mf_pfx}.map.zip",
-        f"* {ui['hj_style']} {base}/{styles['hs']}",
+        f"* ![Map](images/hj_map.png =36x) {ui['hj_map']} {base}/{mf_pfx}.map.zip",
+        *(f"* ![Style](images/hj_style_{t}.png =36x) {ui['hj_style'].format(ui['theme_names'][t])} {base}/{styles[t]}" for t in _THEMES),
     ]
     if elev:
-        hj_lines.append(f"* {ui['hj_dem']} {base}/{suite}_hgtmix.zip")
-    parts.append("\n".join(hj_lines))
+        hj_lines.append(f"* ![DEM](images/hj_dem.png =36x) {ui['hj_dem']} {base}/{suite}_hgtmix.zip")
 
     # Wadi
     wadi_lines = [
@@ -544,21 +582,25 @@ def build_region_markdown(
     ]
     if elev:
         wadi_lines += [
-            f"  * {ui['all_in_one']}{_sz(sizes, 'all')}",
+            f"  * ![All](images/wadi.png =36x) {ui['all_in_one']}{_sz(sizes, 'all')}",
             f"    > [[{am}]](wadi-all://{host}/{mf_pfx}.zip)",
         ]
     wadi_lines += [
-        f"  * {ui['offline_map']}{_sz(sizes, 'map')}",
+        f"  * ![Map](images/wadi_map.png =36x) {ui['offline_map']}{_sz(sizes, 'map')}",
         f"    > [[{am}]](wadi-map://{host}/{mf_pfx}.map.zip)",
-        f"  * {ui['style_theme']}{style_sz}",
-        f"    > [[{am}]](wadi-theme://{host}/{styles['hs']})",
+        *_theme_rows(
+            ui,
+            {t: f"wadi-theme://{host}/{styles[t]}" for t in _THEMES},
+            style_sz,
+            "  ",
+            "![Style](images/wadi_style_{theme}.png =36x) ",
+        ),
     ]
     if elev:
         wadi_lines += [
-            f"  * {ui['dem_file']}{_sz(sizes, 'dem')}",
+            f"  * ![DEM](images/wadi_dem.png =36x) {ui['dem_file']}{_sz(sizes, 'dem')}",
             f"    > [[{am}]](wadi-hgt://{host}/{suite}_hgtmix.zip)",
         ]
-    parts.append("\n".join(wadi_lines))
 
     # GTS
     gts_lines = [
@@ -570,21 +612,27 @@ def build_region_markdown(
     ]
     if elev:
         gts_lines += [
-            f"  * {ui['all_in_one']}{_sz(sizes, 'all')}",
+            f"  * ![All](images/GTS.png =36x) {ui['all_in_one']}{_sz(sizes, 'all')}",
             f"    > [[{am}]](gts-all://{host}/{mf_pfx}.zip)",
         ]
     gts_lines += [
-        f"  * {ui['offline_map']}{_sz(sizes, 'map')}",
+        f"  * ![Map](images/GTS_map.png =36x) {ui['offline_map']}{_sz(sizes, 'map')}",
         f"    > [[{am}]](gts-map://{host}/{mf_pfx}.map.zip)",
-        f"  * {ui['style_theme']}{style_sz}",
-        f"    > [[{am}]](gts-mapthemes://{host}/{styles['hs']})",
+        *_theme_rows(
+            ui,
+            {t: f"gts-mapthemes://{host}/{styles[t]}" for t in _THEMES},
+            style_sz,
+            "  ",
+            "![Style](images/GTS_style_{theme}.png =36x) ",
+        ),
     ]
     if elev:
         gts_lines += [
-            f"  * {ui['dem_file']}{_sz(sizes, 'dem')}",
+            f"  * ![DEM](images/GTS_dem.png =36x) {ui['dem_file']}{_sz(sizes, 'dem')}",
             f"    > [[{am}]](gts-hgt://{host}/{suite}_hgtmix.zip)",
         ]
-    parts.append("\n".join(gts_lines))
+    # Two columns on a wide screen: cards of like length side by side
+    parts += ["\n".join(card) for card in (gts_lines, wadi_lines, hj_lines)]
 
     # OruxMaps
     orux_lines = [
@@ -595,8 +643,12 @@ def build_region_markdown(
         f"  > {ui['orux_v10']}{vids['orux_10']}",
         f"* ![Map](images/OruxMaps_map.jpeg =36x) Map{_sz(sizes, 'map')}",
         f"  > [[{am}]](orux-map://{host}/{mf_pfx}.map.zip)",
-        f"* ![Style](images/OruxMaps_style.jpeg =36x) Style{style_sz}",
-        f"  > [[{am}]](orux-mf-theme://{host}/{styles['hs']})",
+        *_theme_rows(
+            ui,
+            {t: f"orux-mf-theme://{host}/{styles[t]}" for t in _THEMES},
+            style_sz,
+            icon="![Style](images/OruxMaps_style_{theme}.png =36x) ",
+        ),
     ]
     if elev:
         orux_lines += [
@@ -625,8 +677,13 @@ def build_region_markdown(
         f"* {ui['install_sep']}",
         f"  * ![Map](images/Locus_map.jpeg =36x) Map{_sz(sizes, 'map')}",
         f"    > [[{am}]](locus-actions://https/{host}/{suite}_map-cedric.xml)",
-        f"  * ![Style](images/Locus_style.jpeg =36x) Style{style_sz}",
-        f"    > [[{am}]](locus-actions://https/{host}/{styles['locus_xml']})",
+        *_theme_rows(
+            ui,
+            {t: f"locus-actions://https/{host}/{styles['locus_xml'][t]}" for t in _THEMES},
+            style_sz,
+            "  ",
+            "![Style](images/Locus_style_{theme}.png =36x) ",
+        ),
     ]
     if elev:
         locus_lines += [
@@ -651,8 +708,18 @@ def build_region_markdown(
             f"* {ui['install_sep']}",
             f"  * ![Map](images/Cartograph_map.png =36x) Map{_sz(sizes, 'map')}",
             f"    > [[{am}]](cartograph-map://{host}/{region}_carto_map.cpkg)",
-            f"  * ![Style](images/Cartograph_style.png =36x) Style{style_sz}",
-            f"    > [[{am}]](cartograph-map://{host}/{region}_carto_style.cpkg)",
+            # the region's own package has the Color theme; the others are Taiwan's
+            *_theme_rows(
+                ui,
+                {
+                    "hs": f"cartograph-map://{host}/{region}_carto_style.cpkg",
+                    "paper": f"cartograph-map://{host}/carto_paper_style.cpkg",
+                    "ranger": f"cartograph-map://{host}/carto_ranger_style.cpkg",
+                },
+                style_sz,
+                "  ",
+                "![Style](images/Cartograph_style_{theme}.png =36x) ",
+            ),
             f"  * ![DEM](images/Cartograph_dem.png =36x) {ui['carto_dem_label']}{_sz(sizes, 'carto_dem')}",
             f"    > [[{am}]](cartograph-map://{host}/{region}_carto_dem.cpkg)",
         ]
@@ -690,45 +757,50 @@ def build_region_markdown(
         f"  > * {ui['manual_orux']}{vids['manual_orux']}",
         f"  > * {ui['manual_locus']}{vids['manual_locus']}",
         "",
-        f"### {map_sub}",
+        f"### ![Map](images/mapsforge_map.png =36x) {map_sub}",
         "",
-        f"* ![Map](images/Android.png =36x) ![iOS](images/macOS.png =36x) Map{_sz(sizes, 'manual_map', sizes.get('map', ''))}",
+        f"* ![Map](images/mapsforge_map.png =36x) Map{_sz(sizes, 'manual_map', sizes.get('map', ''))}",
         f"  > [[{am}]]({base}/{mf_pfx}.map.zip)",
     ]
     if elev:
         manual_lines += [
-            "* ![DEM](images/Android.png =36x)![iOS](images/macOS.png =36x) 30m HGT",
+            "* ![DEM](images/mapsforge_dem.png =36x) 30m HGT",
             f"  > [[{am}]]({base}/{suite}_hgtmix.zip)",
         ]
     manual_lines += [
         "",
-        f"### {ui['sub_poi']}",
+        f"### ![POI](images/mapsforge_poi.png =36x) {ui['sub_poi']}",
         "",
-        f"* ![POIv3](images/Android.png =36x) {ui['apps_combo']} POIv3{_sz(sizes, 'poiv3')}",
+        f"* ![POIv3](images/mapsforge_poi_v3.png =36x) {ui['apps_combo']} POIv3{_sz(sizes, 'poiv3')}",
         f"  > [[{am}]]({base}/{mf_pfx}.poi.zip)",
-        f"* ![POIv2](images/Android.png =36x) Cartograph POIv2{_sz(sizes, 'poiv2')}",
+        f"* ![POIv2](images/mapsforge_poi_v2.png =36x) Cartograph POIv2{_sz(sizes, 'poiv2')}",
         f"  > [[{am}]]({base}/{mf_pfx}_v2.poi.zip)",
-        f"* ![LOCUS_POI](images/Android.png =36x) Locus POI{_sz(sizes, 'locus_poi')}",
+        f"* ![Locus Map](images/Locus.jpeg =36x) Locus POI{_sz(sizes, 'locus_poi')}",
         f"  > [[{am}]]({base}/{mf_pfx}.db.zip)",
         "",
-        f"### {ui['sub_style']}",
+        f"### ![Style](images/mapsforge_style.png =36x) {ui['sub_style']} {{.wide}}",
         "",
-        f"* ![Style](images/Android.png =36x) {ui['apps_combo']} Style{style_sz}",
-        f"  > [[{am}]]({base}/{styles['hs']})",
-        f"* ![Style](images/Android.png =36x) Locus Style{style_sz}",
-        f"  > [[{am}]]({base}/{styles['locus']})",
-        f"* ![Android](images/Android.png =36x)![iOS](images/macOS.png =36x) Cartograph Maps Style{style_sz}",
-        f"  > [[{am}]]({base}/{styles['hs']})",
+        *(
+            row
+            for t in _THEMES
+            for row in (
+                f"* {ui['theme_groups'][t]}",
+                f"  * ![Style](images/mapsforge_style_{t}.png =36x) {ui['apps_combo']} / Cartograph{style_sz}",
+                f"    > [[{am}]]({base}/{styles[t]})",
+                f"  * ![Locus Map](images/Locus.jpeg =36x) Locus Map{style_sz}",
+                f"    > [[{am}]]({base}/{styles['locus'][t]})",
+            )
+        ),
         "",
-        f"### {ui['sub_overlay']}",
+        f"### ![Overlay](images/mapsforge_overlay.png =36x) {ui['sub_overlay']} {{.wide}}",
         "",
-        f"* {ui['overlay_bn']}{style_sz}",
-        f"  > [[{am}]]({base}/{styles['bn']})",
-        f"* {ui['overlay_dn']}{style_sz}",
-        f"  > [[{am}]]({base}/{styles['dn']})",
-        f"* {ui['overlay_tn']}{style_sz}",
+        f"* ![TN](images/overlay_tn.png =36x) {ui['overlay_tn']}{style_sz}",
         f"  > [[{am}]]({base}/{styles['tn']})",
-        f"* {ui['overlay_extra']}{style_sz}",
+        f"* ![DN](images/overlay_dn.png =36x) {ui['overlay_dn']}{style_sz}",
+        f"  > [[{am}]]({base}/{styles['dn']})",
+        f"* ![BN](images/overlay_bn.png =36x) {ui['overlay_bn']}{style_sz}",
+        f"  > [[{am}]]({base}/{styles['bn']})",
+        f"* ![EXTRA](images/overlay_extra.png =36x) {ui['overlay_extra']}{style_sz}",
         f"  > [[{am}]]({base}/{styles['extra']})",
     ]
     parts.append("\n".join(manual_lines))
@@ -741,31 +813,18 @@ def build_region_markdown(
             "",
             f"* {ui['pmtiles_intro_title']}",
             f"  > {pmtiles_intro}",
-            f"* {ui['pmtiles_vec']} ({mf_pfx}.pmtiles)",
+            f"* ![Map](images/pmtiles_map.png =36x) {ui['pmtiles_vec']} ({mf_pfx}.pmtiles)",
             f"  > [[{am}]]({base}/{mf_pfx}.pmtiles)",
-            f"* {ui['pmtiles_style']}",
+            f"* ![Style](images/pmtiles_style.png =36x) {ui['pmtiles_style']}",
             f"  > [[{am}]]({base}/{styles['pmtiles']})",
         ]
         if has_dem_pmtiles:
             dem_pmtiles = f"{region.lower()}_dem.pmtiles"
             pmtiles_lines += [
-                f"* {ui['pmtiles_dem']} ({dem_pmtiles})",
+                f"* ![DEM](images/pmtiles_dem.png =36x) {ui['pmtiles_dem']} ({dem_pmtiles})",
                 f"  > [[{am}]]({base}/{dem_pmtiles})",
             ]
         parts.append("\n".join(pmtiles_lines))
-
-    # --- Map Coverage & Region/City Guide ---
-    guide_heading = ui["sec_guide_city"] if guide_kind == "city" else ui["sec_guide_region"]
-    guide_parts = [
-        f"## {guide_heading}",
-        f"* {ui['lat_label']}: {lat}\n* {ui['lon_label']}: {lon}",
-    ]
-    if ai_notice:
-        guide_parts.append(ui["ai_notice"])
-    guide_clean = guide_md.strip()
-    if guide_clean:
-        guide_parts.append(guide_clean)
-    parts.append("\n\n".join(guide_parts))
 
     # --- Related Resources & Mirrors ---
     parts.append(

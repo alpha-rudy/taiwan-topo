@@ -87,8 +87,8 @@ DEM_PMTILES := $(BUILD_DIR)/dem/$(REGION_LOWER)_dem.pmtiles
 GTS_ALL := $(BUILD_DIR)/$(NAME_MAPSFORGE)
 # the CartoType packages, made together by carto_all
 CARTO_PKGS := $(foreach p,map style dem upgrade all,$(BUILD_DIR)/$(NAME_CARTO)_$p.cpkg)
-# The Ranger theme for Cartograph, where the region has a ranger_style.json
-CARTO_RANGER_STYLE := $(if $(wildcard $(ROOT_DIR)/auto-install/carto/$(REGION)/ranger_style.json),$(BUILD_DIR)/$(NAME_CARTO)_ranger_style.cpkg)
+# The Paper and Ranger themes for Cartograph, where the region has a <theme>_style.json
+CARTO_THEME_PKGS := $(foreach t,paper ranger,$(if $(wildcard $(ROOT_DIR)/auto-install/carto/$(REGION)/$t_style.json),$(BUILD_DIR)/$(NAME_CARTO)_$t_style.cpkg))
 LOCUS_MAP := $(BUILD_DIR)/$(NAME_MAPSFORGE)_locus
 
 # 3600 MiB node bitmap (~30.2e9 bits) covers the whole OSM node id space (~14.2e9),

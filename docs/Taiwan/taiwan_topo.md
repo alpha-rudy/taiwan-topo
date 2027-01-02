@@ -11,62 +11,71 @@
 
 * 新手選版指南
   > 若您正用手機瀏覽，也可直接前往手機離線 APP 專用頁：https://rudymap.tw/app <br />
-  > 首次安裝建議直接選擇「三合一」（含離線地圖、風格主題與高程檔）；日後更新圖資只需更新「離線地圖／更新」即可。傳統版（10m 等高線）地形細節較豐富，推薦優先使用；手機空間有限再選輕量版（20m 等高線）。
-
-### ![山林日誌](images/hj.png =36x) 山林日誌（iOS）
-
-* 請於 APP 內直接安裝地圖
-  > 安裝示範影片：https://youtu.be/HP6BXKdBUvg
-
-### ![蛙弟](images/wadi.png =36x) 蛙弟（iOS / Android）
-
-* 點選下列連結啟動安裝，或於 APP 內直接下載
-  > 安裝示範影片：https://youtu.be/g8b15RPZ7nA
-* 傳統版（10m 等高線，細緻推薦）
-  * 三合一
-    > [[自動分流]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.zip)
-  * 離線地圖
-    > [[自動分流]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-  * 風格主題
-    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-  * 風格主題（巡山員）
-    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-  * 高程檔
-    > [[自動分流]](wadi-hgt://rudymap.tw/v1/hgtmix.zip)
-* 輕量版（20m 等高線，省空間）
-  * 三合一
-    > [[自動分流]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.zip)
-  * 離線地圖
-    > [[自動分流]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.map.zip)
-  * 風格主題
-    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite_style.zip)
-  * 高程檔
-    > [[自動分流]](wadi-hgt://rudymap.tw/v1/hgt90.zip)
+  > 首次安裝建議直接選擇「三合一」（含離線地圖、主題樣式與高程檔）；日後更新圖資只需更新「離線地圖／更新」即可。傳統版（10m 等高線）地形細節較豐富，推薦優先使用；手機空間有限再選輕量版（20m 等高線）。
 
 ### ![綠野遊蹤](images/GTS.png =36x) 綠野遊蹤（Android）
 
 * 安裝時，點選下方連結即可
   > 安裝示範影片：https://youtu.be/JsvP61CErYY
 * 傳統版（10m 等高線，細緻推薦）
-  * 三合一
+  * ![All](images/GTS.png =36x) 三合一
     > [[自動分流]](gts-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.zip)
-  * 離線地圖
+  * ![Map](images/GTS_map.png =36x) 離線地圖
     > [[自動分流]](gts-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-  * 風格主題
+  * ![Style](images/GTS_style_hs.png =36x) 主題樣式（彩色）
     > [[自動分流]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-  * 風格主題（巡山員）
+  * ![Style](images/GTS_style_paper.png =36x) 主題樣式（紙本）
+    > [[自動分流]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+  * ![Style](images/GTS_style_ranger.png =36x) 主題樣式（巡山員）
     > [[自動分流]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-  * 高程檔
+  * ![DEM](images/GTS_dem.png =36x) 高程檔
     > [[自動分流]](gts-hgt://rudymap.tw/v1/hgtmix.zip)
 * 輕量版（20m 等高線，省空間）
-  * 三合一
+  * ![All](images/GTS.png =36x) 三合一
     > [[自動分流]](gts-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.zip)
-  * 離線地圖
+  * ![Map](images/GTS_map.png =36x) 離線地圖
     > [[自動分流]](gts-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.map.zip)
-  * 風格主題
+  * ![Style](images/GTS_style_hs.png =36x) 主題樣式
     > [[自動分流]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite_style.zip)
-  * 高程檔
+  * ![DEM](images/GTS_dem.png =36x) 高程檔
     > [[自動分流]](gts-hgt://rudymap.tw/v1/hgt90.zip)
+
+### ![蛙弟](images/wadi.png =36x) 蛙弟（Android）
+
+* 點選下列連結啟動安裝，或於 APP 內直接下載
+  > 安裝示範影片：https://youtu.be/g8b15RPZ7nA
+* 傳統版（10m 等高線，細緻推薦）
+  * ![All](images/wadi.png =36x) 三合一
+    > [[自動分流]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.zip)
+  * ![Map](images/wadi_map.png =36x) 離線地圖
+    > [[自動分流]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
+  * ![Style](images/wadi_style_hs.png =36x) 主題樣式（彩色）
+    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * ![Style](images/wadi_style_paper.png =36x) 主題樣式（紙本）
+    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+  * ![Style](images/wadi_style_ranger.png =36x) 主題樣式（巡山員）
+    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
+  * ![DEM](images/wadi_dem.png =36x) 高程檔
+    > [[自動分流]](wadi-hgt://rudymap.tw/v1/hgtmix.zip)
+* 輕量版（20m 等高線，省空間）
+  * ![All](images/wadi.png =36x) 三合一
+    > [[自動分流]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.zip)
+  * ![Map](images/wadi_map.png =36x) 離線地圖
+    > [[自動分流]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.map.zip)
+  * ![Style](images/wadi_style_hs.png =36x) 主題樣式
+    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite_style.zip)
+  * ![DEM](images/wadi_dem.png =36x) 高程檔
+    > [[自動分流]](wadi-hgt://rudymap.tw/v1/hgt90.zip)
+
+### ![山林日誌](images/hj.png =36x) 山林日誌（iOS）
+
+* 請於 APP 內直接安裝地圖
+  > 安裝示範影片：https://youtu.be/HP6BXKdBUvg
+* ![Map](images/hj_map.png =36x) 主地圖，請貼網址: https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip
+* ![Style](images/hj_style_hs.png =36x) 主題樣式（彩色），請貼網址: https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip
+* ![Style](images/hj_style_paper.png =36x) 主題樣式（紙本），請貼網址: https://rudymap.tw/v1/MOI_OSM_twmap_style.zip
+* ![Style](images/hj_style_ranger.png =36x) 主題樣式（巡山員），請貼網址: https://rudymap.tw/v1/MOI_OSM_ranger_style.zip
+* ![DEM](images/hj_dem.png =36x) 地形渲染，請貼網址: https://rudymap.tw/v1/hgtmix.zip
 
 ### ![OruxMaps](images/OruxMaps.jpeg =36x) OruxMaps 歐魯妹（Android）
 
@@ -75,9 +84,11 @@
   > 舊版安卓 (10 以下) 示範影片：https://youtu.be/GbBaePfk4cE
 * ![Map](images/OruxMaps_map.jpeg =36x) Map
   > [[自動分流]](orux-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![Style](images/OruxMaps_style.jpeg =36x) Style
+* ![Style](images/OruxMaps_style_hs.png =36x) 主題樣式（彩色）
   > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-* ![Style](images/OruxMaps_style.jpeg =36x) Style（巡山員）
+* ![Style](images/OruxMaps_style_paper.png =36x) 主題樣式（紙本）
+  > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+* ![Style](images/OruxMaps_style_ranger.png =36x) 主題樣式（巡山員）
   > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
 * ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2026（點選下載後手動安裝）
   > [[自動分流]](https://rudymap.tw/v1/hgtmix.zip)
@@ -95,9 +106,11 @@
 * 分開安裝
   * ![Map](images/Locus_map.jpeg =36x) Map
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_map-cedric.xml)
-  * ![Style](images/Locus_style.jpeg =36x) Style
+  * ![Style](images/Locus_style_hs.png =36x) 主題樣式（彩色）
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_style-cedric.xml)
-  * ![Style](images/Locus_style.jpeg =36x) Style（巡山員）
+  * ![Style](images/Locus_style_paper.png =36x) 主題樣式（紙本）
+    > [[自動分流]](locus-actions://https/rudymap.tw/locus_paper_style-cedric.xml)
+  * ![Style](images/Locus_style_ranger.png =36x) 主題樣式（巡山員）
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_ranger_style-cedric.xml)
   * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2026
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_dem-cedric.xml)
@@ -115,9 +128,11 @@
 * 分開安裝
   * ![Map](images/Cartograph_map.png =36x) Map
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_map.cpkg)
-  * ![Style](images/Cartograph_style.png =36x) Style
+  * ![Style](images/Cartograph_style_hs.png =36x) 主題樣式（彩色）
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_style.cpkg)
-  * ![Style](images/Cartograph_style.png =36x) Style（巡山員）
+  * ![Style](images/Cartograph_style_paper.png =36x) 主題樣式（紙本）
+    > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_paper_style.cpkg)
+  * ![Style](images/Cartograph_style_ranger.png =36x) 主題樣式（巡山員）
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_ranger_style.cpkg)
   * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2026
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_dem.cpkg)
@@ -130,24 +145,6 @@
   > * **檔案格式**：`.img.zip` 供 Garmin 手持機／手錶直接解壓放進裝置；`.exe` 供 Windows BaseCamp 安裝；`.gmap.zip` 供 macOS BaseCamp 安裝。
   > * Windows 安裝示範：https://www.facebook.com/groups/taiwan.topo/permalink/726308367524779
   > * macOS 安裝示範：https://www.facebook.com/groups/taiwan.topo/permalink/726303937525222
-
-### MOI.OSM.bw / bw3D（小螢幕手持機／手錶）
-
-* ![Map](images/Garmin_small.jpeg =36x) bw（2D，手持機 / 手錶）
-  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw.img.zip)
-* ![Map](images/Garmin_small.jpeg =36x) bw3D（含 3D 高程，手持機 / 手錶）
-  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw3D.img.zip)
-
-### MOI.OSM.odc / odc3D（大螢幕手持機）
-
-* ![Map](images/Garmin_large.jpeg =36x) odc（2D，手持機）
-  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc.img.zip)
-* ![Map](images/Garmin_large.jpeg =36x) odc3D（含 3D 高程，手持機）
-  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc3D.img.zip)
-* ![Map](images/Windows.png =36x) odc3D（Windows BaseCamp）
-  > [[自動分流]](https://rudymap.tw/v1/Install_MOI_Taiwan_TOPO_odc3D.exe)
-* ![Map](images/macOS.png =36x) odc3D（macOS BaseCamp）
-  > [[自動分流]](https://rudymap.tw/v1/Taiwan_moi_zh_odc3D.gmap.zip)
 
 ### MOI.OSM.camp / camp3D（PC / Mac BaseCamp 規劃用）
 
@@ -163,6 +160,24 @@
     > [[自動分流]](https://rudymap.tw/v1/Install_MOI_Taiwan_TOPO_camp3D.exe)
   * ![Map](images/macOS.png =36x) camp3D（macOS BaseCamp）
     > [[自動分流]](https://rudymap.tw/v1/Taiwan_moi_zh_camp3D.gmap.zip)
+
+### MOI.OSM.odc / odc3D（大螢幕手持機）
+
+* ![Map](images/Garmin_large.jpeg =36x) odc（2D，手持機）
+  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc.img.zip)
+* ![Map](images/Garmin_large.jpeg =36x) odc3D（含 3D 高程，手持機）
+  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc3D.img.zip)
+* ![Map](images/Windows.png =36x) odc3D（Windows BaseCamp）
+  > [[自動分流]](https://rudymap.tw/v1/Install_MOI_Taiwan_TOPO_odc3D.exe)
+* ![Map](images/macOS.png =36x) odc3D（macOS BaseCamp）
+  > [[自動分流]](https://rudymap.tw/v1/Taiwan_moi_zh_odc3D.gmap.zip)
+
+### MOI.OSM.bw / bw3D（小螢幕手持機／手錶）
+
+* ![Map](images/Garmin_small.jpeg =36x) bw（2D，手持機 / 手錶）
+  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw.img.zip)
+* ![Map](images/Garmin_small.jpeg =36x) bw3D（含 3D 高程，手持機 / 手錶）
+  > [[自動分流]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw3D.img.zip)
 
 ### Garmin English Maps - Taiwan TOPO
 
@@ -180,78 +195,78 @@
   > * 手動安裝給 OruxMaps：https://www.facebook.com/groups/taiwan.topo/permalink/702707949884821
   > * 手動安裝給 Locus Map：https://www.facebook.com/groups/taiwan.topo/permalink/703483796473903
 
-### 主地圖與高程檔 (Map & DEM)
+### ![Map](images/mapsforge_map.png =36x) 地圖與高程 (DEM)
 
-* ![Map](images/Android.png =36x) ![iOS](images/macOS.png =36x) 台灣離線地圖 Map
+* ![Map](images/mapsforge_map.png =36x) Mapsforge Map（所有 App 通用）
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![DEM](images/Android.png =36x)![iOS](images/macOS.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，推薦）
+* ![DEM](images/mapsforge_dem.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，推薦）
   > [[自動分流]](https://rudymap.tw/v1/hgtmix.zip)
-* ![DEM](images/Android.png =36x)![iOS](images/macOS.png =36x) DEM 90m, v2026（全區 90m，檔案最小）
+* ![DEM](images/mapsforge_dem90.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
   > [[自動分流]](https://rudymap.tw/v1/hgt90.zip)
 
-### 離線搜尋地標 (POI)
+### ![POI](images/mapsforge_poi.png =36x) 興趣點 (POI)
 
-* ![POIv3](images/Android.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 POIv3
+* ![POIv3](images/mapsforge_poi_v3.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 POIv3
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.poi.zip)
-* ![POIv2](images/Android.png =36x) Cartograph POIv2
+* ![POIv2](images/mapsforge_poi_v2.png =36x) Cartograph POIv2
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_v2.poi.zip)
-* ![LOCUS_POI](images/Android.png =36x) Locus Map POI
+* ![Locus Map](images/Locus.jpeg =36x) Locus Map POI
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.db.zip)
 
-### 標準風格主題 (Style)
+### ![Style](images/mapsforge_style.png =36x) 主題樣式 {.wide}
 
-* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph Style
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-* ![Style](images/Android.png =36x) Locus Map Style
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
-* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) TWMAP Style（紙本地圖風格）
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
-* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) 巡山員 Style（巡山員地圖風格）
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-* ![Style](images/Android.png =36x) 巡山員 Style（Locus Map 用）
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_ranger_locus_style.zip)
+* 彩色 (Color)
+  * ![Style](images/mapsforge_style_hs.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph
+    > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * ![Locus Map](images/Locus.jpeg =36x) Locus Map
+    > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
+* 紙本 (Paper)
+  * ![Style](images/mapsforge_style_paper.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph
+    > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+  * ![Locus Map](images/Locus.jpeg =36x) Locus Map
+    > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_twmap_locus_style.zip)
+* 巡山員 (Ranger)
+  * ![Style](images/mapsforge_style_ranger.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph
+    > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
+  * ![Locus Map](images/Locus.jpeg =36x) Locus Map
+    > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_ranger_locus_style.zip)
 
-### 疊圖專用風格 (Overlay Styles)
+### ![Overlay](images/mapsforge_overlay.png =36x) 疊圖樣式 {.wide}
 
-* BN Style，給深色地圖疊圖（例：衛星地圖）
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_bn_style.zip)
-* DN Style，給淡色地圖疊圖（例：通用電子地圖）
-  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_dn_style.zip)
-* TN Style，給高度圖疊圖（例：Relief Map）
+* ![TN](images/overlay_tn.png =36x) TN Style，給高度圖疊圖（例：Relief Map）
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_tn_style.zip)
-* Extra Style，給 Cartograph Extra 圖層疊圖
+* ![DN](images/overlay_dn.png =36x) DN Style，給淡色地圖疊圖（例：通用電子地圖）
+  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_dn_style.zip)
+* ![BN](images/overlay_bn.png =36x) BN Style，給深色地圖疊圖（例：衛星地圖）
+  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_bn_style.zip)
+* ![EXTRA](images/overlay_extra.png =36x) EXTRA Style，給 Cartograph EXTRA 圖層疊圖
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_extra_style.zip)
 
 
 ## PMTiles 向量圖磚
 
 * 適用支援 MapLibre / PMTiles 的離線地圖 App 與網頁檢視器
-  > 每週隨正式版同步產出向量圖磚、風格檔（含原版與紙本風格）與 Terrarium 高程圖磚。
-* 台灣向量圖磚 (MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
+  > 每週隨正式版同步產出向量圖磚、樣式檔（含原版與紙本樣式）與 Terrarium 高程圖磚。
+* ![Map](images/pmtiles_map.png =36x) 台灣向量圖磚 (MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
-* PMTiles 風格主題包（含 style.json、paper.json、圖示與字型）
+* ![Style](images/pmtiles_style.png =36x) PMTiles 主題樣式包（含 style.json、paper.json、圖示與字型）
   > [[自動分流]](https://rudymap.tw/v1/rudymap_pmtiles_style.zip)
-* 台灣 DEM 高程圖磚 (taiwan_dem.pmtiles)
+* ![Map](images/pmtiles_dem.png =36x) 台灣 DEM 高程圖磚 (taiwan_dem.pmtiles)
   > [[自動分流]](https://rudymap.tw/v1/taiwan_dem.pmtiles)
 
 
 ## Extra 離線圖層專區
 
-### 圖資下載
+### 圖資下載 {.wide}
 
-* Happyman.map: https://map.happyman.idv.tw/~mountain/gpx_map/
+* ![Map](images/extra_happyman.png =36x) Happyman.map: 專業登山 v2026.12.22 https://map.happyman.idv.tw/~mountain/gpx_map/
   > 所有地圖產生器所蒐集之行跡檔，以離線圖資產出
-* Markchoo.map: 馬克褚的大小百岳合輯 V2 (2023.06.23)，[版本解說](https://www.markchoo.com.tw/doc/762)
+* ![Map](images/extra_markchoo.png =36x) Markchoo.map: 馬克褚的大小百岳合輯 V2 (2023.06.23)，[版本解說](https://www.markchoo.com.tw/doc/762)
   > [[自動分流]](https://rudymap.tw/v1/extra/Markchoo.map.zip)
-* Compartment.map: 林業保育署林班地 v2022.04.17
+* ![Map](images/extra_compartment.png =36x) Compartment.map: 林業保育署林班地 v2022.04.17
   > [[自動分流]](https://rudymap.tw/v1/extra/Compartment.map.zip)
-* NPA_Taiwan_ADShelter.map: 台灣防空避難離線地圖 v2025.06.27
+* ![Map](images/extra_adshelter.png =36x) NPA_Taiwan_ADShelter.map: 台灣防空避難離線地圖 v2026.12.30
   > [[自動分流]](https://rudymap.tw/extra/NPA_Taiwan_ADShelter.map.zip)
-
-### Extra 圖層專用 Style
-
-* ![Style](images/Cartograph_style.png =36x) Extra Style（僅 Cartograph 需要；OruxMaps 與 Locus 可直接使用原來的 Style）
-  > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_extra_style.zip)
 
 
 ## 其他國外山區 (不固定發行)

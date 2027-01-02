@@ -1,7 +1,7 @@
 # 魯地圖 (MOI.OSM Taiwan TOPO) 自動圖例設定檔
 #
 # 所有圖示外觀（顏色、線寬、虛線、紋理、SVG、縮放層級、圖層開關）
-# 皆由 tools/build_legend.py 直接從 styles/mapsforge_style/MOI_OSM.xml 自動抽取與繪製。
+# 皆由 tools/build_legend.py 直接從 styles/mapsforge_color/MOI_OSM.xml 自動抽取與繪製。
 #
 # 常用欄位說明（[[items]]）：
 # - compact (bool，預設 false)

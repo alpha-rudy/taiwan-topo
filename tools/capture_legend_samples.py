@@ -1126,9 +1126,9 @@ def _default_capture_zoom(item: dict[str, Any]) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Capture verified real Taiwan map example thumbnails for legend.")
     parser.add_argument("--catalog", type=Path, default=Path("docs/legend/catalog.toml"))
-    parser.add_argument("--theme", type=Path, default=Path("styles/mapsforge_style/MOI_OSM.xml"))
+    parser.add_argument("--theme", type=Path, default=Path("styles/mapsforge_color/MOI_OSM.xml"))
     parser.add_argument("--style", type=Path, default=Path("styles/pmtiles_style/style.json"))
-    parser.add_argument("--res-dir", type=Path, default=Path("styles/mapsforge_style/moiosm_res"))
+    parser.add_argument("--res-dir", type=Path, default=Path("styles/mapsforge_color/moiosm_res"))
     parser.add_argument("--out-dir", type=Path, default=Path("download/legend_samples"))
     parser.add_argument("--pmtiles", type=Path, default=None, help="Local PMTiles file path")
     parser.add_argument("--dem", type=Path, default=None, help="Local DEM PMTiles file path")

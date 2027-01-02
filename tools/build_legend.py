@@ -3,8 +3,8 @@
 
 All visual swatches (lines, areas/patterns, point icons, circles, labels),
 searchable color buckets, line/fill shapes, zoom ranges, and overlay layer
-requirements are extracted directly from styles/mapsforge_style/MOI_OSM.xml
-and styles/mapsforge_style/moiosm_res/ so the legend stays in sync with the map.
+requirements are extracted directly from styles/mapsforge_color/MOI_OSM.xml
+and styles/mapsforge_color/moiosm_res/ so the legend stays in sync with the map.
 """
 
 from __future__ import annotations
@@ -2979,8 +2979,8 @@ def print_html_to_pdf(html_path: Path, pdf_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build RudyMap legend web page and PDFs from MOI_OSM.xml.")
     parser.add_argument("--catalog", type=Path, default=Path("docs/legend/catalog.toml"))
-    parser.add_argument("--theme", type=Path, default=Path("styles/mapsforge_style/MOI_OSM.xml"))
-    parser.add_argument("--res-dir", type=Path, default=Path("styles/mapsforge_style/moiosm_res"))
+    parser.add_argument("--theme", type=Path, default=Path("styles/mapsforge_color/MOI_OSM.xml"))
+    parser.add_argument("--res-dir", type=Path, default=Path("styles/mapsforge_color/moiosm_res"))
     parser.add_argument("--templates-dir", type=Path, default=Path("docs/legend"))
     parser.add_argument("--samples-dir", type=Path, default=Path("download/legend_samples"))
     parser.add_argument(

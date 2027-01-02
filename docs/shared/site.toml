@@ -24,13 +24,23 @@ manual_locus = "https://www.facebook.com/groups/taiwan.topo/permalink/7034837964
 
 [styles]
 hs = "MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip"
-locus = "MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip"
-locus_xml = "locus_style-cedric.xml"
+paper = "MOI_OSM_twmap_style.zip"
+ranger = "MOI_OSM_ranger_style.zip"
 bn = "MOI_OSM_bn_style.zip"
 dn = "MOI_OSM_dn_style.zip"
 tn = "MOI_OSM_tn_style.zip"
 extra = "MOI_OSM_extra_style.zip"
 pmtiles = "rudymap_pmtiles_style.zip"
+
+[styles.locus]
+hs = "MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip"
+paper = "MOI_OSM_twmap_locus_style.zip"
+ranger = "MOI_OSM_ranger_locus_style.zip"
+
+[styles.locus_xml]
+hs = "locus_style-cedric.xml"
+paper = "locus_paper_style-cedric.xml"
+ranger = "locus_ranger_style-cedric.xml"
 
 [load_balancer]
 name_zh = "魯地圖分流器 (Cedric Shih) — 一般使用點選本頁「自動分流」按鈕即可自動導向可用鏡像站"

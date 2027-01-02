@@ -9,59 +9,51 @@
 
 ## ![Android](./images/Android.png =36x)![iOS](./images/macOS.png =36x) 手機離線地圖 (Mapsforge)
 
-### ![Android](./images/Android.png =36x) Android
+### ![Map](./images/mapsforge_map.png =36x) 地圖與高程 (DEM)
 
-* ![Map](./images/Android.png =36x) Mapsforge Map
+* ![Map](./images/mapsforge_map.png =36x) Mapsforge Map（所有 App 通用）
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![POI](./images/Android.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 POIv3
+* ![DEM](./images/mapsforge_dem.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，適當大小）
+  > [[下載]](./hgtmix.zip)
+* ![DEM](./images/mapsforge_dem90.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
+  > [[下載]](./hgt90.zip)
+
+### ![POI](./images/mapsforge_poi.png =36x) 興趣點 (POI)
+
+* ![POIv3](./images/mapsforge_poi_v3.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 POIv3
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy.poi.zip)
-* ![POI](./images/Android.png =36x) Cartograph POIv2
+* ![POIv2](./images/mapsforge_poi_v2.png =36x) Cartograph POIv2
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_v2.poi.zip)
-* ![POI](./images/Android.png =36x) Locus POI
+* ![Locus Map](./images/Locus.jpeg =36x) Locus Map POI
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy.db.zip)
-* ![Style](./images/Android.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / Cartograph Style
-  > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-* ![Style](./images/Android.png =36x) Locus Map Style
-  > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
-* ![Style](./images/Android.png =36x) TWMAP Style
-  > [[下載]](./MOI_OSM_twmap_style.zip)
-* ![Style](./images/Android.png =36x) 巡山員 Style
-  > [[下載]](./MOI_OSM_ranger_style.zip)
-* ![Style](./images/Android.png =36x) 巡山員 Style（Locus Map 用）
-  > [[下載]](./MOI_OSM_ranger_locus_style.zip)
-* ![DEM](./images/Android.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，適當大小）
-  > [[下載]](./hgtmix.zip)
-* ![DEM](./images/Android.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
-  > [[下載]](./hgt90.zip)
 
-### ![Apple](./images/macOS.png =36x) Apple (iOS)
+### ![Style](./images/mapsforge_style.png =36x) 主題樣式 {.wide}
 
-* ![Map](./images/macOS.png =36x) Mapsforge Map
-  > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![POI](./images/macOS.png =36x) 山林日誌 POIv3
-  > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy.poi.zip)
-* ![POI](./images/macOS.png =36x) Cartograph POIv2
-  > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_v2.poi.zip)
-* ![Style](./images/macOS.png =36x) Cartograph / 山林日誌 Style
-  > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-* ![Style](./images/macOS.png =36x) TWMAP Style
-  > [[下載]](./MOI_OSM_twmap_style.zip)
-* ![Style](./images/macOS.png =36x) 巡山員 Style
-  > [[下載]](./MOI_OSM_ranger_style.zip)
-* ![DEM](./images/macOS.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，適當大小）
-  > [[下載]](./hgtmix.zip)
-* ![DEM](./images/macOS.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
-  > [[下載]](./hgt90.zip)
+* 彩色 (Color)
+  * ![Style](./images/mapsforge_style_hs.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph
+    > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * ![Locus Map](./images/Locus.jpeg =36x) Locus Map
+    > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
+* 紙本 (Paper)
+  * ![Style](./images/mapsforge_style_paper.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph
+    > [[下載]](./MOI_OSM_twmap_style.zip)
+  * ![Locus Map](./images/Locus.jpeg =36x) Locus Map
+    > [[下載]](./MOI_OSM_twmap_locus_style.zip)
+* 巡山員 (Ranger)
+  * ![Style](./images/mapsforge_style_ranger.png =36x) OruxMaps / 綠野遊蹤 / 蛙弟 / 山林日誌 / Cartograph
+    > [[下載]](./MOI_OSM_ranger_style.zip)
+  * ![Locus Map](./images/Locus.jpeg =36x) Locus Map
+    > [[下載]](./MOI_OSM_ranger_locus_style.zip)
 
-### 疊圖專用風格 (Overlay Styles)
+### ![Overlay](./images/mapsforge_overlay.png =36x) 疊圖樣式 {.wide}
 
-* BN Style，給深色地圖疊圖（例：衛星地圖）
-  > [[下載]](./MOI_OSM_bn_style.zip)
-* DN Style，給淡色地圖疊圖（例：通用電子地圖）
-  > [[下載]](./MOI_OSM_dn_style.zip)
-* TN Style，給高度圖疊圖（例：Relief Map）
+* ![TN](./images/overlay_tn.png =36x) TN Style，給高度圖疊圖（例：Relief Map）
   > [[下載]](./MOI_OSM_tn_style.zip)
-* EXTRA Style，給 Cartograph EXTRA 圖層疊圖，手動安裝
+* ![DN](./images/overlay_dn.png =36x) DN Style，給淡色地圖疊圖（例：通用電子地圖）
+  > [[下載]](./MOI_OSM_dn_style.zip)
+* ![BN](./images/overlay_bn.png =36x) BN Style，給深色地圖疊圖（例：衛星地圖）
+  > [[下載]](./MOI_OSM_bn_style.zip)
+* ![EXTRA](./images/overlay_extra.png =36x) EXTRA Style，給 Cartograph EXTRA 圖層疊圖，手動安裝
   > [[下載]](./MOI_OSM_extra_style.zip)
 
 ## ![GMap](./images/Garmin.png =x36) Garmin 離線地圖

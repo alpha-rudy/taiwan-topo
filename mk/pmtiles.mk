@@ -17,7 +17,7 @@ GLYPHS := $(GLYPHS_DIR)/.unpacked-regular-bold-italic
 PMTILES_STYLE := $(ROOT_DIR)/styles/pmtiles_style/style.json
 SPRITE_DIR := $(BUILD_DIR)/sprite
 SPRITE := $(SPRITE_DIR)/sprite.json
-# The paper style (styles/twmap_style) drawn on the same tiles: paper.json is
+# The paper style (styles/mapsforge_paper) drawn on the same tiles: paper.json is
 # derived from style.json by tools/pmtiles-style-variant.py (make paper_style)
 # and committed; its icons are the paper theme's own (make sprite_paper).
 PMTILES_PAPER_STYLE := $(ROOT_DIR)/styles/pmtiles_style/paper.json
@@ -115,9 +115,9 @@ $(GLYPHS_ZIP):
 # the .pmtiles (see tools/pmtiles-sprite.py).
 .PHONY: sprite
 sprite: $(SPRITE)
-$(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_style/moiosm_res/*)
+$(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_color/moiosm_res/*)
 	$(LOG_STEP)
-	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_STYLE) $(ROOT_DIR)/styles/mapsforge_style/moiosm_res $(SPRITE_DIR)
+	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_STYLE) $(ROOT_DIR)/styles/mapsforge_color/moiosm_res $(SPRITE_DIR)
 
 # The legend as data for apps (tools/build_legend.py --json-dir): legend.json
 # and a swatch per item, legend/<id>.svg, the picture the web legend shows. It
@@ -131,15 +131,15 @@ $(SPRITE): $(PMTILES_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_style/moiosm
 LEGEND_JSON_DIR := $(BUILD_DIR)/legend_json
 LEGEND_JSON := $(LEGEND_JSON_DIR)/legend.json
 LEGEND_JSON_FILES := $(LEGEND_JSON) $(LEGEND_JSON_DIR)/legend
-$(LEGEND_JSON): $(ROOT_DIR)/docs/legend/catalog.toml $(call style_files,styles/mapsforge_style) \
+$(LEGEND_JSON): $(ROOT_DIR)/docs/legend/catalog.toml $(call style_files,styles/mapsforge_color) \
 		$(PMTILES_STYLE) $(PMTILES_PROCESS) \
 		$(TAG_MAPPING) $(TOOLS_DIR)/build_legend.py $(TOOLS_DIR)/pmtiles_theme.py $(VERSION_STAMP)
 	$(LOG_STEP)
 	mkdir -p $(LEGEND_JSON_DIR)
 	python3 $(TOOLS_DIR)/build_legend.py --no-pdf \
 		--catalog docs/legend/catalog.toml \
-		--theme styles/mapsforge_style/MOI_OSM.xml \
-		--res-dir styles/mapsforge_style/moiosm_res \
+		--theme styles/mapsforge_color/MOI_OSM.xml \
+		--res-dir styles/mapsforge_color/moiosm_res \
 		--templates-dir docs/legend \
 		--samples-dir $(LEGEND_JSON_DIR)/samples \
 		--pmtiles $(LEGEND_JSON_DIR)/none.pmtiles \
@@ -171,13 +171,13 @@ PMTILES_WEB_GLYPH_RANGES := $(ROOT_DIR)/styles/pmtiles_style/web-glyph-ranges.tx
 .PHONY: pmtiles_style_zip
 pmtiles_style_zip: $(PMTILES_STYLE_ZIP)
 $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE_PAPER) $(GLYPHS) \
-		styles/mapsforge_style/License.txt styles/pmtiles_style/glyphs-LICENSE.txt $(PMTILES_STYLE_GLYPH_RANGES) \
+		styles/mapsforge_color/License.txt styles/pmtiles_style/glyphs-LICENSE.txt $(PMTILES_STYLE_GLYPH_RANGES) \
 		$(TOOLS_DIR)/pmtiles-style-pack.py $(VERSION_STAMP) $(PMTILES_SCHEMA_STAMP) $(LEGEND_JSON)
 	$(LOG_STEP)
 	-rm -f $@
 	rm -rf $(BUILD_DIR)/pmtiles_style
 	mkdir -p $(BUILD_DIR)/pmtiles_style
-	cp -a styles/mapsforge_style/License.txt $(SPRITE_DIR) $(SPRITE_PAPER_DIR) $(BUILD_DIR)/pmtiles_style/
+	cp -a styles/mapsforge_color/License.txt $(SPRITE_DIR) $(SPRITE_PAPER_DIR) $(BUILD_DIR)/pmtiles_style/
 	PMTILES_SCHEMA='$(PMTILES_SCHEMA)' python3 $(TOOLS_DIR)/pmtiles-style-pack.py $(BUILD_DIR)/pmtiles_style "$(VERSION)" $(GLYPHS_DIR) \
 		$(PMTILES_STYLE_GLYPH_RANGES) $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE)
 	cp styles/pmtiles_style/glyphs-LICENSE.txt $(BUILD_DIR)/pmtiles_style/glyphs/LICENSE.txt
@@ -194,21 +194,21 @@ $(PMTILES_STYLE_ZIP): $(PMTILES_STYLE) $(PMTILES_PAPER_STYLE) $(SPRITE) $(SPRITE
 paper_style:
 	mkdir -p $(BUILD_DIR)
 	python3 $(TOOLS_DIR)/pmtiles-style-variant.py --mapping $(TAG_MAPPING) \
-		$(ROOT_DIR)/styles/mapsforge_style/MOI_OSM.xml $(PMTILES_STYLE) \
-		$(ROOT_DIR)/styles/mapsforge_style/MOI_OSM.xml $(BUILD_DIR)/style-identity.json
+		$(ROOT_DIR)/styles/mapsforge_color/MOI_OSM.xml $(PMTILES_STYLE) \
+		$(ROOT_DIR)/styles/mapsforge_color/MOI_OSM.xml $(BUILD_DIR)/style-identity.json
 	python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])) != json.load(open(sys.argv[2])))' \
 		$(PMTILES_STYLE) $(BUILD_DIR)/style-identity.json \
 		|| { echo "style.json does not derive back from MOI_OSM.xml unchanged" >&2; exit 1; }
 	python3 $(TOOLS_DIR)/pmtiles-style-variant.py --mapping $(TAG_MAPPING) --hide hillshade \
 		--scale 1 --sprite sprite-paper/sprite \
-		$(ROOT_DIR)/styles/mapsforge_style/MOI_OSM.xml $(PMTILES_STYLE) \
-		$(ROOT_DIR)/styles/twmap_style/MOI_OSM_twmap.xml $(PMTILES_PAPER_STYLE)
+		$(ROOT_DIR)/styles/mapsforge_color/MOI_OSM.xml $(PMTILES_STYLE) \
+		$(ROOT_DIR)/styles/mapsforge_paper/MOI_OSM_twmap.xml $(PMTILES_PAPER_STYLE)
 
 .PHONY: sprite_paper
 sprite_paper: $(SPRITE_PAPER)
-$(SPRITE_PAPER): $(PMTILES_PAPER_STYLE) $(wildcard $(ROOT_DIR)/styles/twmap_style/moiosm_twmap/*)
+$(SPRITE_PAPER): $(PMTILES_PAPER_STYLE) $(wildcard $(ROOT_DIR)/styles/mapsforge_paper/moiosm_twmap/*)
 	$(LOG_STEP)
-	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_PAPER_STYLE) $(ROOT_DIR)/styles/twmap_style/moiosm_twmap $(SPRITE_PAPER_DIR)
+	python3 $(TOOLS_DIR)/pmtiles-sprite.py $(PMTILES_PAPER_STYLE) $(ROOT_DIR)/styles/mapsforge_paper/moiosm_twmap $(SPRITE_PAPER_DIR)
 
 .PHONY: dem
 dem: $(DEM_PMTILES)

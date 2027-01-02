@@ -13,60 +13,69 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > Browsing on a phone? You can also use the dedicated mobile app install page: https://rudymap.tw/app <br />
   > For a first-time setup, pick **All-in-one** (includes offline map, style theme, and elevation DEM). For later updates, you only need to update the map. **Classic** (10m contours) gives richer terrain detail and is recommended; choose **Lite** (20m contours) if storage space is limited.
 
-### ![HikingJournal](images/hj.png =36x) HikingJournal (iOS)
-
-* Install the map directly within the app
-  > Installation demo video: https://youtu.be/HP6BXKdBUvg
-
-### ![Wadi](images/wadi.png =36x) Wadi (iOS / Android)
-
-* Tap a link below to start installation, or download directly within the app
-  > Installation demo video: https://youtu.be/g8b15RPZ7nA
-* Classic version (10m contours, recommended)
-  * All-in-one
-    > [[Auto-mirror]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.zip)
-  * Offline map
-    > [[Auto-mirror]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-  * Style theme
-    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-  * Style theme (Ranger)
-    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-  * Elevation (DEM) file
-    > [[Auto-mirror]](wadi-hgt://rudymap.tw/v1/hgtmix.zip)
-* Lite version (20m contours, smaller size)
-  * All-in-one
-    > [[Auto-mirror]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.zip)
-  * Offline map
-    > [[Auto-mirror]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.map.zip)
-  * Style theme
-    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite_style.zip)
-  * Elevation (DEM) file
-    > [[Auto-mirror]](wadi-hgt://rudymap.tw/v1/hgt90.zip)
-
 ### ![GTS](images/GTS.png =36x) GTS — Green Wild Trails (Android)
 
 * Tap a link below to install
   > Installation demo video: https://youtu.be/JsvP61CErYY
 * Classic version (10m contours, recommended)
-  * All-in-one
+  * ![All](images/GTS.png =36x) All-in-one
     > [[Auto-mirror]](gts-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.zip)
-  * Offline map
+  * ![Map](images/GTS_map.png =36x) Offline map
     > [[Auto-mirror]](gts-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-  * Style theme
+  * ![Style](images/GTS_style_hs.png =36x) Theme style (Color)
     > [[Auto-mirror]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-  * Style theme (Ranger)
+  * ![Style](images/GTS_style_paper.png =36x) Theme style (Paper)
+    > [[Auto-mirror]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+  * ![Style](images/GTS_style_ranger.png =36x) Theme style (Ranger)
     > [[Auto-mirror]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-  * Elevation (DEM) file
+  * ![DEM](images/GTS_dem.png =36x) Elevation (DEM) file
     > [[Auto-mirror]](gts-hgt://rudymap.tw/v1/hgtmix.zip)
 * Lite version (20m contours, smaller size)
-  * All-in-one
+  * ![All](images/GTS.png =36x) All-in-one
     > [[Auto-mirror]](gts-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.zip)
-  * Offline map
+  * ![Map](images/GTS_map.png =36x) Offline map
     > [[Auto-mirror]](gts-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.map.zip)
-  * Style theme
+  * ![Style](images/GTS_style_hs.png =36x) Theme style
     > [[Auto-mirror]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite_style.zip)
-  * Elevation (DEM) file
+  * ![DEM](images/GTS_dem.png =36x) Elevation (DEM) file
     > [[Auto-mirror]](gts-hgt://rudymap.tw/v1/hgt90.zip)
+
+### ![Wadi](images/wadi.png =36x) Wadi (Android)
+
+* Tap a link below to start installation, or download directly within the app
+  > Installation demo video: https://youtu.be/g8b15RPZ7nA
+* Classic version (10m contours, recommended)
+  * ![All](images/wadi.png =36x) All-in-one
+    > [[Auto-mirror]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.zip)
+  * ![Map](images/wadi_map.png =36x) Offline map
+    > [[Auto-mirror]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
+  * ![Style](images/wadi_style_hs.png =36x) Theme style (Color)
+    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * ![Style](images/wadi_style_paper.png =36x) Theme style (Paper)
+    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+  * ![Style](images/wadi_style_ranger.png =36x) Theme style (Ranger)
+    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
+  * ![DEM](images/wadi_dem.png =36x) Elevation (DEM) file
+    > [[Auto-mirror]](wadi-hgt://rudymap.tw/v1/hgtmix.zip)
+* Lite version (20m contours, smaller size)
+  * ![All](images/wadi.png =36x) All-in-one
+    > [[Auto-mirror]](wadi-all://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.zip)
+  * ![Map](images/wadi_map.png =36x) Offline map
+    > [[Auto-mirror]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite.map.zip)
+  * ![Style](images/wadi_style_hs.png =36x) Theme style
+    > [[Auto-mirror]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Lite_style.zip)
+  * ![DEM](images/wadi_dem.png =36x) Elevation (DEM) file
+    > [[Auto-mirror]](wadi-hgt://rudymap.tw/v1/hgt90.zip)
+
+### ![HikingJournal](images/hj.png =36x) HikingJournal (iOS)
+
+* Install the map directly within the app
+  > Installation demo video: https://youtu.be/HP6BXKdBUvg
+* ![Map](images/hj_map.png =36x) Main map, paste this URL: https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip
+* ![Style](images/hj_style_hs.png =36x) Theme style (Color), paste this URL: https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip
+* ![Style](images/hj_style_paper.png =36x) Theme style (Paper), paste this URL: https://rudymap.tw/v1/MOI_OSM_twmap_style.zip
+* ![Style](images/hj_style_ranger.png =36x) Theme style (Ranger), paste this URL: https://rudymap.tw/v1/MOI_OSM_ranger_style.zip
+* ![DEM](images/hj_dem.png =36x) Terrain relief, paste this URL: https://rudymap.tw/v1/hgtmix.zip
 
 ### ![OruxMaps](images/OruxMaps.jpeg =36x) OruxMaps (Android)
 
@@ -75,9 +84,11 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > Legacy Android (10 and earlier) demo video: https://youtu.be/GbBaePfk4cE
 * ![Map](images/OruxMaps_map.jpeg =36x) Map
   > [[Auto-mirror]](orux-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![Style](images/OruxMaps_style.jpeg =36x) Style
+* ![Style](images/OruxMaps_style_hs.png =36x) Theme style (Color)
   > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-* ![Style](images/OruxMaps_style.jpeg =36x) Style (Ranger)
+* ![Style](images/OruxMaps_style_paper.png =36x) Theme style (Paper)
+  > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+* ![Style](images/OruxMaps_style_ranger.png =36x) Theme style (Ranger)
   > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
 * ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2026 (download and install manually)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgtmix.zip)
@@ -95,9 +106,11 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
 * Install separately
   * ![Map](images/Locus_map.jpeg =36x) Map
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_map-cedric.xml)
-  * ![Style](images/Locus_style.jpeg =36x) Style
+  * ![Style](images/Locus_style_hs.png =36x) Theme style (Color)
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_style-cedric.xml)
-  * ![Style](images/Locus_style.jpeg =36x) Style (Ranger)
+  * ![Style](images/Locus_style_paper.png =36x) Theme style (Paper)
+    > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_paper_style-cedric.xml)
+  * ![Style](images/Locus_style_ranger.png =36x) Theme style (Ranger)
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_ranger_style-cedric.xml)
   * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2026
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_dem-cedric.xml)
@@ -115,9 +128,11 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
 * Install separately
   * ![Map](images/Cartograph_map.png =36x) Map
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_map.cpkg)
-  * ![Style](images/Cartograph_style.png =36x) Style
+  * ![Style](images/Cartograph_style_hs.png =36x) Theme style (Color)
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_style.cpkg)
-  * ![Style](images/Cartograph_style.png =36x) Style (Ranger)
+  * ![Style](images/Cartograph_style_paper.png =36x) Theme style (Paper)
+    > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_paper_style.cpkg)
+  * ![Style](images/Cartograph_style_ranger.png =36x) Theme style (Ranger)
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_ranger_style.cpkg)
   * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2026
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_dem.cpkg)
@@ -130,24 +145,6 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > * **Formats**: `.img.zip` for direct install on Garmin handhelds/watches; `.exe` for Windows BaseCamp; `.gmap.zip` for macOS BaseCamp.
   > * Installation demo on Windows: https://www.facebook.com/groups/taiwan.topo/permalink/726308367524779
   > * Installation demo on macOS: https://www.facebook.com/groups/taiwan.topo/permalink/726303937525222
-
-### MOI.OSM.bw / bw3D (smaller screens & watches)
-
-* ![Map](images/Garmin_small.jpeg =36x) bw (2D, handheld / watch)
-  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw.img.zip)
-* ![Map](images/Garmin_small.jpeg =36x) bw3D (3D DEM, handheld / watch)
-  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw3D.img.zip)
-
-### MOI.OSM.odc / odc3D (larger screens)
-
-* ![Map](images/Garmin_large.jpeg =36x) odc (2D, handheld)
-  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc.img.zip)
-* ![Map](images/Garmin_large.jpeg =36x) odc3D (3D DEM, handheld)
-  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc3D.img.zip)
-* ![Map](images/Windows.png =36x) odc3D (Windows BaseCamp)
-  > [[Auto-mirror]](https://rudymap.tw/v1/Install_MOI_Taiwan_TOPO_odc3D.exe)
-* ![Map](images/macOS.png =36x) odc3D (macOS BaseCamp)
-  > [[Auto-mirror]](https://rudymap.tw/v1/Taiwan_moi_zh_odc3D.gmap.zip)
 
 ### MOI.OSM.camp / camp3D (PC / Mac BaseCamp planning)
 
@@ -163,6 +160,24 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](https://rudymap.tw/v1/Install_MOI_Taiwan_TOPO_camp3D.exe)
   * ![Map](images/macOS.png =36x) camp3D (macOS BaseCamp)
     > [[Auto-mirror]](https://rudymap.tw/v1/Taiwan_moi_zh_camp3D.gmap.zip)
+
+### MOI.OSM.odc / odc3D (larger screens)
+
+* ![Map](images/Garmin_large.jpeg =36x) odc (2D, handheld)
+  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc.img.zip)
+* ![Map](images/Garmin_large.jpeg =36x) odc3D (3D DEM, handheld)
+  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_odc3D.img.zip)
+* ![Map](images/Windows.png =36x) odc3D (Windows BaseCamp)
+  > [[Auto-mirror]](https://rudymap.tw/v1/Install_MOI_Taiwan_TOPO_odc3D.exe)
+* ![Map](images/macOS.png =36x) odc3D (macOS BaseCamp)
+  > [[Auto-mirror]](https://rudymap.tw/v1/Taiwan_moi_zh_odc3D.gmap.zip)
+
+### MOI.OSM.bw / bw3D (smaller screens & watches)
+
+* ![Map](images/Garmin_small.jpeg =36x) bw (2D, handheld / watch)
+  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw.img.zip)
+* ![Map](images/Garmin_small.jpeg =36x) bw3D (3D DEM, handheld / watch)
+  > [[Auto-mirror]](https://rudymap.tw/v1/gmapsupp_Taiwan_moi_zh_bw3D.img.zip)
 
 ### Garmin English Maps - Taiwan TOPO
 
@@ -180,46 +195,51 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > * Manual installation guide for OruxMaps: https://www.facebook.com/groups/taiwan.topo/permalink/702707949884821
   > * Manual installation guide for Locus Map: https://www.facebook.com/groups/taiwan.topo/permalink/703483796473903
 
-### Map & Elevation (Map & DEM)
+### ![Map](images/mapsforge_map.png =36x) Map & Elevation (DEM)
 
-* ![Map](images/Android.png =36x) ![iOS](images/macOS.png =36x) Taiwan Offline Map
+* ![Map](images/mapsforge_map.png =36x) Mapsforge Map (for every app)
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![DEM](images/Android.png =36x)![iOS](images/macOS.png =36x) DEM mix, v2026 (30m main island, 90m outlying islands, recommended)
+* ![DEM](images/mapsforge_dem.png =36x) DEM mix, v2026 (30m main island, 90m outlying islands, recommended)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgtmix.zip)
-* ![DEM](images/Android.png =36x)![iOS](images/macOS.png =36x) DEM 90m, v2026 (90m throughout, smallest size)
+* ![DEM](images/mapsforge_dem90.png =36x) DEM 90m, v2026 (90m throughout, smallest size)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgt90.zip)
 
-### Offline Search POI
+### ![POI](images/mapsforge_poi.png =36x) Points of Interest (POI)
 
-* ![POIv3](images/Android.png =36x) OruxMaps / GTS / Wadi / HikingJournal POIv3
+* ![POIv3](images/mapsforge_poi_v3.png =36x) OruxMaps / GTS / Wadi / HikingJournal POIv3
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.poi.zip)
-* ![POIv2](images/Android.png =36x) Cartograph POIv2
+* ![POIv2](images/mapsforge_poi_v2.png =36x) Cartograph POIv2
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_v2.poi.zip)
-* ![LOCUS_POI](images/Android.png =36x) Locus Map POI
+* ![Locus Map](images/Locus.jpeg =36x) Locus Map POI
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.db.zip)
 
-### Standard Style Themes
+### ![Style](images/mapsforge_style.png =36x) Theme Styles {.wide}
 
-* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) OruxMaps / GTS / Wadi / HikingJournal / Cartograph Style
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
-* ![Style](images/Android.png =36x) Locus Map Style
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
-* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) TWMAP Style (paper map theme)
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
-* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) Ranger Style (forest ranger map theme)
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-* ![Style](images/Android.png =36x) Ranger Style for Locus Map
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_ranger_locus_style.zip)
+* Color
+  * ![Style](images/mapsforge_style_hs.png =36x) OruxMaps / GTS / Wadi / HikingJournal / Cartograph
+    > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * ![Locus Map](images/Locus.jpeg =36x) Locus Map
+    > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
+* Paper
+  * ![Style](images/mapsforge_style_paper.png =36x) OruxMaps / GTS / Wadi / HikingJournal / Cartograph
+    > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+  * ![Locus Map](images/Locus.jpeg =36x) Locus Map
+    > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_twmap_locus_style.zip)
+* Ranger
+  * ![Style](images/mapsforge_style_ranger.png =36x) OruxMaps / GTS / Wadi / HikingJournal / Cartograph
+    > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
+  * ![Locus Map](images/Locus.jpeg =36x) Locus Map
+    > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_ranger_locus_style.zip)
 
-### Overlay-only Styles
+### ![Overlay](images/mapsforge_overlay.png =36x) Overlay Styles {.wide}
 
-* BN Style, for dark-base map overlays (e.g. satellite imagery)
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_bn_style.zip)
-* DN Style, for light-base map overlays (e.g. general digital maps)
-  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_dn_style.zip)
-* TN Style, for elevation/relief map overlays
+* ![TN](images/overlay_tn.png =36x) TN Style, for elevation/relief map overlays
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_tn_style.zip)
-* Extra Style, for Cartograph Extra layer overlays
+* ![DN](images/overlay_dn.png =36x) DN Style, for light-base map overlays (e.g. general digital maps)
+  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_dn_style.zip)
+* ![BN](images/overlay_bn.png =36x) BN Style, for dark-base map overlays (e.g. satellite imagery)
+  > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_bn_style.zip)
+* ![EXTRA](images/overlay_extra.png =36x) EXTRA Style, for Cartograph EXTRA layer overlays
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_extra_style.zip)
 
 
@@ -227,31 +247,26 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
 
 * For MapLibre / PMTiles-compatible offline apps and web viewers
   > Published weekly alongside the Mapsforge release, including vector tiles, style bundle (classic + paper styles), and Terrarium DEM tiles.
-* Taiwan Vector Tiles (MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
+* ![Map](images/pmtiles_map.png =36x) Taiwan Vector Tiles (MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.pmtiles)
-* PMTiles Style Bundle (style.json, paper.json, sprites & glyphs)
+* ![Style](images/pmtiles_style.png =36x) PMTiles Style Bundle (style.json, paper.json, sprites & glyphs)
   > [[Auto-mirror]](https://rudymap.tw/v1/rudymap_pmtiles_style.zip)
-* Taiwan DEM Elevation Tiles (taiwan_dem.pmtiles)
+* ![Map](images/pmtiles_dem.png =36x) Taiwan DEM Elevation Tiles (taiwan_dem.pmtiles)
   > [[Auto-mirror]](https://rudymap.tw/v1/taiwan_dem.pmtiles)
 
 
 ## Extra Offline Layer Zone
 
-### Map data downloads
+### Map data downloads {.wide}
 
-* Happyman.map: https://map.happyman.idv.tw/~mountain/gpx_map/
+* ![Map](images/extra_happyman.png =36x) Happyman.map: for expert hikers v2026.12.22 https://map.happyman.idv.tw/~mountain/gpx_map/
   > All GPX track files collected by the map generator, rendered as an offline map
-* Markchoo.map: Markchoo's Compilation of Greater & Lesser Hundred Peaks V2 (2023.06.23), [release notes](https://www.markchoo.com.tw/doc/762)
+* ![Map](images/extra_markchoo.png =36x) Markchoo.map: Markchoo's Compilation of Greater & Lesser Hundred Peaks V2 (2023.06.23), [release notes](https://www.markchoo.com.tw/doc/762)
   > [[Auto-mirror]](https://rudymap.tw/v1/extra/Markchoo.map.zip)
-* Compartment.map: Forestry and Nature Conservation Agency compartment boundaries v2022.04.17
+* ![Map](images/extra_compartment.png =36x) Compartment.map: Forestry and Nature Conservation Agency compartment boundaries v2022.04.17
   > [[Auto-mirror]](https://rudymap.tw/v1/extra/Compartment.map.zip)
-* NPA_Taiwan_ADShelter.map: Taiwan air-raid shelters offline map v2025.06.27
+* ![Map](images/extra_adshelter.png =36x) NPA_Taiwan_ADShelter.map: Taiwan air-raid shelters offline map v2026.12.30
   > [[Auto-mirror]](https://rudymap.tw/extra/NPA_Taiwan_ADShelter.map.zip)
-
-### Style dedicated to the Extra layer
-
-* ![Style](images/Cartograph_style.png =36x) Extra Style (only needed for Cartograph; OruxMaps and Locus can use the original style directly)
-  > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_extra_style.zip)
 
 
 ## Other Overseas Mountain Regions (irregular release schedule)

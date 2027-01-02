@@ -51,7 +51,6 @@ SCHEMA_VERSION = 1
 # Makefile write these names whatever the region). Locus's and Cartograph's
 # own themes are left out.
 THEMES = [
-    {"id": "rudy", "file": "MOI_OSM_Taiwan_TOPO_Rudy_style.zip", "hillshading": False},
     {"id": "rudy-hs", "file": "MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip", "hillshading": True, "default": True},
     {"id": "lite", "file": "MOI_OSM_Taiwan_TOPO_Lite_style.zip"},
     {"id": "twmap", "file": "MOI_OSM_twmap_style.zip"},
@@ -60,7 +59,7 @@ THEMES = [
     {"id": "dn", "file": "MOI_OSM_dn_style.zip", "overlay": True},
     {"id": "tn", "file": "MOI_OSM_tn_style.zip", "overlay": True},
 ]
-MAP_THEMES = {"rudy": ["rudy", "rudy-hs", "twmap", "ranger", "bn", "dn", "tn"], "lite": ["lite"]}
+MAP_THEMES = {"rudy": ["rudy-hs", "twmap", "ranger", "bn", "dn", "tn"], "lite": ["lite"]}
 # What the list reads of a suite
 SUITE_VARS = ["REGION", "REGION_NAME_ZH", "REGION_NAME_EN", "NAME_MAPSFORGE", "TARGETS",
               "HGT", "GTS_STYLE", "LEFT", "BOTTOM", "RIGHT", "TOP"]
