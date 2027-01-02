@@ -2814,6 +2814,18 @@ def vector_style_layers(theme_path: Path, pmtiles_style_path: Path, entries: lis
         variants = [e.tags]
         if "zl" in e.tags and e.tags["zl"].isdigit():
             variants = [{**e.tags, "zl": z} for z in zl_tiers(e)]
+        for k in e.tags:
+            # a group capsule stands for every count, at every zoom that has its own tag
+            m = re.fullmatch(r"(food|ads)\d+", k)
+            if m:
+                pat = re.compile(m.group(1) + r"\d+")
+                variants = [
+                    {rk: v}
+                    for rk, v in sorted({
+                        (rk, v) for r in root.iter("rule") for rk in r.get("k", "").split("|") if pat.fullmatch(rk)
+                        for v in r.get("v", "").split("|")
+                    })
+                ]
         if e.tags.get("oneway") == "yes":
             # the tiles carry oneway=-1 too, drawn against the way's direction
             variants += [{**t, "oneway": "-1"} for t in variants]
