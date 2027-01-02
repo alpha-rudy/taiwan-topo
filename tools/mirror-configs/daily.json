@@ -11,6 +11,7 @@
         "drops/MOI_OSM_Taiwan_TOPO_Rudy_style.zip",
         "drops/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip",
         "drops/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip",
+        "drops/MOI_OSM_ranger_locus_style.zip",
         "drops/MOI_OSM_extra_style.zip",
         "drops/MOI_OSM_bn_style.zip",
         "drops/MOI_OSM_dn_style.zip",
@@ -20,7 +21,8 @@
         "drops/MOI_OSM_Taiwan_TOPO_Rudy.poi.zip",
         "drops/MOI_OSM_Taiwan_TOPO_Rudy_v2.poi.zip",
         "drops/MOI_OSM_Taiwan_TOPO_Rudy.db.zip",
-        "drops/MOI_OSM_twmap_style.zip"
+        "drops/MOI_OSM_twmap_style.zip",
+        "drops/MOI_OSM_ranger_style.zip"
     ],
     "exist_only": [],
     "check_today": true

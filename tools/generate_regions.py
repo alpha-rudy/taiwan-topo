@@ -55,11 +55,12 @@ THEMES = [
     {"id": "rudy-hs", "file": "MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip", "hillshading": True, "default": True},
     {"id": "lite", "file": "MOI_OSM_Taiwan_TOPO_Lite_style.zip"},
     {"id": "twmap", "file": "MOI_OSM_twmap_style.zip"},
+    {"id": "ranger", "file": "MOI_OSM_ranger_style.zip", "hillshading": True},
     {"id": "bn", "file": "MOI_OSM_bn_style.zip", "overlay": True},
     {"id": "dn", "file": "MOI_OSM_dn_style.zip", "overlay": True},
     {"id": "tn", "file": "MOI_OSM_tn_style.zip", "overlay": True},
 ]
-MAP_THEMES = {"rudy": ["rudy", "rudy-hs", "twmap", "bn", "dn", "tn"], "lite": ["lite"]}
+MAP_THEMES = {"rudy": ["rudy", "rudy-hs", "twmap", "ranger", "bn", "dn", "tn"], "lite": ["lite"]}
 # What the list reads of a suite
 SUITE_VARS = ["REGION", "REGION_NAME_ZH", "REGION_NAME_EN", "NAME_MAPSFORGE", "TARGETS",
               "HGT", "GTS_STYLE", "LEFT", "BOTTOM", "RIGHT", "TOP"]

@@ -29,6 +29,8 @@
     > [[自動分流]](wadi-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
   * 風格主題
     > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * 風格主題（巡山員）
+    > [[自動分流]](wadi-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
   * 高程檔
     > [[自動分流]](wadi-hgt://rudymap.tw/v1/hgtmix.zip)
 * 輕量版（20m 等高線，省空間）
@@ -52,6 +54,8 @@
     > [[自動分流]](gts-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
   * 風格主題
     > [[自動分流]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+  * 風格主題（巡山員）
+    > [[自動分流]](gts-mapthemes://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
   * 高程檔
     > [[自動分流]](gts-hgt://rudymap.tw/v1/hgtmix.zip)
 * 輕量版（20m 等高線，省空間）
@@ -73,6 +77,8 @@
   > [[自動分流]](orux-map://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
 * ![Style](images/OruxMaps_style.jpeg =36x) Style
   > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_hs_style.zip)
+* ![Style](images/OruxMaps_style.jpeg =36x) Style（巡山員）
+  > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
 * ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2026（點選下載後手動安裝）
   > [[自動分流]](https://rudymap.tw/v1/hgtmix.zip)
 
@@ -91,6 +97,8 @@
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_map-cedric.xml)
   * ![Style](images/Locus_style.jpeg =36x) Style
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_style-cedric.xml)
+  * ![Style](images/Locus_style.jpeg =36x) Style（巡山員）
+    > [[自動分流]](locus-actions://https/rudymap.tw/locus_ranger_style-cedric.xml)
   * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2026
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_dem-cedric.xml)
 
@@ -109,6 +117,8 @@
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_map.cpkg)
   * ![Style](images/Cartograph_style.png =36x) Style
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_style.cpkg)
+  * ![Style](images/Cartograph_style.png =36x) Style（巡山員）
+    > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_ranger_style.cpkg)
   * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2026
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_dem.cpkg)
 
@@ -196,6 +206,10 @@
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy_locus_style.zip)
 * ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) TWMAP Style（紙本地圖風格）
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
+* ![Style](images/Android.png =36x)![iOS](images/macOS.png =36x) 巡山員 Style（巡山員地圖風格）
+  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
+* ![Style](images/Android.png =36x) 巡山員 Style（Locus Map 用）
+  > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_ranger_locus_style.zip)
 
 ### 疊圖專用風格 (Overlay Styles)
 
