@@ -2,7 +2,7 @@
 REGION := Nikko-Oze
 DEM_NAME := AW3D30
 READING_LANG := ja
-ELEVATION_FILE = ele_nikko_oze_10_100_500.pbf
+ELEVATION_FILE = ele_nikko_oze_10_100_500-2027.pbf
 EXTRACT_FILE := japan-latest
 BOUNDING_BOX := true
 LEFT := 138.68

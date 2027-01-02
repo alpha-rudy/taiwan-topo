@@ -2,7 +2,7 @@
 REGION := Hong-Kong
 DEM_NAME := AW3D30
 READING_LANG := zh
-ELEVATION_FILE = ele_hong_kong_10_100_500.pbf
+ELEVATION_FILE = ele_hong_kong_10_100_500-2027.pbf
 EXTRACT_FILE := hong-kong-latest
 EXTRACT_URL := https://download.geofabrik.de/asia/china
 POLY_FILE := hong-kong.poly

@@ -2,7 +2,7 @@
 REGION := Kashmir
 DEM_NAME := AW3D30
 READING_LANG := hi
-ELEVATION_FILE = ele_kashmir_10_100_500.pbf
+ELEVATION_FILE = ele_kashmir_10_100_500-2027.pbf
 EXTRACT_FILE := india-latest
 BOUNDING_BOX := true
 LEFT := 74.5

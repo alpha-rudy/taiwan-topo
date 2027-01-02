@@ -2,7 +2,7 @@
 REGION := Jeju
 DEM_NAME := AW3D30
 READING_LANG := ko
-ELEVATION_FILE = ele_jeju_10_100_500.pbf
+ELEVATION_FILE = ele_jeju_10_100_500-2027.pbf
 EXTRACT_FILE := south-korea-latest
 BOUNDING_BOX := true
 LEFT := 126.138
