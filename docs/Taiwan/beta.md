@@ -13,9 +13,9 @@
 
 * ![Map](./images/mapsforge_map.png =36x) Mapsforge Map（所有 App 通用）
   > [[下載]](./MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![DEM](./images/mapsforge_dem.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，適當大小）
+* ![DEM](./images/mapsforge_dem.png =36x) DEM mix, v2027（台灣本島 30m、離島 90m，適當大小）
   > [[下載]](./hgtmix.zip)
-* ![DEM](./images/mapsforge_dem90.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
+* ![DEM](./images/mapsforge_dem90.png =36x) DEM 90m, v2027（全部 90m，解析度低，檔案最小）
   > [[下載]](./hgt90.zip)
 
 ### ![POI](./images/mapsforge_poi.png =36x) 興趣點 (POI)

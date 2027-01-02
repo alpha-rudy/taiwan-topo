@@ -90,7 +90,7 @@
   > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
 * ![Style](images/OruxMaps_style_ranger.png =36x) 主題樣式（巡山員）
   > [[自動分流]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-* ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2026（點選下載後手動安裝）
+* ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2027（點選下載後手動安裝）
   > [[自動分流]](https://rudymap.tw/v1/hgtmix.zip)
 
 ### ![Locus Map](images/Locus.jpeg =36x) Locus Map（Android）
@@ -112,7 +112,7 @@
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_paper_style-cedric.xml)
   * ![Style](images/Locus_style_ranger.png =36x) 主題樣式（巡山員）
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_ranger_style-cedric.xml)
-  * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2026
+  * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2027
     > [[自動分流]](locus-actions://https/rudymap.tw/locus_dem-cedric.xml)
 
 ### ![Cartograph](images/Cartograph.png =36x) Cartograph Maps（iOS / Android）
@@ -134,7 +134,7 @@
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_paper_style.cpkg)
   * ![Style](images/Cartograph_style_ranger.png =36x) 主題樣式（巡山員）
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_ranger_style.cpkg)
-  * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2026
+  * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2027
     > [[自動分流]](cartograph-map://rudymap.tw/v1/carto_dem.cpkg)
 
 
@@ -199,9 +199,9 @@
 
 * ![Map](images/mapsforge_map.png =36x) Mapsforge Map（所有 App 通用）
   > [[自動分流]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![DEM](images/mapsforge_dem.png =36x) DEM mix, v2026（台灣本島 30m、離島 90m，推薦）
+* ![DEM](images/mapsforge_dem.png =36x) DEM mix, v2027（台灣本島 30m、離島 90m，推薦）
   > [[自動分流]](https://rudymap.tw/v1/hgtmix.zip)
-* ![DEM](images/mapsforge_dem90.png =36x) DEM 90m, v2026（全部 90m，解析度低，檔案最小）
+* ![DEM](images/mapsforge_dem90.png =36x) DEM 90m, v2027（全部 90m，解析度低，檔案最小）
   > [[自動分流]](https://rudymap.tw/v1/hgt90.zip)
 
 ### ![POI](images/mapsforge_poi.png =36x) 興趣點 (POI)
