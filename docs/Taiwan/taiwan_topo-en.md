@@ -90,7 +90,7 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
   > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_twmap_style.zip)
 * ![Style](images/OruxMaps_style_ranger.png =36x) Theme style (Ranger)
   > [[Auto-mirror]](orux-mf-theme://rudymap.tw/v1/MOI_OSM_ranger_style.zip)
-* ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2027 (download and install manually)
+* ![DEM](images/OruxMaps_dem.jpeg =36x) DEM mix, v2026 (download and install manually)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgtmix.zip)
 
 ### ![Locus Map](images/Locus.jpeg =36x) Locus Map (Android)
@@ -112,7 +112,7 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_paper_style-cedric.xml)
   * ![Style](images/Locus_style_ranger.png =36x) Theme style (Ranger)
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_ranger_style-cedric.xml)
-  * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2027
+  * ![DEM](images/Locus_dem.jpeg =36x) DEM mix, v2026
     > [[Auto-mirror]](locus-actions://https/rudymap.tw/locus_dem-cedric.xml)
 
 ### ![Cartograph](images/Cartograph.png =36x) Cartograph Maps (iOS / Android)
@@ -134,7 +134,7 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_paper_style.cpkg)
   * ![Style](images/Cartograph_style_ranger.png =36x) Theme style (Ranger)
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_ranger_style.cpkg)
-  * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2027
+  * ![DEM](images/Cartograph_dem.png =36x) DEM mix, v2026
     > [[Auto-mirror]](cartograph-map://rudymap.tw/v1/carto_dem.cpkg)
 
 
@@ -199,9 +199,9 @@ Free, open-source offline topo map of Taiwan for hiking and geocaching on Garmin
 
 * ![Map](images/mapsforge_map.png =36x) Mapsforge Map (for every app)
   > [[Auto-mirror]](https://rudymap.tw/v1/MOI_OSM_Taiwan_TOPO_Rudy.map.zip)
-* ![DEM](images/mapsforge_dem.png =36x) DEM mix, v2027 (30m main island, 90m outlying islands, recommended)
+* ![DEM](images/mapsforge_dem.png =36x) DEM mix, v2026 (30m main island, 90m outlying islands, recommended)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgtmix.zip)
-* ![DEM](images/mapsforge_dem90.png =36x) DEM 90m, v2027 (90m throughout, smallest size)
+* ![DEM](images/mapsforge_dem90.png =36x) DEM 90m, v2026 (90m throughout, smallest size)
   > [[Auto-mirror]](https://rudymap.tw/v1/hgt90.zip)
 
 ### ![POI](images/mapsforge_poi.png =36x) Points of Interest (POI)
